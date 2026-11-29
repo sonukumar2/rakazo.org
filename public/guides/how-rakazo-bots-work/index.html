@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5QCB4236"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Rakazo Bots Work: Jobs, Memory, Routines and Their Own Computer</title>
+<meta name="description" content="A practical beginner's guide to Rakazo bots: create your first bot, give it a job, and use memory, routines, approvals, skills and the bot's own computer. With annotated screenshots.">
+<link rel="canonical" href="https://rakazo.org/guides/how-rakazo-bots-work/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Rakazo bots work">
+<meta property="og:description" content="Jobs, memory, routines and their own computer, explained simply with real screenshots.">
+<meta property="og:url" content="https://rakazo.org/guides/how-rakazo-bots-work/">
+<meta property="og:image" content="https://rakazo.org/images/how-rakazo-bots-work/how-rakazo-bots-work-featured.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-11-29">
+<meta property="article:modified_time" content="2026-11-29">
+<meta name="theme-color" content="#f97316">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Article","headline":"How Rakazo bots work: jobs, memory, routines and their own computer","description":"A practical beginner's guide to Rakazo bots: create a bot, give it a job, and use memory, routines, approvals, skills and the bot's computer.","image":"https://rakazo.org/images/how-rakazo-bots-work/how-rakazo-bots-work-featured.png","datePublished":"2026-11-29","dateModified":"2026-11-29","author":{"@type":"Organization","name":"Rakazo Guide","url":"https://rakazo.org/"},"publisher":{"@type":"Organization","name":"Rakazo Guide","url":"https://rakazo.org/"},"mainEntityOfPage":"https://rakazo.org/guides/how-rakazo-bots-work/"},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rakazo.org/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://rakazo.org/#guides"},{"@type":"ListItem","position":3,"name":"How Rakazo bots work","item":"https://rakazo.org/guides/how-rakazo-bots-work/"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How many bots should I create in Rakazo?","acceptedAnswer":{"@type":"Answer","text":"One bot per job works best, such as an inbox bot, a research bot or a bot for one client. Each keeps its own history and memory, so it gets better at that job over time."}},
+{"@type":"Question","name":"Does a Rakazo bot remember things between chats?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each bot writes short notes in a file called MEMORY.md, up to 4 KB. You can read, edit, download or delete them by clicking the bot's name and opening Memory."}},
+{"@type":"Question","name":"Can a Rakazo bot work while I'm away?","acceptedAnswer":{"@type":"Answer","text":"Yes, with a routine. A routine runs on a schedule, when something changes, or when a webhook, a GitHub event, an email or a Slack message starts it. The bot reports each run back in its chat."}},
+{"@type":"Question","name":"Will a Rakazo bot send emails or spend money without asking?","acceptedAnswer":{"@type":"Answer","text":"Not in Ask mode. Ask mode makes the bot request approval before any action that changes something, costs money or sends something out. Payments always ask in Ask and Auto mode."}},
+{"@type":"Question","name":"Do Rakazo bots share a computer?","acceptedAnswer":{"@type":"Answer","text":"By default, bots in a space share one Team Computer, but each bot gets its own screen and browser. Set a bot's computer to Private if its files or sign-ins must not be shared."}}
+]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Rakazo Guide home">
+      <span class="logo" aria-hidden="true">R</span>
+      <span>Rakazo<span class="muted">Guide</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/what-is-rakazo/">What is it</a>
+      <a href="/#install">Install</a>
+      <a href="/rakazo-github/">GitHub</a>
+      <a href="/#guides" aria-current="page">Guides</a>
+      <a href="/#compare">Compare</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="main" class="article">
+  <div class="wrap article-wrap">
+
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/#guides">Guides</a><span aria-hidden="true">›</span><span>How Rakazo bots work</span></nav>
+
+    <header class="article-head">
+      <p class="eyebrow">Beginner's guide</p>
+      <h1>How Rakazo bots work: jobs, memory, routines and their own computer</h1>
+      <p class="lead">A Rakazo bot is more than a chatbot. It has a job, remembers what it learns, works on a schedule and uses its own computer. This guide explains each part and shows exactly where to click.</p>
+      <p class="byline">Updated 29 Nov 2026 · Based on the official docs for Rakazo v0.16 · 11 min read</p>
+    </header>
+
+    <figure class="featured">
+      <img src="/images/how-rakazo-bots-work/how-rakazo-bots-work-featured.webp" width="1200" height="630" alt="How Rakazo bots work title card next to a real screenshot of the Rakazo app showing an Inbox bot's chat and its Morning sweep routine">
+    </figure>
+
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#anatomy">The 6 parts of a bot</a></li>
+        <li><a href="#create">Create your first bot</a></li>
+        <li><a href="#talk">Chatting and settings</a></li>
+        <li><a href="#memory">Memory</a></li>
+        <li><a href="#computer">The bot's own computer</a></li>
+        <li><a href="#apps">Connect your apps</a></li>
+        <li><a href="#routines">Routines</a></li>
+        <li><a href="#approvals">Approvals</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#teams">Bots working together</a></li>
+        <li><a href="#example">Example: build an inbox bot</a></li>
+        <li><a href="#tips">Tips and common mistakes</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ol>
+    </nav>
+
+    <section id="anatomy">
+      <h2>1. The 6 parts of a bot</h2>
+      <p>The official docs describe a bot as "a teammate with one continuous chat, its own instructions and memory, and a computer to work on". In practice, every bot has six parts:</p>
+      <div class="grid parts">
+        <article class="card"><span class="part-n">1</span><h3>Job</h3><p>Its standing instructions: what it's for and how you like things done.</p></article>
+        <article class="card"><span class="part-n">2</span><h3>Chat</h3><p>One continuous conversation with you. It never starts from zero.</p></article>
+        <article class="card"><span class="part-n">3</span><h3>Memory</h3><p>Short notes it keeps about you and the job, which you can read and edit.</p></article>
+        <article class="card"><span class="part-n">4</span><h3>Computer</h3><p>A real desktop with a browser, terminal and files where it does the work.</p></article>
+        <article class="card"><span class="part-n">5</span><h3>Routines</h3><p>Tasks it runs by itself, on a schedule or when something happens.</p></article>
+        <article class="card"><span class="part-n">6</span><h3>Approvals</h3><p>Your rules for what it may do alone and what it must ask about first.</p></article>
+      </div>
+    </section>
+
+    <section id="create">
+      <h2>2. Create your first bot</h2>
+      <p>When you create a Rakazo account, your first bot is already waiting. It's called <b>Chief</b>, and on web and desktop its chat opens automatically.</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/how-rakazo-bots-work/first-bot-chief-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/how-rakazo-bots-work/first-bot-chief-annotated.webp" width="1280" height="800" alt="Annotated screenshot of the Rakazo app. Arrow 1 points to the Chief bot in the sidebar. Arrow 2 points to the Message Chief box. Arrow 3 points to Chief's screen with the Take control button." loading="lazy"></a>
+        <figcaption>Tap any screenshot to see it full size. Real Rakazo app screenshot from the project's README (Apache-2.0).</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Your first bot, Chief.</b> Every bot you add appears in this list on the left.</li>
+        <li><b>Tell it its job here, in plain words.</b> It asks for anything else it needs, such as a sign-in or an app to connect.</li>
+        <li><b>Its own computer.</b> The panel on the right shows the bot's live screen. Click <b>Take control</b> to use it yourself.</li>
+      </ol>
+      <h3 class="step-h">Add another bot</h3>
+      <ol class="plain-steps">
+        <li>Click <b>Create</b> (the <b>+</b> at the top of the sidebar), then <b>New bot</b>.</li>
+        <li>Give it a name and click <b>Create</b>.</li>
+        <li>In its chat, tell it the job. For example:</li>
+      </ol>
+      <div class="examples">
+        <p>"You're my inbox assistant. Each morning, archive newsletters and receipts, draft replies to routine emails, and tell me what needs me. Never send anything without asking."</p>
+        <p>"You're my research assistant. When I send you a company name, find what they do, their pricing and recent news, and give me a one-page summary."</p>
+      </div>
+      <div class="note"><b>Tip: one bot per job.</b> An inbox bot, a research bot, a bot for one client. Each keeps its own history and memory, so it gets better at that job over time.</div>
+      <h3 class="step-h">Or start from a template</h3>
+      <p><b>Bot templates</b> are ready-made bots for common jobs, such as a morning briefing, inbox triage, pull request reviews and a weekly digest. Open them with <b>Templates</b> in <b>Connect apps</b> or <b>Skills</b>, look at the example of what the bot sends, then click <b>Create bot</b>.</p>
+      <p>A template adds the bot's instructions, a skill, and a routine that <b>stays paused until you turn it on</b>. It doesn't connect any apps for you. The new bot asks for the ones it needs.</p>
+    </section>
+
+    <section id="talk">
+      <h2>3. Chatting and settings</h2>
+      <p>Type in the message box and press Enter. You can keep chatting while a bot works, and <b>Stop</b> ends the current task.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">To do this</th><th scope="col">Do this</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Send a file or image</th><td>Click <b>+</b> (Attach file)</td></tr>
+            <tr><th scope="row">Mention a bot, group, routine or app</th><td>Type <kbd>@</kbd></td></tr>
+            <tr><th scope="row">Use a saved skill</th><td>Type <kbd>/</kbd> at the start of a message</td></tr>
+            <tr><th scope="row">Talk instead of typing</th><td>Hold the microphone</td></tr>
+            <tr><th scope="row">Jump to any bot</th><td>Press <kbd>Cmd</kbd>+<kbd>K</kbd> (<kbd>Ctrl</kbd>+<kbd>K</kbd> on Windows and Linux)</td></tr>
+            <tr><th scope="row">Find a failed or waiting task</th><td>Open <b>Activity</b> in the sidebar</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>When a bot needs something from you, it posts a <b>card</b> in the chat: a question, an approval, or a request to take over its screen. Cards never block the chat, so you can answer later.</p>
+      <h3 class="step-h">Bot settings</h3>
+      <p>Click the bot's name at the top of its chat. On mobile, tap the name, then <b>Edit</b>. The settings you'll use most:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Name and avatar</th><td>Pick a shape and color, or upload an image</td></tr>
+            <tr><th scope="row">Notifications</th><td>Tell you when it finishes or needs your input</td></tr>
+            <tr><th scope="row">Open work</th><td>The bot's own to-do list. Add, complete or remove items.</td></tr>
+            <tr><th scope="row">Memory</th><td>What it has written down about you and the job</td></tr>
+            <tr><th scope="row">Advanced → Model</th><td>Use a different AI model for just this bot</td></tr>
+            <tr><th scope="row">Advanced → Computer</th><td><b>Team</b> or <b>Private</b> computer</td></tr>
+            <tr><th scope="row">Advanced → Instructions</th><td>Its job description. <b>Instruction history</b> restores an earlier version.</td></tr>
+            <tr><th scope="row">Advanced → Tools</th><td><b>Disable a tool</b> the bot should never use</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">You can also ask the bot in chat to change its own instructions, name or model. The change shows an <b>Undo</b> button.</p>
+    </section>
+
+    <section id="memory">
+      <h2>4. Memory: what a bot remembers</h2>
+      <p>Bots remember what matters between conversations, and you can always see and change what they keep.</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/how-rakazo-bots-work/memory-docs-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/how-rakazo-bots-work/memory-docs-annotated.webp" width="980" height="420" alt="Annotated screenshot of the official Rakazo Memory docs. Arrow 1 points to telling the bot what to remember. Arrow 2 points to the rule that notes stay short, up to 4 KB. Arrow 3 points to where to read or edit the notes." loading="lazy"></a>
+        <figcaption>The official Memory page in the Rakazo docs.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Just tell it.</b> Say "remember that invoices go to the finance folder" and it's saved.</li>
+        <li><b>Short notes, 4 KB max.</b> One fact per line, in a file called <code>MEMORY.md</code>. It updates old notes instead of adding duplicates.</li>
+        <li><b>Read or edit them.</b> Click the bot's name, then <b>Memory</b>. You can edit, download or delete any note.</li>
+      </ol>
+      <div class="two-notes">
+        <div class="box-mini"><h3>Shared memory</h3><p>Facts every bot should know, like your name, company or report style, go in <b>Settings → Memory → Shared memory</b>. Every bot in the space reads it.</p></div>
+        <div class="box-mini"><h3>Memory stays in its space</h3><p>A bot in one space can never read notes from another space, so work and personal stay apart.</p></div>
+      </div>
+    </section>
+
+    <section id="computer">
+      <h2>5. The bot's own computer</h2>
+      <p>Every bot has a real computer with a browser, a terminal, files and a desktop. That's how it can do work that needs more than a chat, like filling in a web form or downloading a report.</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/how-rakazo-bots-work/bot-computer-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/how-rakazo-bots-work/bot-computer-annotated.webp" width="1280" height="560" alt="Annotated screenshot of a Rakazo Team Computer. Arrow 1 points to the browser address bar. Arrow 2 points to the Take control button. Arrow 3 points to the Teach a task button." loading="lazy"></a>
+        <figcaption>A bot's Team Computer, full-window view. Real Rakazo app screenshot from the project's README (Apache-2.0).</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>A real browser on the bot's computer.</b> The bot browses, clicks and types here.</li>
+        <li><b>Take control to sign in for it.</b> Use the screen yourself, then click <b>Release control</b>.</li>
+        <li><b>Teach a task by showing it.</b> Record yourself doing a task once and the bot learns the steps (see <a href="#skills">Skills</a>).</li>
+      </ol>
+      <h3 class="step-h">Watch it work</h3>
+      <ol class="plain-steps">
+        <li>Click the bot's name at the top of its chat.</li>
+        <li>Find <b>Computer</b> in the bot panel. The preview shows the live screen.</li>
+        <li>Click <b>Open</b> for a full-window view, or <b>Wake</b> if it's asleep. It also starts by itself when the bot needs it.</li>
+      </ol>
+      <p>When the bot hits something only you can do, like a CAPTCHA or a code texted to your phone, the header shows <b>Needs you</b>. Do the step, then click <b>I'm done</b>, or <b>Skip</b> to let it carry on without it.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col"></th><th scope="col">Team (default)</th><th scope="col">Private</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Who uses it</th><td>All bots in the space share one computer</td><td>Only this bot</td></tr>
+            <tr><th scope="row">Screen and browser</th><td>Each bot gets its own</td><td>Its own</td></tr>
+            <tr><th scope="row">Files and sign-ins</th><td>Shared with the other bots</td><td>Kept to this bot</td></tr>
+            <tr><th scope="row">Use when</th><td>Bots work on the same things</td><td>Files or logins must stay separate</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Change it in the bot's settings under <b>Advanced → Computer</b>. If a computer gets stuck, open it and use <b>Retry screen</b>, or a repair button such as <b>Recover computer</b>.</p>
+      <div class="note warn"><b>Letting bots use your own computer.</b> The desktop app has a <b>Let bots use this computer</b> option in <b>Settings → Computers</b>. A bot with this access can read your files and run programs as you, so only turn it on for a computer you'd let bots use unattended.</div>
+    </section>
+
+    <section id="apps">
+      <h2>6. Connect your apps</h2>
+      <p>Bots work in the apps you already use, such as Gmail, Slack, Notion and GitHub. The simplest way is to ask the bot to connect one and approve the sign-in it sends you. You can also add apps yourself.</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/how-rakazo-bots-work/connect-apps-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/how-rakazo-bots-work/connect-apps-annotated.webp" width="1280" height="800" alt="Annotated screenshot of the Rakazo Integrations window. Arrow 1 points to the Search apps box. Arrow 2 points to the Add button next to Gmail." loading="lazy"></a>
+        <figcaption>The Integrations window, opened from <b>Connect apps</b> at the bottom of the sidebar. Real Rakazo app screenshot from the project's README (Apache-2.0).</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Search for an app.</b> There are 1,400+ to choose from, plus filters like Productivity and Sales &amp; CRM.</li>
+        <li><b>Click Add, then approve the sign-in.</b> The app is then ready for your bots to use.</li>
+      </ol>
+    </section>
+
+    <section id="routines">
+      <h2>7. Routines: work that runs by itself</h2>
+      <p>A routine is an instruction a bot runs on its own, and it reports each run back in the same chat. The quickest way to make one is to ask:</p>
+      <div class="examples">
+        <p>"Every weekday at 8am, summarize my inbox."</p>
+        <p>"Remind me in 20 minutes to call Dana."</p>
+        <p>"Every Monday, check our competitors' pricing pages and tell me what changed."</p>
+      </div>
+      <h3 class="step-h">Create or edit one yourself</h3>
+      <figure class="shot">
+        <a class="zoom" href="/images/how-rakazo-bots-work/routine-editor-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/how-rakazo-bots-work/routine-editor-annotated.webp" width="1280" height="800" alt="Annotated screenshot of the Morning sweep routine in Rakazo. Arrow 1 points to the Instruction box. Arrow 2 points to When to run, set to weekdays at 7:00 AM. Arrow 3 points to Run history." loading="lazy"></a>
+        <figcaption>The "Morning sweep" routine for an Inbox bot. Real Rakazo app screenshot from the project's README (Apache-2.0).</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>What it does each run.</b> Write the <b>Instruction</b> like a message to the bot.</li>
+        <li><b>When it runs.</b> Here it's weekdays at 7:00 AM, in your own timezone.</li>
+        <li><b>Every past run and its result.</b> Click a run in <b>Run history</b> to see what happened.</li>
+      </ol>
+      <ol class="plain-steps">
+        <li>Click the bot's name at the top of its chat to open the bot panel.</li>
+        <li>In <b>Routines</b>, click <b>New routine</b> (or <b>+</b> if it already has some).</li>
+        <li>Fill in the <b>Name</b> and <b>Instruction</b>.</li>
+        <li>Under <b>When to run</b>, click <b>Add trigger</b> and choose one.</li>
+        <li>Click <b>Save</b>, then <b>Test run</b> to try it now.</li>
+      </ol>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Trigger</th><th scope="col">Runs when</th><th scope="col">Good for</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Schedule</th><td>Every hour, day, weekday, week or month, or a custom time</td><td>Daily briefings, weekly reports</td></tr>
+            <tr><th scope="row">When something changes</th><td>Something it checks (every 5 minutes to once a day) has changed</td><td>Watching a folder or a price</td></tr>
+            <tr><th scope="row">Webhook</th><td>Another service sends it a request</td><td>Connecting other tools</td></tr>
+            <tr><th scope="row">Git event</th><td>A GitHub push, issue or pull request happens</td><td>Reviewing code or triaging issues</td></tr>
+            <tr><th scope="row">Email</th><td>Mail arrives at the bot's own address</td><td>Forwarding receipts or requests</td></tr>
+            <tr><th scope="row">Slack message</th><td>The bot gets a Slack message</td><td>Team requests</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Turn off <b>Active</b> to pause a routine without deleting it. Under <b>Advanced</b>, you can give a routine a cheaper model for simple checks. The Email trigger only appears when your server can receive email.</p>
+    </section>
+
+    <section id="approvals">
+      <h2>8. Approvals: what a bot may do alone</h2>
+      <p>Open <b>Settings → Approvals</b> and pick a <b>Mode</b>. It works the same in chats, routines and linked chat apps.</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/how-rakazo-bots-work/approvals-docs-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/how-rakazo-bots-work/approvals-docs-annotated.webp" width="980" height="470" alt="Annotated screenshot of the official Rakazo Approvals docs. Arrow 1 points to Ask mode. Arrow 2 points to Auto mode. Arrow 3 points to Never ask mode." loading="lazy"></a>
+        <figcaption>The three approval modes in the official Rakazo docs.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Ask</b> (safest): the bot asks before anything that changes something, costs money or sends something out, like sending an email.</li>
+        <li><b>Auto</b>: an approval model checks each action against what you asked for and only asks when one looks off-task or can't be undone. It needs an <b>Approval model</b> set in <b>Settings → Models</b>.</li>
+        <li><b>Never ask</b>: everything runs without waiting. Only Block rules and your spending limit stop it.</li>
+      </ol>
+      <p>When a bot needs a yes, it posts a card with three buttons: <b>Allow once</b>, <b>Always allow</b> (stop asking for this one) and <b>Deny</b>. Every Always allow choice is saved in <b>Settings → Approvals</b>, where you can switch it to <b>Block</b> or remove it.</p>
+      <div class="note"><b>Good to know.</b> If a routine or webhook asks for approval while nobody is watching, the card expires after 30 minutes and the action isn't done. Payments, saved logins and changes to a bot's instructions always ask in Ask and Auto mode, even if you chose Always allow.</div>
+    </section>
+
+    <section id="skills">
+      <h2>9. Skills: teach a bot once</h2>
+      <p>A skill is written know-how a bot follows for a specific task, such as how you want expenses filed. Bots pick the right skill on their own, or you can type <kbd>/</kbd> to choose one. Skills you add are available to all your bots.</p>
+      <h3 class="step-h">Three ways to get a skill</h3>
+      <ol class="plain-steps">
+        <li><b>Ask the bot.</b> After it finishes a multi-step task, say "save that as a skill".</li>
+        <li><b>Add one.</b> Open your avatar menu, choose <b>Skills</b>, then <b>Browse</b> ready-made skills or click <b>New skill</b> to write your own.</li>
+        <li><b>Show it.</b> On the bot's computer, click <b>Teach a task</b>, describe the result, click <b>Start recording</b>, do the task, then <b>Stop teaching</b>. The bot posts a <b>Draft skill</b> card for you to check and <b>Save</b>.</li>
+      </ol>
+      <p class="small">Type passwords with <b>Protected input</b> while teaching so they aren't recorded. Teach a task works on web and desktop, not on mobile.</p>
+    </section>
+
+    <section id="teams">
+      <h2>10. Bots working together</h2>
+      <p>Some jobs need more than one teammate. Put bots in a group chat, or let them ask each other for help.</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/how-rakazo-bots-work/group-chat-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/how-rakazo-bots-work/group-chat-annotated.webp" width="1280" height="660" alt="Annotated screenshot of the Launch team group chat. Arrow 1 points to a message mentioning Researcher and Writer. Arrow 2 points to Researcher's reply. Arrow 3 points to Writer's draft that asks Sales to check it." loading="lazy"></a>
+        <figcaption>A "Launch team" group with Researcher, Writer and Sales bots. Real Rakazo app screenshot from the project's README (Apache-2.0).</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>@mention who should do what.</b> Here one message gives Researcher and Writer separate jobs.</li>
+        <li><b>Each bot replies with its work.</b> Researcher read support threads, sales calls and a survey.</li>
+        <li><b>Bots check each other.</b> Writer drafts a note and offers to have Sales check it.</li>
+      </ol>
+      <ol class="plain-steps">
+        <li>Click <b>Create</b> (<b>+</b>), then <b>New group chat</b>.</li>
+        <li>Name the group, pick 2 to 10 bots and click <b>Create group</b>.</li>
+        <li>Use <b>@Name</b> to talk to one bot, or <b>@everyone</b> for all of them.</li>
+      </ol>
+      <p class="small">Each bot keeps its own memory, computer and instructions. The group only shares the conversation. To help bots pick the right teammate, fill in each bot's one-line <b>How other bots see it</b> description in its settings.</p>
+    </section>
+
+    <section id="example">
+      <h2>11. Example: build an inbox bot in 6 steps</h2>
+      <p>Here's how the parts fit together for a real job: an inbox bot like the one in the screenshots.</p>
+      <ol class="build">
+        <li><h3>Create the bot</h3><p><b>Create → New bot</b>, name it "Inbox".</p></li>
+        <li><h3>Give it the job</h3><p>"Archive newsletters and receipts, draft replies to anything routine, and send me a short summary of what needs me. Never send without asking."</p></li>
+        <li><h3>Connect Gmail</h3><p>Ask it to connect Gmail and approve the sign-in it sends you.</p></li>
+        <li><h3>Keep approvals on Ask</h3><p>In <b>Settings → Approvals</b>, choose <b>Ask</b> so nothing is sent without your OK.</p></li>
+        <li><h3>Add a routine</h3><p>"Every weekday at 7am, do your morning sweep." Then click <b>Test run</b> once to check it.</p></li>
+        <li><h3>Teach it your style</h3><p>Correct its drafts in chat, and tell it what to remember: "remember I sign emails with just my first name".</p></li>
+      </ol>
+      <p>After a week, check <b>Run history</b> and its <b>Memory</b>. Once you trust its drafts, you can choose <b>Always allow</b> for actions it gets right every time.</p>
+    </section>
+
+    <section id="tips">
+      <h2>12. Tips and common mistakes</h2>
+      <div class="fit">
+        <div class="fit-col good">
+          <h3>Do</h3>
+          <ul>
+            <li>Give each bot one clear job</li>
+            <li>Start with <b>Ask</b> approvals and loosen them later</li>
+            <li>Use <b>Test run</b> before relying on a routine</li>
+            <li>Put facts every bot needs in <b>Shared memory</b></li>
+            <li>Check <b>Activity</b> for tasks that failed or are waiting on you</li>
+          </ul>
+        </div>
+        <div class="fit-col meh">
+          <h3>Avoid</h3>
+          <ul>
+            <li>One bot doing everything. Its memory gets cluttered.</li>
+            <li><b>Never ask</b> mode on bots that can send email or pay</li>
+            <li><b>Always allow</b> on shell or the browser for routines started by outside messages</li>
+            <li>A Team computer for bots whose logins must stay separate</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <details><summary>How many bots should I create?</summary><p>One per job works best, such as an inbox bot, a research bot or a bot for one client. Each keeps its own history and memory, so it gets better at that job.</p></details>
+      <details><summary>Does a bot remember things between chats?</summary><p>Yes. It writes short notes in <code>MEMORY.md</code>, up to 4 KB. Click the bot's name and open <b>Memory</b> to read, edit, download or delete them.</p></details>
+      <details><summary>Can a bot work while I'm away?</summary><p>Yes, with a routine. It can run on a schedule, when something changes, or when a webhook, GitHub event, email or Slack message starts it. Each run is reported in the bot's chat.</p></details>
+      <details><summary>Will a bot send emails or spend money without asking?</summary><p>Not in <b>Ask</b> mode. Payments, saved logins and instruction changes always ask in both Ask and Auto mode.</p></details>
+      <details><summary>Do bots share a computer?</summary><p>By default, bots in a space share one Team Computer, but each gets its own screen and browser. Choose <b>Private</b> in the bot's settings if its files or sign-ins must stay separate.</p></details>
+      <details><summary>Can I use these features on my phone?</summary><p>Mostly. The mobile app lets you chat, see the computer, manage memory and create scheduled routines. Webhook, Git, Slack and change triggers, and Teach a task, need the web or desktop app.</p></details>
+    </section>
+
+    <section class="next">
+      <h2>What to read next</h2>
+      <div class="grid next-grid">
+        <a class="post link-card" href="/what-is-rakazo/"><span class="tag">Basics</span><h3>What is Rakazo?</h3><p>The beginner's guide to what Rakazo does.</p></a>
+        <a class="post link-card" href="/rakazo-github/"><span class="tag">GitHub</span><h3>Rakazo on GitHub</h3><p>Find the official repo and download the apps.</p></a>
+        <a class="post link-card" href="/#install"><span class="tag">Install</span><h3>Install Rakazo in 3 steps</h3><p>The quick-start install with one command.</p></a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="/"><span class="logo" aria-hidden="true">R</span><span>Rakazo<span class="muted">Guide</span></span></a>
+      <p class="small">Beginner-friendly guides to Rakazo, the open-source AI bot. Screenshots are of public pages, annotated for teaching.</p>
+    </div>
+    <ul>
+      <li><a href="/what-is-rakazo/">What is Rakazo?</a></li>
+      <li><a href="/rakazo-github/">Rakazo on GitHub</a></li>
+      <li><a href="/guides/how-rakazo-bots-work/">How Rakazo bots work</a></li>
+      <li><a href="https://rakazo.com" rel="noopener" target="_blank">Official site</a></li>
+      <li><a href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub repo</a></li>
+    </ul>
+  </div>
+<div class="footer-bar"><div class="wrap"><span>© 2026 rakazo.org</span><span>Independent guide, not affiliated with Rakazo</span></div></div>
+</footer>
+</body>
+</html>
