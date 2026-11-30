@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5QCB4236"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Rakazo with Docker: Step-by-Step Guide for Beginners</title>
+<meta name="description" content="Install Rakazo with Docker on Mac, Windows or Linux using the official one-line installer. Requirements, every step, what you'll see, everyday commands and fixes for common errors.">
+<link rel="canonical" href="https://rakazo.org/install/docker/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Install Rakazo with Docker, step by step">
+<meta property="og:description" content="One command, step by step, on Mac, Windows or Linux. With annotated screenshots.">
+<meta property="og:url" content="https://rakazo.org/install/docker/">
+<meta property="og:image" content="https://rakazo.org/images/install-docker/install-docker-featured.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-11-30">
+<meta property="article:modified_time" content="2026-11-30">
+<meta name="theme-color" content="#f97316">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"HowTo","name":"Install Rakazo with Docker","description":"Install the self-hosted Rakazo AI bot platform with Docker using the official installer.","totalTime":"PT15M","supply":[{"@type":"HowToSupply","name":"A computer or server with 2 CPU cores and 4 GB of RAM"}],"tool":[{"@type":"HowToTool","name":"Docker Engine 26 or newer with the Compose plugin"},{"@type":"HowToTool","name":"curl"},{"@type":"HowToTool","name":"OpenSSL"}],"step":[
+{"@type":"HowToStep","name":"Install Docker","text":"Install Docker Desktop on Mac or Windows, or Docker Engine on Linux, and check it with docker compose version."},
+{"@type":"HowToStep","name":"Run the installer","text":"Make a rakazo folder, download install-images.sh and run it with bash."},
+{"@type":"HowToStep","name":"Back up your encryption key","text":"Copy the .env file the installer created to a safe place. ENCRYPTION_KEY cannot be recovered."},
+{"@type":"HowToStep","name":"Create your account","text":"Open http://127.0.0.1:5173 and create an account."},
+{"@type":"HowToStep","name":"Connect a model","text":"In Settings, Models, sign in with Claude or ChatGPT, add an API key, or connect a local model."}]},
+{"@type":"Article","headline":"Install Rakazo with Docker: step-by-step guide for beginners","image":"https://rakazo.org/images/install-docker/install-docker-featured.png","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Organization","name":"Rakazo Guide","url":"https://rakazo.org/"},"publisher":{"@type":"Organization","name":"Rakazo Guide","url":"https://rakazo.org/"},"mainEntityOfPage":"https://rakazo.org/install/docker/"},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rakazo.org/"},{"@type":"ListItem","position":2,"name":"Install","item":"https://rakazo.org/#install"},{"@type":"ListItem","position":3,"name":"Docker","item":"https://rakazo.org/install/docker/"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Do I need to clone the Rakazo repo to install it with Docker?","acceptedAnswer":{"@type":"Answer","text":"No. The installer downloads only the Compose file and settings it needs, then pulls the published images. No clone, Node.js or build is required."}},
+{"@type":"Question","name":"How long does the Rakazo Docker install take?","acceptedAnswer":{"@type":"Answer","text":"Usually 10 to 15 minutes. Most of that is the first download of the Docker images, which depends on your internet speed."}},
+{"@type":"Question","name":"How do I update Rakazo installed with Docker?","acceptedAnswer":{"@type":"Answer","text":"Run bash install-images.sh again in the same folder. It keeps your .env file, pulls the newest stable images and restarts Rakazo."}},
+{"@type":"Question","name":"Where is my Rakazo data stored?","acceptedAnswer":{"@type":"Answer","text":"In Docker volumes created by the stack. Stopping with docker compose down keeps them. Adding -v deletes them, including the database."}}
+]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Rakazo Guide home">
+      <span class="logo" aria-hidden="true">R</span>
+      <span>Rakazo<span class="muted">Guide</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/what-is-rakazo/">What is it</a>
+      <a href="/install/docker/" aria-current="page">Install</a>
+      <a href="/rakazo-github/">GitHub</a>
+      <a href="/#guides">Guides</a>
+      <a href="/#compare">Compare</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="main" class="article">
+  <div class="wrap article-wrap">
+
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/#install">Install</a><span aria-hidden="true">›</span><span>Docker</span></nav>
+
+    <header class="article-head">
+      <p class="eyebrow">Step-by-step guide</p>
+      <h1>Install Rakazo with Docker: a step-by-step guide for beginners</h1>
+      <p class="lead">The official installer sets up all of Rakazo with one command: the app, its database and the computers your bots work on. This guide walks through every step, shows what you'll see, and explains what to do if something goes wrong.</p>
+      <p class="byline">Updated 30 Nov 2026 · Checked against the official installer and self-hosting guide (v0.16) · 10 min read</p>
+    </header>
+
+    <figure class="featured">
+      <img src="/images/install-docker/install-docker-featured.webp" width="1200" height="630" alt="Install Rakazo with Docker title card next to a real screenshot of the install command in the official Rakazo docs">
+    </figure>
+
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#before">Before you start</a></li>
+        <li><a href="#step1">Install Docker</a></li>
+        <li><a href="#step2">Run the installer</a></li>
+        <li><a href="#step3">Back up your key</a></li>
+        <li><a href="#step4">Create your account</a></li>
+        <li><a href="#step5">Connect a model</a></li>
+        <li><a href="#commands">Everyday commands</a></li>
+        <li><a href="#customize">Change settings</a></li>
+        <li><a href="#other-devices">Use it from other devices</a></li>
+        <li><a href="#fix">Fix common problems</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ol>
+    </nav>
+
+    <section id="before">
+      <h2>Before you start</h2>
+      <p>You can install Rakazo on your own Mac, Windows PC or Linux machine, or on a server. These are the official requirements:</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/install-docker/requirements-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-docker/requirements-annotated.webp" width="980" height="350" alt="Annotated screenshot of the What you need section of the official Rakazo self-hosting docs. Arrow 1 points to 2 vCPUs and 4 GB of RAM. Arrow 2 points to Docker Engine 26 or newer. Arrow 3 points to the model requirement." loading="lazy"></a>
+        <figcaption>Tap any screenshot to see it full size. "What you need" in the official self-hosting docs.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>2 CPUs and 4 GB of RAM.</b> Rakazo itself uses about 1 GB. Each busy bot's computer can use up to 2 GB more, so add memory if you'll run several bots at once.</li>
+        <li><b>Docker 26 or newer</b>, with the Compose plugin, plus <code>curl</code> and <code>openssl</code>. Macs and most Linux systems already have the last two.</li>
+        <li><b>An AI model.</b> You can connect one after you sign up, so you don't need it yet.</li>
+      </ol>
+      <p>You'll also need a few gigabytes of free disk space for the Docker images and an internet connection for the first download.</p>
+      <div class="note"><b>On a Mac with Apple silicon?</b> If you only want Rakazo on that Mac, the desktop app can run it for you, without Docker, on macOS 26 or later. See the download steps in <a href="/rakazo-github/#desktop">Rakazo on GitHub</a>. Use this Docker guide for a server or any other computer.</div>
+    </section>
+
+    <section id="step1">
+      <h2>Step 1: Install Docker</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Your computer</th><th scope="col">What to install</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Mac</th><td>Docker Desktop. It includes the Compose plugin.</td></tr>
+            <tr><th scope="row">Windows</th><td>Docker Desktop with the WSL 2 option, plus an Ubuntu terminal from WSL</td></tr>
+            <tr><th scope="row">Linux server</th><td>Nothing yet. Run the installer as root and it installs Docker Engine for you.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="shot">
+        <a class="zoom" href="/images/install-docker/docker-desktop-download-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-docker/docker-desktop-download-annotated.webp" width="1280" height="528" alt="Annotated screenshot of the Docker Desktop product page with an arrow pointing to the Download Docker Desktop button." loading="lazy"></a>
+        <figcaption>The Docker Desktop page at <code>docker.com/products/docker-desktop</code>.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Download Docker Desktop</b>, install it, then <b>open it</b> and wait until it says Docker is running.</li>
+      </ol>
+      <p>Then open a terminal (Terminal on Mac, the Ubuntu app on Windows) and check that Docker and Compose are ready:</p>
+      <div class="codeblock">
+        <pre id="check-cmd"><code>docker --version
+docker compose version</code></pre>
+        <button type="button" class="copy" data-copy="check-cmd" aria-label="Copy check commands">Copy</button>
+      </div>
+      <p>The first line should show version 26 or newer. If the second line says <code>unknown command</code>, the Compose plugin is missing. Docker Desktop includes it, and on Linux you can install the <code>docker-compose-plugin</code> package.</p>
+    </section>
+
+    <section id="step2">
+      <h2>Step 2: Run the installer</h2>
+      <p>Rakazo publishes ready-made Docker images, so you don't need to download the source code or build anything.</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/install-docker/install-command-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-docker/install-command-annotated.webp" width="980" height="410" alt="Annotated screenshot of the Published images section of the official docs. Arrow 1 points to the heading Published images, no checkout. Arrow 2 points to the install command. Arrow 3 points to the description of what the installer does." loading="lazy"></a>
+        <figcaption>The install command in the official self-hosting docs.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>No need to clone.</b> This method doesn't need Git, Node.js or a build step.</li>
+        <li><b>Copy and run this.</b> It's the same command shown below.</li>
+        <li><b>What it does for you.</b> It downloads the settings files, creates <code>.env</code> with random secrets, then downloads and starts everything.</li>
+      </ol>
+      <p>Paste this into your terminal and press Enter:</p>
+      <div class="codeblock">
+        <pre id="install-cmd"><code>mkdir -p rakazo &amp;&amp; cd rakazo &amp;&amp;
+curl -fsSLO https://raw.githubusercontent.com/elie222/rakazo/main/infra/compose/install-images.sh &amp;&amp;
+bash install-images.sh</code></pre>
+        <button type="button" class="copy" data-copy="install-cmd" aria-label="Copy install command">Copy</button>
+      </div>
+      <p>On a fresh Linux server, run it as root (or prefix the last line with <code>sudo</code>) so the installer can install Docker for you.</p>
+      <h3 class="step-h">What you'll see</h3>
+      <p>The first run downloads several images, so it can take a few minutes. These are the installer's own messages, in order:</p>
+      <ol class="terminal-lines">
+        <li><code>Created .env with random secrets.</code><span>Your settings file is ready.</span></li>
+        <li><code>Back up ENCRYPTION_KEY from …/rakazo/.env. Encrypted content cannot be recovered without it.</code><span>Do Step 3 below.</span></li>
+        <li><code>Waiting for healthy services.</code><span>The database, app and worker are starting.</span></li>
+        <li><code>Rakazo is starting at http://127.0.0.1:5173</code><span>Done. Go to Step 4.</span></li>
+      </ol>
+      <div class="note"><b>Saw a warning about "bot computers can reach this host"?</b> On Mac and Windows, Docker Desktop runs inside a virtual machine, so the installer can't add its usual network limits for bot computers. It tells you this and keeps going. That's expected on a personal computer. On a shared server, read the official notes on restricted computer egress.</div>
+    </section>
+
+    <section id="step3">
+      <h2>Step 3: Back up your encryption key</h2>
+      <p>The installer made a file called <code>.env</code> in your <code>rakazo</code> folder. It holds random passwords and an <code>ENCRYPTION_KEY</code> that protects saved logins and app connections. <b>If you lose it, that data can't be recovered.</b></p>
+      <p>Copy the file somewhere safe, like a password manager or an encrypted backup:</p>
+      <div class="codeblock">
+        <pre id="backup-cmd"><code>cp .env ~/rakazo-env-backup</code></pre>
+        <button type="button" class="copy" data-copy="backup-cmd" aria-label="Copy backup command">Copy</button>
+      </div>
+      <div class="note warn"><b>Keep <code>.env</code> private.</b> Never paste it into a chat, an email or a GitHub issue. If you run the installer again, it keeps your existing <code>.env</code> instead of making a new one.</div>
+    </section>
+
+    <section id="step4">
+      <h2>Step 4: Open Rakazo and create your account</h2>
+      <p>Open <code>http://127.0.0.1:5173</code> in your browser on the same computer.</p>
+      <figure class="shot shot-narrow">
+        <a class="zoom" href="/images/install-docker/create-account-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-docker/create-account-annotated.webp" width="880" height="520" alt="Annotated screenshot of the Rakazo Create your account screen. Arrow 1 points to Continue with email. Arrow 2 points to the Sign in link." loading="lazy"></a>
+        <figcaption>The Rakazo "Create your account" screen, shown here on Rakazo's hosted app.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Sign up with email.</b> Google and Apple buttons only work on your own server if you set them up, so email is the simple choice.</li>
+        <li><b>Sign in</b> next time with the same details.</li>
+      </ol>
+      <p>Rakazo then creates your first bot, <b>Chief</b>, and opens its chat. The first account gets no special server rights, which keeps your server safe.</p>
+    </section>
+
+    <section id="step5">
+      <h2>Step 5: Connect an AI model</h2>
+      <p>Bots need a model to think with. Open <b>Settings → Models</b> and pick one of these:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Option</th><th scope="col">Best for</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Claude Pro or Max sign-in</th><td>You already pay for Claude</td></tr>
+            <tr><th scope="row">ChatGPT sign-in (eligible plans)</th><td>You already pay for ChatGPT</td></tr>
+            <tr><th scope="row">An API key (for example OpenRouter)</th><td>Pay only for what you use, with many models from one key</td></tr>
+            <tr><th scope="row">A local model (Ollama, LM Studio)</th><td>Free and fully private, if your computer is powerful enough</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Then go back to Chief's chat and say hello. If it replies, your install works. Next, read <a href="/guides/how-rakazo-bots-work/">How Rakazo bots work</a> to give it a real job.</p>
+    </section>
+
+    <section id="commands">
+      <h2>Everyday commands</h2>
+      <p>Run these from inside your <code>rakazo</code> folder (<code>cd rakazo</code> first).</p>
+      <div class="table-wrap">
+        <table class="cmd-table">
+          <thead><tr><th scope="col">To</th><th scope="col">Run</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Stop Rakazo (keeps your data)</th><td><code>docker compose --env-file .env -f docker-compose.images.yml down</code></td></tr>
+            <tr><th scope="row">Start it again</th><td><code>docker compose --env-file .env -f docker-compose.images.yml up -d</code></td></tr>
+            <tr><th scope="row">See recent logs</th><td><code>docker compose --env-file .env -f docker-compose.images.yml logs --tail 50 api</code></td></tr>
+            <tr><th scope="row">Update to the newest version</th><td><code>bash install-images.sh</code></td></tr>
+            <tr><th scope="row">Make a report for a bug</th><td><code>docker compose -f docker-compose.images.yml exec api node dist/cli/diagnostics.js</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Running the installer again keeps your <code>.env</code>, downloads the newest stable images and restarts Rakazo. By default it follows the <code>latest</code> tag, which only moves to stable releases.</p>
+      <div class="note warn"><b>Never add <code>-v</code> to the stop command</b> unless you want to erase everything. <code>docker compose … down -v</code> deletes the database and all your bots' data.</div>
+    </section>
+
+    <section id="customize">
+      <h2>Change settings before the first start</h2>
+      <p>Want to set your public address, a model key or a specific version first? Prepare the files without starting anything:</p>
+      <div class="codeblock">
+        <pre id="prepare-cmd"><code>bash install-images.sh --prepare-only</code></pre>
+        <button type="button" class="copy" data-copy="prepare-cmd" aria-label="Copy prepare command">Copy</button>
+      </div>
+      <p>The installer prints <code>Rakazo files are ready. Edit .env, then run: bash install-images.sh</code>. Edit <code>.env</code> in any text editor, then run <code>bash install-images.sh</code> to start.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Setting in .env</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>OPENROUTER_API_KEY</code></th><td>Gives every account a model, so nobody has to connect one</td></tr>
+            <tr><th scope="row"><code>RAKAZO_IMAGE_TAG</code></th><td>Pins a version, such as <code>v0.16.0</code>, instead of <code>latest</code></td></tr>
+            <tr><th scope="row"><code>SIGNUP_ALLOWLIST</code></th><td>Only lets these emails or domains sign up, such as <code>you@example.com,@company.com</code></td></tr>
+            <tr><th scope="row"><code>SANDBOX_PROVIDER</code></th><td>Where bot computers run. <code>docker</code> (the default) keeps them on this machine.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Never change <code>ENCRYPTION_KEY</code> or the database passwords after the first start. That breaks the existing install.</p>
+    </section>
+
+    <section id="other-devices">
+      <h2>Use it from other devices</h2>
+      <p>For safety, Rakazo only listens on <code>127.0.0.1</code>, so at first it only works in a browser on the same computer. To use it from your phone or another computer:</p>
+      <ol class="plain-steps">
+        <li><b>On a server you'll use for real:</b> point a domain at it and put HTTPS in front of port 5173, for example with Caddy. Then set the public address in <code>.env</code> as the official production guide describes. Our VPS guide is coming soon.</li>
+        <li><b>On your home network:</b> add the other address, such as a LAN IP or a Tailscale name, to <code>RAKAZO_ALLOWED_HOSTS</code> in <code>.env</code>. Without it, the bot's computer screen stays blank.</li>
+        <li><b>Close sign-ups</b> on any server others can reach. Use <code>SIGNUP_ALLOWLIST</code> so strangers can't create accounts.</li>
+      </ol>
+      <p>Then connect from the desktop or mobile app by choosing <b>Existing instance</b> and entering your <code>https://</code> address.</p>
+    </section>
+
+    <section id="fix">
+      <h2>Fix common problems</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">You see</th><th scope="col">What it means and how to fix it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>Rakazo setup failed: 'docker' is required.</code></th><td>Docker isn't installed. Install Docker Desktop, or on Linux run the installer as root so it installs Docker for you.</td></tr>
+            <tr><th scope="row"><code>the Docker Compose plugin is required.</code></th><td>Docker is there but Compose isn't. Install Docker Desktop, or the <code>docker-compose-plugin</code> package on Linux.</td></tr>
+            <tr><th scope="row"><code>Cannot connect to the Docker daemon</code></th><td>Docker isn't running. Open Docker Desktop and wait until it says it's running, then try again.</td></tr>
+            <tr><th scope="row"><code>could not download …</code></th><td>A network or proxy problem. Check your internet connection, or set <code>HTTPS_PROXY</code> if you're behind a company proxy.</td></tr>
+            <tr><th scope="row"><code>could not pull images.</code></th><td>Docker itself can't reach the image registry. Set the proxy in Docker Desktop's settings, not just in your terminal.</td></tr>
+            <tr><th scope="row">The page at <code>127.0.0.1:5173</code> won't load</th><td>Wait for <code>Rakazo is starting at …</code>, then refresh. If it still fails, check the logs with the command above.</td></tr>
+            <tr><th scope="row">A bot's computer screen stays blank</th><td>You opened Rakazo by an address it doesn't know. Use <code>127.0.0.1:5173</code>, or add your address to <code>RAKAZO_ALLOWED_HOSTS</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Still stuck? Search the Rakazo GitHub issues for your error, then open a "Self-host setup" issue with the diagnostics report. See <a href="/rakazo-github/#help">how to get help on GitHub</a>.</p>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <details><summary>Do I need to clone the Rakazo repo?</summary><p>No. The installer downloads only the Compose file and settings it needs, then pulls the published images. No Git, Node.js or build is needed.</p></details>
+      <details><summary>How long does the install take?</summary><p>Usually 10 to 15 minutes. Most of that is the first image download, which depends on your internet speed.</p></details>
+      <details><summary>Is the Docker install free?</summary><p>Yes. The software is free and open source. You pay only for your AI model, unless you use a free local one, and for a server if you rent one.</p></details>
+      <details><summary>Does it work on an Apple silicon Mac or an ARM server?</summary><p>Yes. Every release is published for both <code>amd64</code> and <code>arm64</code>, so no special version is needed.</p></details>
+      <details><summary>Where is my data stored?</summary><p>In Docker volumes created by the stack. <code>docker compose … down</code> keeps them; adding <code>-v</code> deletes them, including the database.</p></details>
+      <details><summary>Can my bots keep working when my laptop is off?</summary><p>Not on a laptop install. For bots that run around the clock, install Rakazo on a server instead.</p></details>
+    </section>
+
+    <section class="next">
+      <h2>What to read next</h2>
+      <div class="grid next-grid">
+        <a class="post link-card" href="/guides/how-rakazo-bots-work/"><span class="tag">Basics</span><h3>How Rakazo bots work</h3><p>Give your first bot a real job.</p></a>
+        <a class="post link-card" href="/what-is-rakazo/"><span class="tag">Basics</span><h3>What is Rakazo?</h3><p>The beginner's guide to what Rakazo does.</p></a>
+        <a class="post link-card" href="/rakazo-github/"><span class="tag">GitHub</span><h3>Rakazo on GitHub</h3><p>Download the desktop and mobile apps.</p></a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="/"><span class="logo" aria-hidden="true">R</span><span>Rakazo<span class="muted">Guide</span></span></a>
+      <p class="small">Beginner-friendly guides to Rakazo, the open-source AI bot. Screenshots are of public pages, annotated for teaching.</p>
+    </div>
+    <ul>
+      <li><a href="/what-is-rakazo/">What is Rakazo?</a></li>
+      <li><a href="/rakazo-github/">Rakazo on GitHub</a></li>
+      <li><a href="/guides/how-rakazo-bots-work/">How Rakazo bots work</a></li>
+      <li><a href="/install/docker/">Install with Docker</a></li>
+      <li><a href="https://rakazo.com" rel="noopener" target="_blank">Official site</a></li>
+      <li><a href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub repo</a></li>
+    </ul>
+  </div>
+<div class="footer-bar"><div class="wrap"><span>© 2026 rakazo.org</span><span>Independent guide, not affiliated with Rakazo</span></div></div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.getElementById(b.dataset.copy).textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600);
+    }).catch(function () {});
+  });
+});
+</script>
+</body>
+</html>
