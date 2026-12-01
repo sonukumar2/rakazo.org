@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5QCB4236"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Rakazo on Windows: Desktop App Setup Guide for Beginners</title>
+<meta name="description" content="How to install Rakazo on Windows 10 or 11: download the desktop app, choose Rakazo Cloud, This computer or your own server, set up Docker Desktop, and fix common problems. With annotated screenshots.">
+<link rel="canonical" href="https://rakazo.org/install/windows/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Install Rakazo on Windows, step by step">
+<meta property="og:description" content="Desktop app or Docker, step by step for beginners, with annotated screenshots.">
+<meta property="og:url" content="https://rakazo.org/install/windows/">
+<meta property="og:image" content="https://rakazo.org/images/install-windows/install-windows-featured.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-01">
+<meta property="article:modified_time" content="2026-12-01">
+<meta name="theme-color" content="#f97316">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"HowTo","name":"Install Rakazo on Windows","description":"Install the Rakazo desktop app on Windows and run Rakazo on your PC, in the cloud or on your own server.","totalTime":"PT20M","step":[
+{"@type":"HowToStep","name":"Download the Windows installer","text":"On rakazo.com/download, click Download next to Windows, or get Rakazo-Setup.exe from the latest GitHub release."},
+{"@type":"HowToStep","name":"Run the installer","text":"Double-click the downloaded file and open Rakazo when it finishes."},
+{"@type":"HowToStep","name":"Choose a server","text":"Pick Rakazo Cloud, This computer or Existing instance."},
+{"@type":"HowToStep","name":"Let the app set up Docker","text":"For This computer, install Docker Desktop when the app offers it, then open it. The app carries on by itself."},
+{"@type":"HowToStep","name":"Choose where bots run","text":"Choose Docker to keep bots in isolated computers."},
+{"@type":"HowToStep","name":"Create your account and connect a model","text":"Create your account, then connect a model in Settings, Models."}]},
+{"@type":"Article","headline":"Install Rakazo on Windows: desktop app setup guide for beginners","image":"https://rakazo.org/images/install-windows/install-windows-featured.png","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"Rakazo Guide","url":"https://rakazo.org/"},"publisher":{"@type":"Organization","name":"Rakazo Guide","url":"https://rakazo.org/"},"mainEntityOfPage":"https://rakazo.org/install/windows/"},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rakazo.org/"},{"@type":"ListItem","position":2,"name":"Install","item":"https://rakazo.org/install/docker/"},{"@type":"ListItem","position":3,"name":"Windows","item":"https://rakazo.org/install/windows/"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Does Rakazo work on Windows?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is a Rakazo desktop app for Windows. It can connect to Rakazo Cloud, run Rakazo on your PC with Docker Desktop, or connect to your own server."}},
+{"@type":"Question","name":"Do I need Docker to use Rakazo on Windows?","acceptedAnswer":{"@type":"Answer","text":"Only if you choose This computer to run Rakazo on your PC. Rakazo Cloud and Existing instance work without Docker."}},
+{"@type":"Question","name":"Can I use the Rakazo phone app with my Windows PC?","acceptedAnswer":{"@type":"Answer","text":"Not with the This computer setup. It only accepts connections from the same PC. To use your phone too, run Rakazo on a server and connect both apps with Existing instance."}},
+{"@type":"Question","name":"Do my bots stop when I close the Rakazo app on Windows?","acceptedAnswer":{"@type":"Answer","text":"No. A local server keeps running after you close the app, so routines still run. Choose Quit and Stop Bots in the app menu to shut it down."}}
+]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Rakazo Guide home">
+      <span class="logo" aria-hidden="true">R</span>
+      <span>Rakazo<span class="muted">Guide</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/what-is-rakazo/">What is it</a>
+      <a href="/install/docker/" aria-current="page">Install</a>
+      <a href="/rakazo-github/">GitHub</a>
+      <a href="/#guides">Guides</a>
+      <a href="/#compare">Compare</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="main" class="article">
+  <div class="wrap article-wrap">
+
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/install/docker/">Install</a><span aria-hidden="true">›</span><span>Windows</span></nav>
+
+    <header class="article-head">
+      <p class="eyebrow">Step-by-step guide</p>
+      <h1>How to install Rakazo on Windows: the desktop app, step by step</h1>
+      <p class="lead">The Rakazo desktop app is the easiest way to use Rakazo on a Windows PC. It can sign you in to Rakazo's hosted service, run all of Rakazo on your own PC, or connect to a server you already have. This guide covers all three.</p>
+      <p class="byline">Updated 1 Dec 2026 · Checked against the official desktop app docs and Rakazo v0.16.0 · 9 min read</p>
+    </header>
+
+    <figure class="featured">
+      <img src="/images/install-windows/install-windows-featured.webp" width="1200" height="630" alt="Install Rakazo on Windows title card next to a real screenshot of the Rakazo download page">
+    </figure>
+
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#pick">Pick your setup</a></li>
+        <li><a href="#before">Before you start</a></li>
+        <li><a href="#step1">Download the installer</a></li>
+        <li><a href="#step2">Install the app</a></li>
+        <li><a href="#step3">Choose a server</a></li>
+        <li><a href="#step4">Set up Docker Desktop</a></li>
+        <li><a href="#step5">Choose where bots run</a></li>
+        <li><a href="#step6">Create your account</a></li>
+        <li><a href="#daily">Everyday use</a></li>
+        <li><a href="#phone">Use your phone too</a></li>
+        <li><a href="#fix">Fix common problems</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ol>
+    </nav>
+
+    <section id="pick">
+      <h2>Pick your setup</h2>
+      <p>The first time the app opens, it asks where Rakazo should run. Decide now, because it changes what you need:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Option</th><th scope="col">Where your bots run</th><th scope="col">Needs Docker?</th><th scope="col">Best for</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Rakazo Cloud</th><td>Rakazo's servers</td><td>No</td><td>Trying Rakazo quickly</td></tr>
+            <tr><th scope="row">This computer</th><td>Your Windows PC</td><td>Yes, Docker Desktop</td><td>Privacy and no subscription</td></tr>
+            <tr><th scope="row">Existing instance</th><td>A server you already run</td><td>Not on this PC</td><td>Bots that run 24/7, and phone access</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Not sure? Start with <b>This computer</b>. You can switch later with <b>Change Rakazo Server…</b> in the app menu.</p>
+    </section>
+
+    <section id="before">
+      <h2>Before you start</h2>
+      <ul class="check-list">
+        <li><b>A 64-bit Windows 10 or 11 PC.</b> Docker Desktop needs it for the This computer option.</li>
+        <li><b>At least 4 GB of RAM, ideally 8 GB or more.</b> Rakazo itself uses about 1 GB, and each busy bot's computer can use up to 2 GB.</li>
+        <li><b>A few gigabytes of free disk space</b> for the app and Docker images.</li>
+        <li><b>An AI model</b>, such as a Claude or ChatGPT subscription, an API key, or a local model. You connect it after sign-up.</li>
+      </ul>
+    </section>
+
+    <section id="step1">
+      <h2>Step 1: Download the Windows installer</h2>
+      <p>Go to <code>rakazo.com/download</code> in your browser.</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/install-windows/download-windows-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-windows/download-windows-annotated.webp" width="1280" height="620" alt="Annotated screenshot of the Download Rakazo page. Arrow 1 points to the Windows row and its Download button. Arrow 2 points to the note that the apps also connect to your own server." loading="lazy"></a>
+        <figcaption>Tap any screenshot to see it full size. The official Download Rakazo page.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Click Download next to Windows.</b> Your browser saves the installer, usually to your Downloads folder.</li>
+        <li><b>It also works with your own server.</b> You'll pick that in Step 3 if you want it.</li>
+      </ol>
+      <p>You can also download the same installer from the latest release on GitHub. The file is called <code>Rakazo-Setup-0.16.0.exe</code> (149 MB) at the time of writing; the number changes with each version.</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/install-windows/github-exe-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-windows/github-exe-annotated.webp" width="1280" height="420" alt="Annotated screenshot of the Rakazo v0.16.0 release files on GitHub with an arrow pointing to Rakazo-Setup-0.16.0.exe." loading="lazy"></a>
+        <figcaption>The Windows installer in the v0.16.0 release on GitHub. See <a href="/rakazo-github/#desktop">Rakazo on GitHub</a> for a full walkthrough.</figcaption>
+      </figure>
+    </section>
+
+    <section id="step2">
+      <h2>Step 2: Install the app</h2>
+      <ol class="plain-steps">
+        <li>Open your <b>Downloads</b> folder and double-click <code>Rakazo-Setup-…exe</code>.</li>
+        <li>Follow the installer. When it finishes, Rakazo opens. You can also find it later in the Start menu.</li>
+      </ol>
+      <div class="note"><b>Windows shows "Windows protected your PC"?</b> Windows sometimes shows this for newer apps. Only continue if you downloaded the file from <code>rakazo.com</code> or the official <code>elie222/rakazo</code> GitHub releases. If you're not sure where it came from, delete it and download it again from one of those.</div>
+    </section>
+
+    <section id="step3">
+      <h2>Step 3: Choose a server</h2>
+      <p>The app's first screen asks which server to use. These are the three choices from the official docs:</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/install-windows/choose-server-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-windows/choose-server-annotated.webp" width="980" height="540" alt="Annotated screenshot of the Choose a server section in the official desktop app docs. Arrow 1 points to Rakazo Cloud. Arrow 2 points to This computer. Arrow 3 points to Existing instance." loading="lazy"></a>
+        <figcaption>"Choose a server" in the official Desktop app docs.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Rakazo Cloud</b>: sign in with your rakazo.com account. Nothing else to install, so skip to <a href="#daily">Everyday use</a>.</li>
+        <li><b>This computer</b>: runs all of Rakazo on your PC in Docker. Continue with Step 4.</li>
+        <li><b>Existing instance</b>: enter your server's <b>Server address</b> (it must start with <code>https://</code>) and click <b>Check connection</b>.</li>
+      </ol>
+      <p class="small">On a home network, a local address like <code>http://192.168.1.20:5173</code> is also accepted. Public servers must use HTTPS.</p>
+    </section>
+
+    <section id="step4">
+      <h2>Step 4: Set up Docker Desktop (This computer only)</h2>
+      <p>The app handles most of this for you:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">If Docker is…</th><th scope="col">The app…</th><th scope="col">You…</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Not installed</th><td>Offers the Docker Desktop download</td><td>Install Docker Desktop, then open it</td></tr>
+            <tr><th scope="row">Installed but stopped</th><td>Opens Docker for you</td><td>Wait a moment</td></tr>
+            <tr><th scope="row">Running</th><td>Carries on by itself</td><td>Nothing</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="shot">
+        <a class="zoom" href="/images/install-docker/docker-desktop-download-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-docker/docker-desktop-download-annotated.webp" width="1280" height="528" alt="Annotated screenshot of the Docker Desktop product page with an arrow pointing to the Download Docker Desktop button." loading="lazy"></a>
+        <figcaption>The Docker Desktop download page that the app sends you to.</figcaption>
+      </figure>
+      <p>While installing Docker Desktop on Windows, keep the <b>WSL 2</b> option selected if it asks. Windows may ask you to restart. After the restart, open Docker Desktop and wait until it says it's running. The Rakazo app notices and carries on by itself.</p>
+      <p>The first start downloads Rakazo's Docker images, so give it a few minutes on a slow connection.</p>
+    </section>
+
+    <section id="step5">
+      <h2>Step 5: Choose where your bots run</h2>
+      <p>With This computer, the app asks <b>Where should bots run?</b></p>
+      <figure class="shot">
+        <a class="zoom" href="/images/install-windows/bots-use-computer-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-windows/bots-use-computer-annotated.webp" width="980" height="565" alt="Annotated screenshot of the Let bots use this computer section in the official docs. Arrow 1 points to the choice between Docker and Use this computer. Arrow 2 points to the warning that bots can run commands without asking." loading="lazy"></a>
+        <figcaption>"Let bots use this computer" in the official Desktop app docs.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Docker is the safer choice.</b> Each bot gets its own separate computer and can't touch your files.</li>
+        <li><b>Read this warning.</b> With <b>Use this computer</b>, bots work directly on your PC and can run commands without asking.</li>
+      </ol>
+      <p>Pick <b>Docker</b> unless you specifically want bots working with your own files and apps. You can change it later with <b>Computer Access…</b> in the app menu, and <b>Revoke Local Computer Access</b> turns it off. Either way, the app asks <b>Allow bots to use this computer?</b> before anything is granted.</p>
+    </section>
+
+    <section id="step6">
+      <h2>Step 6: Create your account and connect a model</h2>
+      <ol class="plain-steps">
+        <li><b>Create your account.</b> A This computer server is yours alone: after the first account, it accepts no others.</li>
+        <li><b>Connect a model</b> in <b>Settings → Models</b>. Sign in with Claude Pro or Max, or an eligible ChatGPT plan, add an API key, or point it at a local model.</li>
+        <li><b>Say hello to Chief</b>, your first bot. If it replies, you're done.</li>
+      </ol>
+      <p>Now give Chief a real job. Our guide <a href="/guides/how-rakazo-bots-work/">How Rakazo bots work</a> shows you how.</p>
+    </section>
+
+    <section id="daily">
+      <h2>Everyday use on Windows</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">To</th><th scope="col">Do this</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Switch server</th><td><b>Change Rakazo Server…</b> in the app menu, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd></td></tr>
+            <tr><th scope="row">Fully stop Rakazo and your bots</th><td><b>Quit and Stop Bots</b> in the app menu</td></tr>
+            <tr><th scope="row">Update the app</th><td>Click <b>Install update</b> at the bottom of the sidebar when it appears, or <b>Check for Updates…</b> in the app menu</td></tr>
+            <tr><th scope="row">See every shortcut</th><td><kbd>Ctrl</kbd>+<kbd>/</kbd></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note"><b>Closing the window doesn't stop your bots.</b> A local server keeps running after you close the app, so routines still run on time. Use <b>Quit and Stop Bots</b> when you want everything off.</div>
+      <h3 class="step-h">Handy Windows shortcuts</h3>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><th scope="row"><kbd>Ctrl</kbd>+<kbd>N</kbd></th><td>Create a bot, group or space</td></tr>
+            <tr><th scope="row"><kbd>Ctrl</kbd>+<kbd>K</kbd></th><td>Jump to any bot, page or setting</td></tr>
+            <tr><th scope="row"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd></th><td>Connect apps</td></tr>
+            <tr><th scope="row"><kbd>Ctrl</kbd>+<kbd>1</kbd> to <kbd>Ctrl</kbd>+<kbd>9</kbd></th><td>Open one of your first nine bots</td></tr>
+            <tr><th scope="row"><kbd>Ctrl</kbd>+<kbd>I</kbd></th><td>Jump to the message box</td></tr>
+            <tr><th scope="row"><kbd>Alt</kbd>+<kbd>Left</kbd> / <kbd>Alt</kbd>+<kbd>Right</kbd></th><td>Go back or forward</td></tr>
+            <tr><th scope="row"><kbd>Ctrl</kbd>+<kbd>,</kbd></th><td>Open Settings</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="phone">
+      <h2>Want to use your phone too?</h2>
+      <p>The This computer server only listens on your own PC (<code>127.0.0.1:45173</code> by default), so the mobile app can't connect to it, even on the same Wi-Fi. That's on purpose, for safety.</p>
+      <p>To use Rakazo on your phone as well, run Rakazo on a server with the <a href="/install/docker/">Docker installer</a>. Then connect both the Windows app and the phone app to that server with <b>Existing instance</b>. A server also keeps your bots working when your PC is off.</p>
+    </section>
+
+    <section id="fix">
+      <h2>Fix common problems</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Problem</th><th scope="col">Fix</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">The app keeps waiting for Docker</th><td>Open Docker Desktop from the Start menu and wait until it says it's running. The app carries on by itself.</td></tr>
+            <tr><th scope="row">Docker Desktop says WSL needs updating</th><td>Open PowerShell and run <code>wsl --update</code>, then restart Docker Desktop.</td></tr>
+            <tr><th scope="row">Docker Desktop says virtualization is off</th><td>Turn on virtualization (often called Intel VT-x or AMD SVM) in your PC's BIOS or UEFI settings.</td></tr>
+            <tr><th scope="row">My phone can't connect</th><td>That's expected with This computer. Use a server and Existing instance (see above).</td></tr>
+            <tr><th scope="row">Bots still running after I closed the app</th><td>That's on purpose. Choose <b>Quit and Stop Bots</b> to stop them.</td></tr>
+            <tr><th scope="row">Existing instance won't connect</th><td>Check the address starts with <code>https://</code> (or is a local network address), and that the server is running.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Still stuck? Search the Rakazo GitHub issues for your error. See <a href="/rakazo-github/#help">how to get help on GitHub</a>.</p>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <details><summary>Does Rakazo work on Windows?</summary><p>Yes. The Windows desktop app can connect to Rakazo Cloud, run Rakazo on your PC with Docker Desktop, or connect to your own server.</p></details>
+      <details><summary>Do I need Docker?</summary><p>Only for <b>This computer</b>. Rakazo Cloud and Existing instance work without Docker on your PC.</p></details>
+      <details><summary>Is Rakazo free on Windows?</summary><p>The app and running it on your own PC are free. You pay only for your AI model, unless you use a free local one. Rakazo Cloud has its own pricing on rakazo.com.</p></details>
+      <details><summary>Can my phone connect to my Windows PC?</summary><p>Not with This computer. Run Rakazo on a server instead and connect both apps with Existing instance.</p></details>
+      <details><summary>Do my bots stop when I close the app?</summary><p>No. The local server keeps running so routines still work. Choose <b>Quit and Stop Bots</b> to shut it down.</p></details>
+      <details><summary>How do I update Rakazo on Windows?</summary><p>The app downloads updates in the background. Click <b>Install update</b> at the bottom of the sidebar when it appears.</p></details>
+    </section>
+
+    <section class="next">
+      <h2>What to read next</h2>
+      <div class="grid next-grid">
+        <a class="post link-card" href="/guides/how-rakazo-bots-work/"><span class="tag">Basics</span><h3>How Rakazo bots work</h3><p>Give your first bot a real job.</p></a>
+        <a class="post link-card" href="/install/docker/"><span class="tag">Install</span><h3>Install Rakazo with Docker</h3><p>Run it on a server for 24/7 bots.</p></a>
+        <a class="post link-card" href="/rakazo-github/"><span class="tag">GitHub</span><h3>Rakazo on GitHub</h3><p>Downloads, releases and getting help.</p></a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="/"><span class="logo" aria-hidden="true">R</span><span>Rakazo<span class="muted">Guide</span></span></a>
+      <p class="small">Beginner-friendly guides to Rakazo, the open-source AI bot. Screenshots are of public pages, annotated for teaching.</p>
+    </div>
+    <ul>
+      <li><a href="/what-is-rakazo/">What is Rakazo?</a></li>
+      <li><a href="/rakazo-github/">Rakazo on GitHub</a></li>
+      <li><a href="/guides/how-rakazo-bots-work/">How Rakazo bots work</a></li>
+      <li><a href="/install/docker/">Install with Docker</a></li>
+      <li><a href="/install/windows/">Install on Windows</a></li>
+      <li><a href="https://rakazo.com" rel="noopener" target="_blank">Official site</a></li>
+      <li><a href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub repo</a></li>
+    </ul>
+  </div>
+<div class="footer-bar"><div class="wrap"><span>© 2026 rakazo.org</span><span>Independent guide, not affiliated with Rakazo</span></div></div>
+</footer>
+</body>
+</html>

@@ -242,3 +242,6 @@ caption { text-align: left; padding: 10px 18px 0; }
 .terminal-lines code { background: none; color: var(--code-text); padding: 0; font-size: .84rem; }
 .terminal-lines span { color: #a8a29e; font-size: .88rem; }
 .cmd-table td code { font-size: .78rem; white-space: normal; }
+.check-list { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 10px; }
+.check-list li { position: relative; padding-left: 32px; }
+.check-list li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: .8rem; display: grid; place-items: center; }
