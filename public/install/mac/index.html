@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5QCB4236"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Rakazo on Mac: With or Without Docker (Beginner Guide)</title>
+<meta name="description" content="How to install Rakazo on a Mac. Find out if you can skip Docker, check disk space, set up the desktop app step by step, and fix common problems. With annotated screenshots.">
+<link rel="canonical" href="https://rakazo.org/install/mac/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Install Rakazo on a Mac, with or without Docker">
+<meta property="og:description" content="Find out if you can skip Docker, then follow each step with annotated screenshots.">
+<meta property="og:url" content="https://rakazo.org/install/mac/">
+<meta property="og:image" content="https://rakazo.org/images/install-mac/install-mac-featured.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-02">
+<meta property="article:modified_time" content="2026-12-02">
+<meta name="theme-color" content="#f97316">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "How to install Rakazo on a Mac, with or without Docker", "image": "https://rakazo.org/images/install-mac/install-mac-featured.png", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "author": {"@type": "Organization", "name": "Rakazo Guide", "url": "https://rakazo.org/"}, "publisher": {"@type": "Organization", "name": "Rakazo Guide", "url": "https://rakazo.org/"}, "mainEntityOfPage": "https://rakazo.org/install/mac/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rakazo.org/"}, {"@type": "ListItem", "position": 2, "name": "Install", "item": "https://rakazo.org/install/docker/"}, {"@type": "ListItem", "position": 3, "name": "Mac", "item": "https://rakazo.org/install/mac/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I run Rakazo on a Mac without Docker?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, on an Apple silicon Mac with macOS 26 or newer. Other Macs need Docker to run Rakazo locally."}}, {"@type": "Question", "name": "Does Rakazo work on Intel Macs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The app is universal. To run Rakazo on the Mac itself, you need Docker."}}, {"@type": "Question", "name": "How much disk space does it need?", "acceptedAnswer": {"@type": "Answer", "text": "The Docker-free parts take about 3 GB, plus the app and your bots' files."}}, {"@type": "Question", "name": "Do my bots keep working when I quit the app?", "acceptedAnswer": {"@type": "Answer", "text": "Not on the Docker-free setup: the server stops with the app. The Docker version keeps running until you choose Quit and Stop Bots."}}, {"@type": "Question", "name": "How do I update Rakazo on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "The app downloads updates in the background. Click Install update at the bottom of the sidebar when it appears."}}]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Rakazo Guide home">
+      <span class="logo" aria-hidden="true">R</span>
+      <span>Rakazo<span class="muted">Guide</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/what-is-rakazo/">What is it</a>
+      <a href="/install/docker/" aria-current="page">Install</a>
+      <a href="/rakazo-github/">GitHub</a>
+      <a href="/#guides">Guides</a>
+      <a href="/#compare">Compare</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="main" class="article">
+  <div class="wrap article-wrap">
+
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/install/docker/">Install</a><span aria-hidden="true">›</span><span>Mac</span></nav>
+
+    <header class="article-head">
+      <p class="eyebrow">Step-by-step guide</p>
+      <h1>How to install Rakazo on a Mac, with or without Docker</h1>
+      <p class="lead">On a newer Mac, the Rakazo desktop app can run everything without Docker. On an older one, it uses Docker Desktop. This guide helps you find out which applies to you, then walks through the setup.</p>
+      <p class="byline">Updated 2 Dec 2026 · Based on the official docs for Rakazo v0.16.0 · 8 min read</p>
+    </header>
+
+    <figure class="featured">
+      <img src="/images/install-mac/install-mac-featured.webp" width="1200" height="630" alt="Install Rakazo on a Mac title card next to a real screenshot of the Rakazo download page">
+    </figure>
+
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#which">Do you need Docker?</a></li>
+        <li><a href="#space">Check your disk space</a></li>
+        <li><a href="#step1">Download the app</a></li>
+        <li><a href="#step2">Install it</a></li>
+        <li><a href="#step3">Choose a server</a></li>
+        <li><a href="#step4">First start</a></li>
+        <li><a href="#step5">Choose where bots run</a></li>
+        <li><a href="#step6">Create your account</a></li>
+        <li><a href="#quit">What happens when you quit</a></li>
+        <li><a href="#move">Move from Docker</a></li>
+        <li><a href="#fix">Fix common problems</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ol>
+    </nav>
+
+    <section id="which">
+      <h2>Do you need Docker?</h2>
+      <p>Click the Apple menu, then <b>About This Mac</b>. Look at the <b>Chip</b> (or Processor) and the <b>macOS</b> version, then find your row:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Your Mac</th><th scope="col">Docker for "This computer"?</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Apple chip (M1 or newer), macOS 26 or newer</th><td class="yes">Not needed</td></tr>
+            <tr><th scope="row">Apple chip, macOS 15 or older</th><td>Needed</td></tr>
+            <tr><th scope="row">Intel processor, any macOS</th><td>Needed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="shot">
+        <a class="zoom" href="/images/install-mac/mac-without-docker-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-mac/mac-without-docker-annotated.webp" width="930" height="240" alt="Annotated screenshot of the official doc This computer on a Mac without Docker. The arrow points to the requirement: Apple silicon Macs with macOS 26 or newer." loading="lazy"></a>
+        <figcaption>Tap any screenshot to see it full size. The requirement in Rakazo's own documentation on GitHub.</figcaption>
+      </figure>
+      <p>Using Rakazo Cloud or a server you already have? Then you don't need Docker on any Mac.</p>
+    </section>
+
+    <section id="space">
+      <h2>Check your disk space</h2>
+      <p>The Mac app is a 265 MB download. If you run Rakazo on your Mac without Docker, it fetches the rest the first time it starts:</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/install-mac/mac-downloads-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-mac/mac-downloads-annotated.webp" width="930" height="510" alt="Annotated screenshot of the official table of what Rakazo downloads on a Mac without Docker. Arrow 1 points to the On disk column, about 3 GB in total. Arrow 2 points to the 1.58 GB computer image." loading="lazy"></a>
+        <figcaption>What gets downloaded for a Docker-free setup, from the official docs.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>About 3 GB on disk in total</b>, before your bots save any files. We suggest having at least 10 GB free.</li>
+        <li><b>The biggest part is the bots' computer</b> (1.58 GB). It downloads in the background once Rakazo is ready.</li>
+      </ol>
+      <p>For memory, each bot computer gets 2 GB by default on this setup. A Mac with 16 GB is more comfortable than one with 8 GB if you'll run several bots.</p>
+    </section>
+
+    <section id="step1">
+      <h2>Step 1: Download the app</h2>
+      <p>Go to <code>rakazo.com/download</code>.</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/install-mac/download-mac-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-mac/download-mac-annotated.webp" width="1280" height="550" alt="Annotated screenshot of the Download Rakazo page with an arrow pointing to the macOS row and its Download button." loading="lazy"></a>
+        <figcaption>The official Download Rakazo page.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Click Download next to macOS.</b> There's one Mac version. It works on both Apple and Intel chips.</li>
+      </ol>
+      <p>You can also get it from the latest GitHub release. Pick the file ending in <code>-universal.dmg</code>:</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/install-mac/github-dmg-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-mac/github-dmg-annotated.webp" width="1280" height="320" alt="Annotated screenshot of the Rakazo v0.16.0 files on GitHub with an arrow pointing to Rakazo-0.16.0-universal.dmg." loading="lazy"></a>
+        <figcaption>The Mac file in the v0.16.0 release. Skip <code>rakazo-server-darwin-arm64</code>: the app downloads that itself.</figcaption>
+      </figure>
+    </section>
+
+    <section id="step2">
+      <h2>Step 2: Install it</h2>
+      <ol class="plain-steps">
+        <li>Open the <code>.dmg</code> file in your <b>Downloads</b> folder.</li>
+        <li>Drag <b>Rakazo</b> into <b>Applications</b>.</li>
+        <li>Open Rakazo from Applications. If macOS asks whether to open an app downloaded from the internet, check the name, then click <b>Open</b>.</li>
+      </ol>
+      <div class="note"><b>macOS refuses to open it?</b> Don't work around the warning. Delete the file and download it again from <code>rakazo.com</code> or the official <code>elie222/rakazo</code> releases.</div>
+    </section>
+
+    <section id="step3">
+      <h2>Step 3: Choose a server</h2>
+      <p>The first time it opens, the app asks which server to use.</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/install-mac/choose-server-mac-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-mac/choose-server-mac-annotated.webp" width="980" height="540" alt="Annotated screenshot of Choose a server in the official desktop app docs. Arrow 1 points to Rakazo Cloud, arrow 2 to This computer, arrow 3 to Existing instance." loading="lazy"></a>
+        <figcaption>"Choose a server" in the official Desktop app docs. This page describes the Docker version of This computer.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Rakazo Cloud:</b> sign in to your rakazo.com account. You can skip Steps 4 and 5.</li>
+        <li><b>This computer:</b> run everything on your Mac. Continue with Step 4.</li>
+        <li><b>Existing instance:</b> enter your own server's address and click <b>Check connection</b>.</li>
+      </ol>
+    </section>
+
+    <section id="step4">
+      <h2>Step 4: First start on "This computer"</h2>
+      <div class="paths">
+        <div class="path">
+          <span class="tag">Apple chip, macOS 26+</span>
+          <h3>Without Docker</h3>
+          <ol>
+            <li>Choose <b>This computer</b>.</li>
+            <li>Wait while the app downloads what it needs. You'll see progress for each part.</li>
+            <li>The docs say the first start takes about a minute plus download time. Later starts take about 5 seconds.</li>
+          </ol>
+        </div>
+        <div class="path">
+          <span class="tag">Intel or older macOS</span>
+          <h3>With Docker Desktop</h3>
+          <ol>
+            <li>Choose <b>This computer</b>.</li>
+            <li>If Docker is missing, the app offers the Docker Desktop download. Install it and open it.</li>
+            <li>The app continues by itself once Docker is running.</li>
+          </ol>
+        </div>
+      </div>
+      <p class="small">Already using OrbStack? The README lists it as a supported way to run the Docker version.</p>
+    </section>
+
+    <section id="step5">
+      <h2>Step 5: Choose where bots run</h2>
+      <p>The app asks <b>Where should bots run?</b> Keep bots in their own isolated computers, which the docs call the <b>Docker</b> choice. The other choice, <b>Use this Mac</b>, lets them work directly on your Mac.</p>
+      <div class="note warn"><b>Be careful with "Use this Mac".</b> The official docs warn that bots can then run commands without asking. They can also read your files. Change it later with <b>Computer Access…</b> in the app menu, or turn it off with <b>Revoke Local Computer Access</b>.</div>
+      <p>If you do let bots use apps on your screen, macOS also needs you to allow Rakazo under <b>Accessibility</b> and <b>Screen Recording</b> in System Settings.</p>
+    </section>
+
+    <section id="step6">
+      <h2>Step 6: Create your account and connect a model</h2>
+      <ol class="plain-steps">
+        <li><b>Create your account.</b> A This computer server accepts only one.</li>
+        <li><b>Open Settings → Models</b> and connect Claude, ChatGPT, an API key or a local model.</li>
+        <li><b>Say hello to Chief</b>, your first bot. If it answers, everything works.</li>
+      </ol>
+      <p>Next, read <a href="/guides/how-rakazo-bots-work/">How Rakazo bots work</a> to give it a job.</p>
+    </section>
+
+    <section id="quit">
+      <h2>What happens when you quit the app</h2>
+      <p>This is the biggest everyday difference between the two setups:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col"></th><th scope="col">Without Docker</th><th scope="col">With Docker</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">You quit Rakazo</th><td>The server and your bots stop</td><td>They keep running in Docker</td></tr>
+            <tr><th scope="row">Routines</th><td>Run only while the app is open</td><td>Still run while Docker is running</td></tr>
+            <tr><th scope="row">To stop everything</th><td>Quit the app</td><td>Choose <b>Quit and Stop Bots</b> in the app menu</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Either way, nothing runs while your Mac is off. For bots that work around the clock, <a href="/install/docker/">install Rakazo on a server</a> and connect with <b>Existing instance</b>. That's also how you use the phone app, because it can't reach a This computer server.</p>
+    </section>
+
+    <section id="move">
+      <h2>Move from Docker to Docker-free</h2>
+      <p>If you already run the Docker version on a supported Mac, the app asks once, while Docker is running: <b>Run Rakazo without Docker?</b></p>
+      <ul class="check-list">
+        <li><b>Move</b> copies your bots and data across, then stops the old Docker version. It doesn't delete the old data.</li>
+        <li><b>Keep Docker</b> leaves everything as it is.</li>
+      </ul>
+      <p>If the move fails, the docs say your Docker data is untouched and <b>Retry</b> runs it again. There's no automatic way to move back, so anything you do after moving stays in the new setup.</p>
+    </section>
+
+    <section id="fix">
+      <h2>Fix common problems</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Problem</th><th scope="col">What to do</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">The app asks for Docker on an Apple chip Mac</th><td>Check that you have macOS 26 or newer. If you used the Docker version before, the app may be keeping that setup.</td></tr>
+            <tr><th scope="row">The first start fails or stalls</th><td>Check your internet connection and free disk space, then try again.</td></tr>
+            <tr><th scope="row">It says to update or quit another <code>container</code> system</th><td>You have an older copy of Apple's <code>container</code> tool running. Update it to 1.7.0 or newer, or quit it.</td></tr>
+            <tr><th scope="row">Routines didn't run overnight</th><td>On the Docker-free setup the app must stay open, and the Mac must be awake.</td></tr>
+            <tr><th scope="row">Dictation doesn't work</th><td>Allow Rakazo under <b>Speech Recognition</b> and <b>Microphone</b> in System Settings.</td></tr>
+            <tr><th scope="row">You picked the wrong server</th><td>Choose <b>Change Rakazo Server…</b> in the app menu, or press <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Still stuck? See <a href="/rakazo-github/#help">how to get help on GitHub</a>.</p>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <details><summary>Can I run Rakazo on a Mac without Docker?</summary><p>Yes, on an Apple silicon Mac with macOS 26 or newer. Other Macs need Docker to run Rakazo locally.</p></details>
+      <details><summary>Does Rakazo work on Intel Macs?</summary><p>Yes. The app is universal. To run Rakazo on the Mac itself, you need Docker.</p></details>
+      <details><summary>How much disk space does it need?</summary><p>The Docker-free parts take about 3 GB, plus the app and your bots' files.</p></details>
+      <details><summary>Do my bots keep working when I quit the app?</summary><p>Not on the Docker-free setup: the server stops with the app. The Docker version keeps running until you choose <b>Quit and Stop Bots</b>.</p></details>
+      <details><summary>How do I update Rakazo on a Mac?</summary><p>The app downloads updates in the background. Click <b>Install update</b> at the bottom of the sidebar when it appears.</p></details>
+    </section>
+
+    <section class="next">
+      <h2>What to read next</h2>
+      <div class="grid next-grid">
+        <a class="post link-card" href="/guides/how-rakazo-bots-work/"><span class="tag">Basics</span><h3>How Rakazo bots work</h3><p>Give your first bot a real job.</p></a>
+        <a class="post link-card" href="/install/docker/"><span class="tag">Install</span><h3>Install Rakazo with Docker</h3><p>Run it on a server for 24/7 bots.</p></a>
+        <a class="post link-card" href="/install/windows/"><span class="tag">Install</span><h3>Install Rakazo on Windows</h3><p>The desktop app on a PC.</p></a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="/"><span class="logo" aria-hidden="true">R</span><span>Rakazo<span class="muted">Guide</span></span></a>
+      <p class="small">Beginner-friendly guides to Rakazo, the open-source AI bot. Screenshots are of public pages, annotated for teaching.</p>
+    </div>
+    <ul>
+      <li><a href="/what-is-rakazo/">What is Rakazo?</a></li>
+      <li><a href="/rakazo-github/">Rakazo on GitHub</a></li>
+      <li><a href="/guides/how-rakazo-bots-work/">How Rakazo bots work</a></li>
+      <li><a href="/install/docker/">Install with Docker</a></li>
+      <li><a href="/install/windows/">Install on Windows</a></li>
+      <li><a href="/install/mac/">Install on Mac</a></li>
+      <li><a href="https://rakazo.com" rel="noopener" target="_blank">Official site</a></li>
+      <li><a href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub repo</a></li>
+    </ul>
+  </div>
+<div class="footer-bar"><div class="wrap"><span>© 2026 rakazo.org</span><span>Independent guide, not affiliated with Rakazo</span></div></div>
+</footer>
+</body>
+</html>
