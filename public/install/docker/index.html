@@ -21,7 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="article:published_time" content="2026-11-30">
-<meta property="article:modified_time" content="2026-11-30">
+<meta property="article:modified_time" content="2026-12-03">
 <meta name="theme-color" content="#f97316">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +36,7 @@
 {"@type":"HowToStep","name":"Back up your encryption key","text":"Copy the .env file the installer created to a safe place. ENCRYPTION_KEY cannot be recovered."},
 {"@type":"HowToStep","name":"Create your account","text":"Open http://127.0.0.1:5173 and create an account."},
 {"@type":"HowToStep","name":"Connect a model","text":"In Settings, Models, sign in with Claude or ChatGPT, add an API key, or connect a local model."}]},
-{"@type":"Article","headline":"Install Rakazo with Docker: step-by-step guide for beginners","image":"https://rakazo.org/images/install-docker/install-docker-featured.png","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Organization","name":"Rakazo Guide","url":"https://rakazo.org/"},"publisher":{"@type":"Organization","name":"Rakazo Guide","url":"https://rakazo.org/"},"mainEntityOfPage":"https://rakazo.org/install/docker/"},
+{"@type":"Article","headline":"Install Rakazo with Docker: step-by-step guide for beginners","image":"https://rakazo.org/images/install-docker/install-docker-featured.png","datePublished":"2026-11-30","dateModified":"2026-12-03","author":{"@type":"Organization","name":"Rakazo Guide","url":"https://rakazo.org/"},"publisher":{"@type":"Organization","name":"Rakazo Guide","url":"https://rakazo.org/"},"mainEntityOfPage":"https://rakazo.org/install/docker/"},
 {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rakazo.org/"},{"@type":"ListItem","position":2,"name":"Install","item":"https://rakazo.org/#install"},{"@type":"ListItem","position":3,"name":"Docker","item":"https://rakazo.org/install/docker/"}]},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Do I need to clone the Rakazo repo to install it with Docker?","acceptedAnswer":{"@type":"Answer","text":"No. The installer downloads only the Compose file and settings it needs, then pulls the published images. No clone, Node.js or build is required."}},
@@ -76,7 +76,7 @@
       <p class="eyebrow">Step-by-step guide</p>
       <h1>Install Rakazo with Docker: a step-by-step guide for beginners</h1>
       <p class="lead">The official installer sets up all of Rakazo with one command: the app, its database and the computers your bots work on. This guide walks through every step, shows what you'll see, and explains what to do if something goes wrong.</p>
-      <p class="byline">Updated 30 Nov 2026 · Checked against the official installer and self-hosting guide (v0.16) · 10 min read</p>
+      <p class="byline">Updated 3 Dec 2026 · Checked against the official installer and self-hosting guide (v0.16) · 10 min read</p>
     </header>
 
     <figure class="featured">
@@ -263,10 +263,11 @@ bash install-images.sh</code></pre>
       <p>For safety, Rakazo only listens on <code>127.0.0.1</code>, so at first it only works in a browser on the same computer. To use it from your phone or another computer:</p>
       <ol class="plain-steps">
         <li><b>On a server you'll use for real:</b> point a domain at it and put HTTPS in front of port 5173, for example with Caddy. Then set the public address in <code>.env</code> as the official production guide describes. Our VPS guide is coming soon.</li>
-        <li><b>On your home network:</b> add the other address, such as a LAN IP or a Tailscale name, to <code>RAKAZO_ALLOWED_HOSTS</code> in <code>.env</code>. Without it, the bot's computer screen stays blank.</li>
+        <li><b>With Tailscale:</b> the official stack has a built-in Tailscale option that gives your server a private HTTPS address. Follow "Connecting a phone over Tailscale" in <code>docs/self-host-clients.md</code> in the repo.</li>
+        <li><b>On your home network:</b> in <code>.env</code>, set <code>RAKAZO_WEB_BIND=0.0.0.0</code>, and set <code>WEB_ORIGIN</code>, <code>BETTER_AUTH_URL</code> and <code>API_URL</code> to <code>http://YOUR-LAN-IP:5173</code>. Then run the "Start it again" command above, and allow port 5173 only from your own network in the firewall. This sends sign-in details over plain HTTP, so the official docs recommend Tailscale or HTTPS instead.</li>
         <li><b>Close sign-ups</b> on any server others can reach. Use <code>SIGNUP_ALLOWLIST</code> so strangers can't create accounts.</li>
       </ol>
-      <p>Then connect from the desktop or mobile app by choosing <b>Existing instance</b> and entering your <code>https://</code> address.</p>
+      <p>Then connect your apps. On desktop, choose <b>Existing instance</b>. On a phone, tap <b>Use a custom server</b> on the sign-in screen. Enter the same address you set as <code>WEB_ORIGIN</code>. See <a href="/install/apps/">Rakazo apps</a> for the downloads.</p>
     </section>
 
     <section id="fix">
@@ -323,6 +324,7 @@ bash install-images.sh</code></pre>
       <li><a href="/install/docker/">Install with Docker</a></li>
       <li><a href="/install/windows/">Install on Windows</a></li>
       <li><a href="/install/mac/">Install on Mac</a></li>
+      <li><a href="/install/apps/">Rakazo apps</a></li>
       <li><a href="https://rakazo.com" rel="noopener" target="_blank">Official site</a></li>
       <li><a href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub repo</a></li>
     </ul>

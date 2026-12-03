@@ -21,7 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="article:published_time" content="2026-12-01">
-<meta property="article:modified_time" content="2026-12-01">
+<meta property="article:modified_time" content="2026-12-03">
 <meta name="theme-color" content="#f97316">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,12 +37,12 @@
 {"@type":"HowToStep","name":"Let the app set up Docker","text":"For This computer, install Docker Desktop when the app offers it, then open it. The app carries on by itself."},
 {"@type":"HowToStep","name":"Choose where bots run","text":"Choose Docker to keep bots in isolated computers."},
 {"@type":"HowToStep","name":"Create your account and connect a model","text":"Create your account, then connect a model in Settings, Models."}]},
-{"@type":"Article","headline":"Install Rakazo on Windows: desktop app setup guide for beginners","image":"https://rakazo.org/images/install-windows/install-windows-featured.png","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"Rakazo Guide","url":"https://rakazo.org/"},"publisher":{"@type":"Organization","name":"Rakazo Guide","url":"https://rakazo.org/"},"mainEntityOfPage":"https://rakazo.org/install/windows/"},
+{"@type":"Article","headline":"Install Rakazo on Windows: desktop app setup guide for beginners","image":"https://rakazo.org/images/install-windows/install-windows-featured.png","datePublished":"2026-12-01","dateModified":"2026-12-03","author":{"@type":"Organization","name":"Rakazo Guide","url":"https://rakazo.org/"},"publisher":{"@type":"Organization","name":"Rakazo Guide","url":"https://rakazo.org/"},"mainEntityOfPage":"https://rakazo.org/install/windows/"},
 {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rakazo.org/"},{"@type":"ListItem","position":2,"name":"Install","item":"https://rakazo.org/install/docker/"},{"@type":"ListItem","position":3,"name":"Windows","item":"https://rakazo.org/install/windows/"}]},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Does Rakazo work on Windows?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is a Rakazo desktop app for Windows. It can connect to Rakazo Cloud, run Rakazo on your PC with Docker Desktop, or connect to your own server."}},
 {"@type":"Question","name":"Do I need Docker to use Rakazo on Windows?","acceptedAnswer":{"@type":"Answer","text":"Only if you choose This computer to run Rakazo on your PC. Rakazo Cloud and Existing instance work without Docker."}},
-{"@type":"Question","name":"Can I use the Rakazo phone app with my Windows PC?","acceptedAnswer":{"@type":"Answer","text":"Not with the This computer setup. It only accepts connections from the same PC. To use your phone too, run Rakazo on a server and connect both apps with Existing instance."}},
+{"@type":"Question","name":"Can I use the Rakazo phone app with my Windows PC?","acceptedAnswer":{"@type":"Answer","text":"Not with the This computer setup. It only accepts connections from the same PC. To use your phone too, run Rakazo on a server and connect both apps to it: Existing instance on the PC, Use a custom server on the phone."}},
 {"@type":"Question","name":"Do my bots stop when I close the Rakazo app on Windows?","acceptedAnswer":{"@type":"Answer","text":"No. A local server keeps running after you close the app, so routines still run. Choose Quit and Stop Bots in the app menu to shut it down."}}
 ]}]}
 </script>
@@ -77,7 +77,7 @@
       <p class="eyebrow">Step-by-step guide</p>
       <h1>How to install Rakazo on Windows: the desktop app, step by step</h1>
       <p class="lead">The Rakazo desktop app is the easiest way to use Rakazo on a Windows PC. It can sign you in to Rakazo's hosted service, run all of Rakazo on your own PC, or connect to a server you already have. This guide covers all three.</p>
-      <p class="byline">Updated 1 Dec 2026 · Checked against the official desktop app docs and Rakazo v0.16.0 · 9 min read</p>
+      <p class="byline">Updated 3 Dec 2026 · Checked against the official desktop app docs and Rakazo v0.16.0 · 9 min read</p>
     </header>
 
     <figure class="featured">
@@ -248,7 +248,7 @@
     <section id="phone">
       <h2>Want to use your phone too?</h2>
       <p>The This computer server only listens on your own PC (<code>127.0.0.1:45173</code> by default), so the mobile app can't connect to it, even on the same Wi-Fi. That's on purpose, for safety.</p>
-      <p>To use Rakazo on your phone as well, run Rakazo on a server with the <a href="/install/docker/">Docker installer</a>. Then connect both the Windows app and the phone app to that server with <b>Existing instance</b>. A server also keeps your bots working when your PC is off.</p>
+      <p>To use Rakazo on your phone as well, run Rakazo on a server with the <a href="/install/docker/">Docker installer</a>. Then connect both to that server: choose <b>Existing instance</b> in the Windows app, and tap <b>Use a custom server</b> in the <a href="/install/apps/">phone app</a>. A server also keeps your bots working when your PC is off.</p>
     </section>
 
     <section id="fix">
@@ -260,7 +260,7 @@
             <tr><th scope="row">The app keeps waiting for Docker</th><td>Open Docker Desktop from the Start menu and wait until it says it's running. The app carries on by itself.</td></tr>
             <tr><th scope="row">Docker Desktop says WSL needs updating</th><td>Open PowerShell and run <code>wsl --update</code>, then restart Docker Desktop.</td></tr>
             <tr><th scope="row">Docker Desktop says virtualization is off</th><td>Turn on virtualization (often called Intel VT-x or AMD SVM) in your PC's BIOS or UEFI settings.</td></tr>
-            <tr><th scope="row">My phone can't connect</th><td>That's expected with This computer. Use a server and Existing instance (see above).</td></tr>
+            <tr><th scope="row">My phone can't connect</th><td>That's expected with This computer. Use a server instead (see above).</td></tr>
             <tr><th scope="row">Bots still running after I closed the app</th><td>That's on purpose. Choose <b>Quit and Stop Bots</b> to stop them.</td></tr>
             <tr><th scope="row">Existing instance won't connect</th><td>Check the address starts with <code>https://</code> (or is a local network address), and that the server is running.</td></tr>
           </tbody>
@@ -274,7 +274,7 @@
       <details><summary>Does Rakazo work on Windows?</summary><p>Yes. The Windows desktop app can connect to Rakazo Cloud, run Rakazo on your PC with Docker Desktop, or connect to your own server.</p></details>
       <details><summary>Do I need Docker?</summary><p>Only for <b>This computer</b>. Rakazo Cloud and Existing instance work without Docker on your PC.</p></details>
       <details><summary>Is Rakazo free on Windows?</summary><p>The app and running it on your own PC are free. You pay only for your AI model, unless you use a free local one. Rakazo Cloud has its own pricing on rakazo.com.</p></details>
-      <details><summary>Can my phone connect to my Windows PC?</summary><p>Not with This computer. Run Rakazo on a server instead and connect both apps with Existing instance.</p></details>
+      <details><summary>Can my phone connect to my Windows PC?</summary><p>Not with This computer. Run Rakazo on a server instead and connect both apps to it: Existing instance on the PC, Use a custom server on the phone.</p></details>
       <details><summary>Do my bots stop when I close the app?</summary><p>No. The local server keeps running so routines still work. Choose <b>Quit and Stop Bots</b> to shut it down.</p></details>
       <details><summary>How do I update Rakazo on Windows?</summary><p>The app downloads updates in the background. Click <b>Install update</b> at the bottom of the sidebar when it appears.</p></details>
     </section>
@@ -304,6 +304,7 @@
       <li><a href="/install/docker/">Install with Docker</a></li>
       <li><a href="/install/windows/">Install on Windows</a></li>
       <li><a href="/install/mac/">Install on Mac</a></li>
+      <li><a href="/install/apps/">Rakazo apps</a></li>
       <li><a href="https://rakazo.com" rel="noopener" target="_blank">Official site</a></li>
       <li><a href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub repo</a></li>
     </ul>
