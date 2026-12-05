@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5QCB4236"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rakazo Cloud vs Self-Hosting: Which Should You Choose?</title>
+<meta name="description" content="Rakazo Cloud or self-hosted Rakazo? Compare cost, setup effort, privacy and features side by side, including which features are self-host only, and how to switch later.">
+<link rel="canonical" href="https://rakazo.org/rakazo-cloud-vs-self-host/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rakazo Cloud vs self-hosting: which should you choose?">
+<meta property="og:description" content="Cost, effort, privacy and features, side by side.">
+<meta property="og:url" content="https://rakazo.org/rakazo-cloud-vs-self-host/">
+<meta property="og:image" content="https://rakazo.org/images/rakazo-cloud-vs-self-host/is-rakazo-free-featured.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-05">
+<meta property="article:modified_time" content="2026-12-05">
+<meta name="theme-color" content="#f97316">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Rakazo Cloud vs self-hosting: which should you choose?", "image": "https://rakazo.org/images/rakazo-cloud-vs-self-host/rakazo-cloud-vs-self-host-featured.png", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Rakazo Guide", "url": "https://rakazo.org/"}, "publisher": {"@type": "Organization", "name": "Rakazo Guide", "url": "https://rakazo.org/"}, "mainEntityOfPage": "https://rakazo.org/rakazo-cloud-vs-self-host/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rakazo.org/"}, {"@type": "ListItem", "position": 2, "name": "Rakazo Cloud vs self-hosting", "item": "https://rakazo.org/rakazo-cloud-vs-self-host/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Rakazo Cloud the same software as self-hosted Rakazo?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Both run the same open-source Rakazo. A few features are self-host only for now, such as Telegram, WhatsApp, iMessage, image and video generation, and local models."}}, {"@type": "Question", "name": "Which is cheaper?", "acceptedAnswer": {"@type": "Answer", "text": "Self-hosting is free, so it's cheaper unless you need to rent a server. Rakazo Cloud starts at $15 a month. In both cases you also pay for your AI model, unless you use a free local one or a plan you already have."}}, {"@type": "Question", "name": "Is self-hosting more private?", "acceptedAnswer": {"@type": "Answer", "text": "Rakazo's own data stays on your machine, but prompts still go to your model provider unless you use a local model."}}, {"@type": "Question", "name": "Can I move from Rakazo Cloud to my own server?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use Export data in Settings → General on rakazo.com, then Import data on your own server."}}, {"@type": "Question", "name": "Is Rakazo Cloud ready for serious use?", "acceptedAnswer": {"@type": "Answer", "text": "The official self-hosting page still calls it beta. Try it with the 7-day free trial before relying on it."}}, {"@type": "Question", "name": "Do I need technical skills to self-host?", "acceptedAnswer": {"@type": "Answer", "text": "Some comfort with installing apps helps. The desktop app's This computer option is the easiest way, and our install guides walk through every step."}}]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Rakazo Guide home">
+      <span class="logo" aria-hidden="true">R</span>
+      <span>Rakazo<span class="muted">Guide</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/what-is-rakazo/">What is it</a>
+      <a href="/install/docker/">Install</a>
+      <a href="/rakazo-github/">GitHub</a>
+      <a href="/#guides">Guides</a>
+      <a href="/#compare">Compare</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="main" class="article">
+  <div class="wrap article-wrap">
+
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span>Rakazo Cloud vs self-hosting</span></nav>
+
+    <header class="article-head">
+      <p class="eyebrow">Comparison</p>
+      <h1>Rakazo Cloud vs self-hosting: which should you choose?</h1>
+      <p class="lead">You can let Rakazo run everything for you on Rakazo Cloud, or run the same open-source software yourself. This guide compares cost, effort, privacy and features, so you can pick the one that fits.</p>
+      <p class="byline">Updated 5 Dec 2026 · Based on the official pricing, docs and self-hosting page · 8 min read</p>
+    </header>
+
+    <figure class="featured">
+      <img src="/images/rakazo-cloud-vs-self-host/rakazo-cloud-vs-self-host-featured.webp" width="1200" height="630" alt="Rakazo Cloud or self-host? title card next to a real screenshot of the official list of features that are self-host only for now">
+    </figure>
+
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#glance">At a glance</a></li>
+        <li><a href="#cloud">When Rakazo Cloud fits</a></li>
+        <li><a href="#self">When self-hosting fits</a></li>
+        <li><a href="#only">Features only on self-hosting</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#cost">Cost</a></li>
+        <li><a href="#work">The work involved</a></li>
+        <li><a href="#switch">Switching later</a></li>
+        <li><a href="#pick">Pick in 30 seconds</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ol>
+    </nav>
+
+    <section id="glance">
+      <h2>At a glance</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col"></th><th scope="col">Rakazo Cloud</th><th scope="col">Self-hosted</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Who runs it</th><td>Rakazo</td><td>You</td></tr>
+            <tr><th scope="row">Price</th><td>From $15 a month, 7-day free trial</td><td class="yes">Free software</td></tr>
+            <tr><th scope="row">Setup</th><td class="yes">Sign up and go</td><td>Install Docker or the desktop app</td></tr>
+            <tr><th scope="row">Always on</th><td class="yes">Yes</td><td>Only if your machine is</td></tr>
+            <tr><th scope="row">Updates and backups</th><td class="yes">Handled for you</td><td>Your job</td></tr>
+            <tr><th scope="row">Where your data lives</th><td>Rakazo's servers (EU hosting available)</td><td class="yes">Your machine</td></tr>
+            <tr><th scope="row">Bot computer time</th><td>Capped by plan</td><td class="yes">Unlimited</td></tr>
+            <tr><th scope="row">Telegram, WhatsApp, iMessage</th><td>Not yet</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Local models</th><td>Not yet</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Status</th><td>Beta</td><td>Open source, Apache-2.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Both run the same Rakazo, so bots, memory, routines, approvals and apps work the same way.</p>
+    </section>
+
+    <section id="cloud">
+      <h2>When Rakazo Cloud fits</h2>
+      <ul class="check-list">
+        <li><b>You want to start in minutes.</b> Sign up, connect a model and talk to your first bot. Nothing to install.</li>
+        <li><b>You want bots that run around the clock</b> without keeping a computer on or renting a server.</li>
+        <li><b>You'd rather not maintain anything.</b> No updates, backups or security settings to manage.</li>
+        <li><b>You use your phone a lot.</b> The phone apps sign straight in to rakazo.com, with no server address to set up.</li>
+        <li><b>You want one bill</b> for hosting, computer time and the model, with Rakazo credits.</li>
+      </ul>
+      <p>Rakazo Cloud is still marked as <b>beta</b> on the official self-hosting page, so expect it to change.</p>
+    </section>
+
+    <section id="self">
+      <h2>When self-hosting fits</h2>
+      <figure class="shot">
+        <a class="zoom" href="/images/rakazo-cloud-vs-self-host/what-self-hosting-gives-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/rakazo-cloud-vs-self-host/what-self-hosting-gives-annotated.webp" width="1240" height="440" alt="Annotated screenshot of What self-hosting gives you on the official Rakazo site. Arrow 1 points to Data ownership. Arrow 2 points to Cost control and no seat fee." loading="lazy"></a>
+        <figcaption>Tap any screenshot to see it full size. "What self-hosting gives you" on the official self-hosted AI agent page.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Your data stays with you.</b> The database, bot files, browser profiles and audit log stay on the machine you run.</li>
+        <li><b>No seat fee.</b> You pay only for the model, and for a remote computer provider if you choose one.</li>
+      </ol>
+      <ul class="check-list">
+        <li><b>You care about privacy</b>, or your work has rules about where data can be stored.</li>
+        <li><b>You need a feature that's self-host only</b>, such as Telegram, WhatsApp or local models (see the next section).</li>
+        <li><b>You want to pay nothing</b> beyond your model, or run bots heavily without computer time limits.</li>
+        <li><b>You're comfortable with a terminal</b>, or happy to follow a step-by-step guide.</li>
+      </ul>
+    </section>
+
+    <section id="only">
+      <h2>Features only on self-hosting, for now</h2>
+      <p>The official site lists features that work on your own server but aren't on Rakazo Cloud yet. Each one is turned on in your server's <code>.env</code> file.</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/rakazo-cloud-vs-self-host/self-host-only-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/rakazo-cloud-vs-self-host/self-host-only-annotated.webp" width="1240" height="450" alt="Annotated screenshot of the Self-host only, for now list. Arrow 1 points to Telegram, WhatsApp, iMessage and SMS, Feishu and Lark. Arrow 2 points to image and video generation. Arrow 3 points to local models and local MCP servers." loading="lazy"></a>
+        <figcaption>"Self-host only, for now" on the official self-hosted AI agent page, 5 Dec 2026.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Chat apps:</b> Telegram, WhatsApp, iMessage and SMS, Feishu and Lark.</li>
+        <li><b>Image and video generation</b>, through a media provider you set up.</li>
+        <li><b>Local models and local MCP servers</b>, for fully private setups.</li>
+      </ol>
+      <p class="small">Purchases with Stripe Link and Cursor cloud agents are also self-host only. Slack and Microsoft Teams work on both.</p>
+      <p>One thing works the other way round: on iPhone, Live Activities don't work when the App Store app is connected to a self-hosted server.</p>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy: what really stays with you</h2>
+      <p>Self-hosting keeps Rakazo's own data on your machine. But the official docs are clear that <b>self-hosting the agent doesn't self-host the model</b>. If your bots use Claude, ChatGPT or any other hosted model, the prompts and context they send go to that provider, under its terms.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Setup</th><th scope="col">Rakazo's data</th><th scope="col">What you send to the AI</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Rakazo Cloud</th><td>Rakazo's servers</td><td>Your model provider</td></tr>
+            <tr><th scope="row">Self-hosted + hosted model</th><td class="yes">Your machine</td><td>Your model provider</td></tr>
+            <tr><th scope="row">Self-hosted + local model</th><td class="yes">Your machine</td><td class="yes">Your machine</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>For the most private setup, the docs suggest a local model server (Ollama, LM Studio, llama.cpp or MLX), a local approval model too, and the default local Docker computers.</p>
+    </section>
+
+    <section id="cost">
+      <h2>Cost</h2>
+      <figure class="shot">
+        <a class="zoom" href="/images/is-rakazo-free/compare-plans-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/is-rakazo-free/compare-plans-annotated.webp" width="1280" height="920" alt="Annotated screenshot of the Compare plans table on the Rakazo pricing page. Arrow 1 points to the free Self-hosted column. Arrow 2 points to the Bot computer row." loading="lazy"></a>
+        <figcaption>The "Compare plans" table on the official pricing page, 4 Dec 2026.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Self-hosted is free</b> and has every feature in the table.</li>
+        <li><b>Hosted plans differ mainly in bot computer time:</b> $5, $20, $40 or $120 worth a month on Standard, Pro, Max and Ultra.</li>
+      </ol>
+      <p>Either way, the AI model is usually the biggest cost. On Standard to Ultra you connect your own model, and only Rakazo credits include it. Our guide <a href="/is-rakazo-free/">Is Rakazo free?</a> breaks down every price, with five example setups.</p>
+    </section>
+
+    <section id="work">
+      <h2>The work you take on when you self-host</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Job</th><th scope="col">How often</th><th scope="col">Our guide</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Install Rakazo</th><td>Once, about 15 minutes</td><td><a href="/install/docker/">Docker</a>, <a href="/install/windows/">Windows</a>, <a href="/install/mac/">Mac</a></td></tr>
+            <tr><th scope="row">Keep your <code>.env</code> and encryption key safe</th><td>Once, then keep a copy</td><td><a href="/install/docker/#step3">Back up your key</a></td></tr>
+            <tr><th scope="row">Update to new versions</th><td>New versions come out every few days</td><td><a href="/install/docker/#commands">Everyday commands</a></td></tr>
+            <tr><th scope="row">Back up your data</th><td>Regularly</td><td>Official backup guide in the repo</td></tr>
+            <tr><th scope="row">Open it to your phone safely</th><td>Once</td><td><a href="/install/docker/#other-devices">Use it from other devices</a></td></tr>
+            <tr><th scope="row">Keep the machine running</th><td>Always, for 24/7 bots</td><td>Use a server instead of a laptop</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">The desktop app's <b>This computer</b> option does most of this for you on one machine, but bots only run while that computer is on.</p>
+    </section>
+
+    <section id="switch">
+      <h2>Switching later</h2>
+      <p>You're not locked in. Rakazo can move your account between rakazo.com and your own server.</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/rakazo-cloud-vs-self-host/move-data-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/rakazo-cloud-vs-self-host/move-data-annotated.webp" width="980" height="250" alt="Annotated screenshot of the Your data section of the official Account and billing docs. Arrow 1 points to Export data. Arrow 2 points to Import data, which can move an account between rakazo.com and your own server." loading="lazy"></a>
+        <figcaption>"Your data" in the official Account and billing docs.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Export:</b> <b>Settings → General → Export data</b> downloads a zip of every space's chats, files and bot workspaces.</li>
+        <li><b>Import:</b> <b>Import data</b> on the other side loads it.</li>
+      </ol>
+      <p>A good path for many people: try Rakazo Cloud during the 7-day trial, then self-host later if you want more control, or the other way round.</p>
+    </section>
+
+    <section id="pick">
+      <h2>Pick in 30 seconds</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">If this sounds like you…</th><th scope="col">Choose</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">"I just want it to work, today."</th><td>Rakazo Cloud</td></tr>
+            <tr><th scope="row">"I need Telegram, WhatsApp or a local model."</th><td>Self-hosted</td></tr>
+            <tr><th scope="row">"My data can't leave my company."</th><td>Self-hosted, ideally with a local model</td></tr>
+            <tr><th scope="row">"I want to spend nothing."</th><td>Self-hosted on your own computer</td></tr>
+            <tr><th scope="row">"I want 24/7 bots without managing a server."</th><td>Rakazo Cloud</td></tr>
+            <tr><th scope="row">"My team needs a private server, but nobody has time to run it."</th><td>Rakazo's managed dedicated hosting ($300 a month)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <details><summary>Is Rakazo Cloud the same software as self-hosted Rakazo?</summary><p>Yes. Both run the same open-source Rakazo. A few features are self-host only for now, such as Telegram, WhatsApp, iMessage, image and video generation, and local models.</p></details>
+      <details><summary>Which is cheaper?</summary><p>Self-hosting is free, so it's cheaper unless you need to rent a server. Rakazo Cloud starts at $15 a month. In both cases you also pay for your AI model, unless you use a free local one or a plan you already have.</p></details>
+      <details><summary>Is self-hosting more private?</summary><p>Rakazo's own data stays on your machine, but prompts still go to your model provider unless you use a local model.</p></details>
+      <details><summary>Can I move from Rakazo Cloud to my own server?</summary><p>Yes. Use Export data in Settings → General on rakazo.com, then Import data on your own server.</p></details>
+      <details><summary>Is Rakazo Cloud ready for serious use?</summary><p>The official self-hosting page still calls it beta. Try it with the 7-day free trial before relying on it.</p></details>
+      <details><summary>Do I need technical skills to self-host?</summary><p>Some comfort with installing apps helps. The desktop app's This computer option is the easiest way, and our install guides walk through every step.</p></details>
+    </section>
+
+    <section class="next">
+      <h2>What to read next</h2>
+      <div class="grid next-grid">
+        <a class="post link-card" href="/is-rakazo-free/"><span class="tag">Cost</span><h3>Is Rakazo free?</h3><p>Every price, with five example setups.</p></a>
+        <a class="post link-card" href="/install/docker/"><span class="tag">Install</span><h3>Install Rakazo with Docker</h3><p>Self-host it step by step.</p></a>
+        <a class="post link-card" href="/install/apps/"><span class="tag">Apps</span><h3>Rakazo apps</h3><p>Desktop, iPhone and Android.</p></a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="/"><span class="logo" aria-hidden="true">R</span><span>Rakazo<span class="muted">Guide</span></span></a>
+      <p class="small">Beginner-friendly guides to Rakazo, the open-source AI bot. Screenshots are of public pages, annotated for teaching.</p>
+    </div>
+    <ul>
+      <li><a href="/what-is-rakazo/">What is Rakazo?</a></li>
+      <li><a href="/rakazo-github/">Rakazo on GitHub</a></li>
+      <li><a href="/guides/how-rakazo-bots-work/">How Rakazo bots work</a></li>
+      <li><a href="/install/docker/">Install with Docker</a></li>
+      <li><a href="/install/windows/">Install on Windows</a></li>
+      <li><a href="/install/mac/">Install on Mac</a></li>
+      <li><a href="/install/apps/">Rakazo apps</a></li>
+      <li><a href="/is-rakazo-free/">Is Rakazo free?</a></li>
+      <li><a href="/rakazo-cloud-vs-self-host/">Cloud vs self-hosting</a></li>
+      <li><a href="https://rakazo.com" rel="noopener" target="_blank">Official site</a></li>
+      <li><a href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub repo</a></li>
+    </ul>
+  </div>
+<div class="footer-bar"><div class="wrap"><span>© 2026 rakazo.org</span><span>Independent guide, not affiliated with Rakazo</span></div></div>
+</footer>
+</body>
+</html>

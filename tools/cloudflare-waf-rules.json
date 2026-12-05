@@ -1,0 +1,25 @@
+{
+ "description": "rakazo.org bot blocking",
+ "rules": [
+  {
+   "description": "Block vulnerability scanners (paths this static site never serves)",
+   "action": "block",
+   "expression": "not starts_with(http.request.uri.path, \"/cdn-cgi/\") and (not http.request.uri.path.extension in {\"\" \"html\" \"htm\" \"css\" \"js\" \"mjs\" \"png\" \"jpg\" \"jpeg\" \"gif\" \"webp\" \"avif\" \"svg\" \"ico\" \"txt\" \"xml\" \"woff\" \"woff2\" \"ttf\" \"webmanifest\" \"pdf\" \"mp4\" \"webm\"} or (starts_with(http.request.uri.path, \"/.\") and not starts_with(http.request.uri.path, \"/.well-known/\")) or starts_with(http.request.uri.path, \"/wp-\") or starts_with(http.request.uri.path, \"/wordpress\") or starts_with(http.request.uri.path, \"/actuator\") or starts_with(http.request.uri.path, \"/_ignition\") or starts_with(http.request.uri.path, \"/_profiler\") or starts_with(http.request.uri.path, \"/server-info\") or starts_with(http.request.uri.path, \"/server-status\") or starts_with(http.request.uri.path, \"/phpinfo\") or starts_with(http.request.uri.path, \"/telescope\") or starts_with(http.request.uri.path, \"/___proxy\") or starts_with(http.request.uri.path, \"/cgi-bin\") or starts_with(http.request.uri.path, \"/vendor/\") or http.request.uri.path contains \"id_rsa\" or http.request.uri.path contains \"/.git/\" or http.request.uri.path contains \"/.env\")"
+  },
+  {
+   "description": "Block scanner and scripted-client user agents (verified bots exempt)",
+   "action": "block",
+   "expression": "not cf.client.bot and (http.user_agent eq \"\" or http.user_agent eq \"Mozilla/5.0\" or http.user_agent eq \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36\" or starts_with(http.user_agent, \"http://\") or starts_with(http.user_agent, \"https://\") or http.user_agent contains \"Mozlila\" or http.user_agent contains \"Moblie\" or http.user_agent contains \"l9scan\" or http.user_agent contains \"leakix\" or http.user_agent contains \"python-requests\" or http.user_agent contains \"Python-urllib\" or http.user_agent contains \"aiohttp\" or http.user_agent contains \"Go-http-client\" or http.user_agent contains \"zgrab\" or http.user_agent contains \"masscan\" or http.user_agent contains \"Nuclei\" or http.user_agent contains \"sqlmap\" or http.user_agent contains \"Nikto\" or http.user_agent contains \"CensysInspect\" or http.user_agent contains \"InternetMeasurement\" or http.user_agent contains \"Expanse\" or http.user_agent contains \"libwww-perl\" or http.user_agent contains \"Scrapy\" or http.user_agent contains \"Wget\" or http.user_agent contains \"httpx\" or http.user_agent contains \"okhttp\")"
+  },
+  {
+   "description": "Challenge outdated browser user agents used by scrapers (verified bots exempt)",
+   "action": "managed_challenge",
+   "expression": "not cf.client.bot and (http.user_agent contains \"Chrome/4\" or http.user_agent contains \"Chrome/5\" or http.user_agent contains \"Chrome/6\" or http.user_agent contains \"Chrome/7\" or http.user_agent contains \"Chrome/8\" or http.user_agent contains \"Chrome/9\" or http.user_agent contains \"Chrome/10\" or http.user_agent contains \"Chrome/11\" or http.user_agent contains \"Chrome/12\" or http.user_agent contains \"Chrome/13\" or http.user_agent contains \"iPhone OS 13_\" or http.user_agent contains \"MSIE \" or http.user_agent contains \"Trident/\")"
+  },
+  {
+   "description": "Block fake search/AI crawlers (claims a known bot but is not Cloudflare-verified)",
+   "action": "block",
+   "expression": "not cf.client.bot and (http.user_agent contains \"Googlebot\" or http.user_agent contains \"Google-InspectionTool\" or http.user_agent contains \"GoogleOther\" or http.user_agent contains \"bingbot\" or http.user_agent contains \"Bingbot\" or http.user_agent contains \"Applebot\" or http.user_agent contains \"DuckDuckBot\" or http.user_agent contains \"YandexBot\" or http.user_agent contains \"Baiduspider\" or http.user_agent contains \"GPTBot\" or http.user_agent contains \"OAI-SearchBot\" or http.user_agent contains \"ChatGPT-User\" or http.user_agent contains \"ClaudeBot\" or http.user_agent contains \"Claude-User\" or http.user_agent contains \"PerplexityBot\" or http.user_agent contains \"facebookexternalhit\")"
+  }
+ ]
+}
