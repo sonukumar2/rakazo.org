@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5QCB4236"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Use Rakazo: Create Your First Bot Step by Step</title>
+<meta name="description" content="How to use Rakazo for the first time: sign in, choose an AI model, give your first bot a job, try a task, turn on approvals and add a daily routine. Plain steps with screenshots.">
+<link rel="canonical" href="https://rakazo.org/guides/first-bot/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to use Rakazo: create your first bot step by step">
+<meta property="og:description" content="Sign in, pick a model, give your first bot a job and a schedule, with real screenshots.">
+<meta property="og:url" content="https://rakazo.org/guides/first-bot/">
+<meta property="og:image" content="https://rakazo.org/images/guides-first-bot/first-bot-featured.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-08">
+<meta property="article:modified_time" content="2026-12-08">
+<meta name="theme-color" content="#f97316">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "Create your first Rakazo bot", "step": [{"@type": "HowToStep", "name": "Sign in", "text": "Sign in at app.rakazo.com, or open your own self-hosted Rakazo server."}, {"@type": "HowToStep", "name": "Choose an AI model", "text": "On rakazo.com choose Use Rakazo credits, or open Settings, Models and connect a provider under Add provider."}, {"@type": "HowToStep", "name": "Open Chief", "text": "Your first bot, Chief, is created for you. On web and desktop its chat opens automatically."}, {"@type": "HowToStep", "name": "Give it a job", "text": "Tell the bot its job in plain words in the message box and press Enter."}, {"@type": "HowToStep", "name": "Try one task", "text": "Ask it to do the job once now and check the result."}, {"@type": "HowToStep", "name": "Turn on approvals", "text": "Open Settings, Approvals and choose Ask."}, {"@type": "HowToStep", "name": "Add a routine", "text": "Ask for a schedule, such as every weekday at 8am, then use Test run."}]}, {"@type": "Article", "headline": "How to use Rakazo: create your first bot step by step", "image": "https://rakazo.org/images/guides-first-bot/first-bot-featured.png", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "Rakazo Guide", "url": "https://rakazo.org/"}, "publisher": {"@type": "Organization", "name": "Rakazo Guide", "url": "https://rakazo.org/"}, "mainEntityOfPage": "https://rakazo.org/guides/first-bot/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rakazo.org/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://rakazo.org/#guides"}, {"@type": "ListItem", "position": 3, "name": "Your first bot", "item": "https://rakazo.org/guides/first-bot/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Rakazo hard to use for a beginner?", "acceptedAnswer": {"@type": "Answer", "text": "No. You talk to a bot in plain words, like a chat app. The only setup is signing in and, on your own server, connecting an AI model. Each bot asks for anything else it needs."}}, {"@type": "Question", "name": "Do I need to connect an AI model first?", "acceptedAnswer": {"@type": "Answer", "text": "On rakazo.com you can choose Use Rakazo credits instead, which include monthly model credits. On your own server you connect a provider in Settings, Models, with a ChatGPT sign-in, an API key, or a model you run yourself."}}, {"@type": "Question", "name": "What should my first bot do?", "acceptedAnswer": {"@type": "Answer", "text": "Pick one small, repeated job, such as a morning briefing, inbox triage or research on a company name. One bot per job works best, because each bot keeps its own history and memory."}}, {"@type": "Question", "name": "How do I create a second bot?", "acceptedAnswer": {"@type": "Answer", "text": "Choose Create (the + at the top of the sidebar), then New bot. Give it a name, choose Create, and tell it its job in the chat. Or start from a bot template."}}, {"@type": "Question", "name": "Will my bot do things without asking me?", "acceptedAnswer": {"@type": "Answer", "text": "Not if you choose Ask in Settings, Approvals. In Ask mode the bot asks before anything that changes something, costs money or sends something out."}}, {"@type": "Question", "name": "Can I use Rakazo on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There are web, desktop and mobile apps. On mobile, tap Chief or another bot in the bot list to open its chat."}}]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Rakazo Guide home">
+      <span class="logo" aria-hidden="true">R</span>
+      <span>Rakazo<span class="muted">Guide</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/what-is-rakazo/">What is it</a>
+      <a href="/install/docker/">Install</a>
+      <a href="/rakazo-github/">GitHub</a>
+      <a href="/#guides" aria-current="page">Guides</a>
+      <a href="/#compare">Compare</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="main" class="article">
+  <div class="wrap article-wrap">
+
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/#guides">Guides</a><span aria-hidden="true">›</span><span>Your first bot</span></nav>
+
+    <header class="article-head">
+      <p class="eyebrow">Beginner's guide</p>
+      <h1>How to use Rakazo: create your first bot step by step</h1>
+      <p class="lead">New to Rakazo? This guide takes you from signing in to a bot that does a real job for you every day. You'll pick an AI model, give your first bot a job, try it once, keep it safe with approvals, and put it on a schedule. It takes about 15 minutes.</p>
+      <p class="byline">Updated 8 Dec 2026 · Checked against the official docs for Rakazo v0.21 · 8 min read</p>
+    </header>
+
+    <figure class="featured">
+      <img src="/images/guides-first-bot/first-bot-featured.webp" width="1200" height="630" alt="Create your first Rakazo bot title card next to a real screenshot of the official Getting started docs">
+    </figure>
+
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#need">What you need</a></li>
+        <li><a href="#sign-in">Sign in</a></li>
+        <li><a href="#model">Choose a model</a></li>
+        <li><a href="#chief">Meet Chief</a></li>
+        <li><a href="#job">Give it a job</a></li>
+        <li><a href="#try">Try one task</a></li>
+        <li><a href="#approvals">Turn on approvals</a></li>
+        <li><a href="#routine">Add a routine</a></li>
+        <li><a href="#more-bots">Add more bots</a></li>
+        <li><a href="#fix">Fix common problems</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ol>
+    </nav>
+
+    <section id="need">
+      <h2>What you need</h2>
+      <ul class="check-list">
+        <li><b>A place to run Rakazo.</b> The easiest is Rakazo Cloud at <code>app.rakazo.com</code>. You can also run it on your own computer or server. See <a href="/rakazo-cloud-vs-self-host/">Cloud vs self-hosting</a>.</li>
+        <li><b>A browser, or the app.</b> Rakazo works on the web, and there are desktop and mobile apps. See <a href="/install/apps/">Rakazo apps</a>.</li>
+        <li><b>An AI model.</b> On Rakazo Cloud you can use the included credits. On your own server you connect one (step 2).</li>
+        <li><b>One small job in mind.</b> For example: "summarize my inbox every morning".</li>
+      </ul>
+    </section>
+
+    <section id="sign-in">
+      <h2>Step 1: Sign in</h2>
+      <ol class="plain-steps">
+        <li>Open <code>app.rakazo.com</code> in your browser and sign in, or open the address of your own Rakazo server.</li>
+        <li>If you are new, create your account. Rakazo then creates your first bot for you.</li>
+      </ol>
+      <figure class="shot">
+        <a class="zoom" href="/images/guides-first-bot/getting-started-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/guides-first-bot/getting-started-annotated.webp" width="980" height="490" alt="Annotated screenshot of the official Getting started docs. Arrow 1 points to signing in at app.rakazo.com or self-hosting. Arrow 2 points to Chief, the first bot. Arrow 3 points to telling the bot its job." loading="lazy"></a>
+        <figcaption>Tap any screenshot to see it full size. The official Getting started docs, 8 Dec 2026.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Sign in</b> on Rakazo Cloud, or run your own copy with the self-hosting guide.</li>
+        <li><b>Chief is ready.</b> Your first bot is made for you when you set up a new account.</li>
+        <li><b>Tell it its job</b> in plain words. It asks for anything else it needs.</li>
+      </ol>
+      <p class="small">Running it yourself? Follow <a href="/install/docker/">Install with Docker</a>, <a href="/install/windows/">Windows</a> or <a href="/install/mac/">Mac</a> first, then come back here.</p>
+    </section>
+
+    <section id="model">
+      <h2>Step 2: Choose an AI model</h2>
+      <p>The model is the "brain" your bots think with. You set it once and every bot uses it.</p>
+      <ol class="plain-steps">
+        <li>Click your avatar at the bottom of the sidebar and open <b>Settings</b>.</li>
+        <li>Open <b>Models</b>.</li>
+        <li>On Rakazo Cloud, you can simply choose <b>Use Rakazo credits</b>. These include monthly model credits.</li>
+        <li>Or, under <b>Add provider</b>, connect your own: <b>Sign in with ChatGPT</b>, <b>Connect API key</b> (OpenAI, Anthropic, Google, OpenRouter and others), or an <b>OpenAI-compatible server URL</b> for a model you run yourself, such as Ollama.</li>
+        <li>Check that <b>Main model</b> shows the model you want.</li>
+      </ol>
+      <figure class="shot">
+        <a class="zoom" href="/images/guides-first-bot/models-docs-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/guides-first-bot/models-docs-annotated.webp" width="980" height="690" alt="Annotated screenshot of the official Models docs. Arrow 1 points to Settings, Models and Add provider. Arrow 2 points to the three ways to connect a provider. Arrow 3 points to the Use Rakazo credits note." loading="lazy"></a>
+        <figcaption>The official Models docs, 8 Dec 2026.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Settings → Models</b>, then <b>Add provider</b>.</li>
+        <li><b>Pick one way to connect:</b> a ChatGPT sign-in, an API key, or your own model server.</li>
+        <li><b>On rakazo.com</b> you can skip this and use the included credits.</li>
+      </ol>
+      <div class="note"><b>Tip:</b> bots that use their computer's screen need a model that can read images. Models that can't are marked <b>Can't read images</b> in the picker. Wondering about cost? See <a href="/is-rakazo-free/">Is Rakazo free?</a></div>
+    </section>
+
+    <section id="chief">
+      <h2>Step 3: Meet Chief, your first bot</h2>
+      <p>On web and desktop, Chief's chat opens by itself after you sign up. On mobile, tap <b>Chief</b> in the bot list. If your space has no bot, choose <b>New bot</b>.</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/how-rakazo-bots-work/first-bot-chief-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/how-rakazo-bots-work/first-bot-chief-annotated.webp" width="1280" height="800" alt="Annotated screenshot of the Rakazo app. Arrow 1 points to the Chief bot in the sidebar. Arrow 2 points to the Message Chief box. Arrow 3 points to Chief's screen with the Take control button." loading="lazy"></a>
+        <figcaption>Chief's chat in the Rakazo app. Real screenshot from the project's README (Apache-2.0).</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Your bots live in the sidebar.</b> Chief is first. New bots appear here too.</li>
+        <li><b>The message box.</b> Type here and press Enter, like any chat app.</li>
+        <li><b>The bot's own computer.</b> It works in a real browser here. <b>Take control</b> lets you use it, for example to sign in to a site for it.</li>
+      </ol>
+    </section>
+
+    <section id="job">
+      <h2>Step 4: Give it a job</h2>
+      <p>Tell the bot what it's for, in plain words, as if you were briefing a new assistant. Say what to do, how you like it done, and what it must never do. Here is an example you can copy and change:</p>
+      <div class="codeblock">
+        <pre id="first-job"><code>You're my morning briefing assistant.
+Each morning, give me:
+- the 3 most important things on my plate today
+- any news about the topics I follow: AI tools and open-source software
+Keep it short, with bullet points.
+Never send, buy or delete anything without asking me first.</code></pre>
+        <button type="button" class="copy" data-copy="first-job" aria-label="Copy the example bot job">Copy</button>
+      </div>
+      <p>The bot saves this as its standing instructions. You can read or change them later: click the bot's name at the top of the chat, then <b>Advanced → Instructions</b>. Or just ask in chat, "change your instructions to...". The change shows an <b>Undo</b> button.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Good first job</th><th scope="col">What to tell it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Morning briefing</th><td>What to cover, when, and how long it should be</td></tr>
+            <tr><th scope="row">Inbox helper</th><td>What to archive, which emails to draft replies for, "never send" (see <a href="/integrations/gmail/">Connect Gmail</a>)</td></tr>
+            <tr><th scope="row">Research helper</th><td>"When I send a company name, find what they do, their pricing and recent news"</td></tr>
+            <tr><th scope="row">Price watcher</th><td>Which pages to check and what change matters to you</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="try">
+      <h2>Step 5: Try one task now</h2>
+      <p>Before you schedule anything, run the job once while you watch. Type something like: <b>do my morning briefing now</b>.</p>
+      <ul class="check-list">
+        <li><b>Answer its cards.</b> If it needs an app, a sign-in or a yes, it posts a card in the chat. Cards never block the chat, so look for them if the bot seems stuck.</li>
+        <li><b>Connect apps when asked.</b> Choose the sign-in on the card, or say "connect my Gmail". See <a href="/guides/how-rakazo-bots-work/#apps">Connect your apps</a>.</li>
+        <li><b>Correct it in chat.</b> Say "shorter next time" or "remember I work 9 to 5". It saves facts like that in its memory.</li>
+        <li><b>Stop it any time</b> with the <b>Stop</b> button. You can keep chatting while it works.</li>
+      </ul>
+    </section>
+
+    <section id="approvals">
+      <h2>Step 6: Turn on approvals</h2>
+      <p>Approvals decide what a bot may do alone. As a beginner, start with <b>Ask</b>.</p>
+      <ol class="plain-steps">
+        <li>Open <b>Settings → Approvals</b>.</li>
+        <li>Under <b>Mode</b>, choose <b>Ask</b>. The bot now asks before anything that changes something, costs money or sends something out.</li>
+        <li>When a card appears, choose <b>Allow once</b>, <b>Always allow</b> (stop asking for this one) or <b>Deny</b>.</li>
+      </ol>
+      <figure class="shot shot-narrow">
+        <a class="zoom" href="/images/how-rakazo-bots-work/approvals-docs-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/how-rakazo-bots-work/approvals-docs-annotated.webp" width="980" height="470" alt="Annotated screenshot of the official Approvals docs showing the Ask, Auto and Never ask modes." loading="lazy"></a>
+        <figcaption>The three approval modes in the official docs.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Ask</b> is the safest place to start.</li>
+        <li><b>Auto</b> lets an approval model check each action and only asks when something looks off. It needs an <b>Approval model</b> in <b>Settings → Models</b>.</li>
+        <li><b>Never ask</b> runs everything without waiting. Avoid it until you trust the bot.</li>
+      </ol>
+    </section>
+
+    <section id="routine">
+      <h2>Step 7: Put it on a schedule</h2>
+      <p>A routine makes the bot do its job by itself. The quickest way is to ask in chat:</p>
+      <div class="examples">
+        <p>"Every weekday at 8am, do my morning briefing."</p>
+        <p>"Every Monday, check our competitors' pricing pages and tell me what changed."</p>
+        <p>"Remind me in 20 minutes to call Dana."</p>
+      </div>
+      <p>The bot creates the routine and reports each run in the same chat. To check or change it, click the bot's name at the top of the chat and look under <b>Routines</b>.</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/how-rakazo-bots-work/routine-editor-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/how-rakazo-bots-work/routine-editor-annotated.webp" width="1280" height="800" alt="Annotated screenshot of the Morning sweep routine in Rakazo. Arrow 1 points to the Instruction box. Arrow 2 points to When to run, set to weekdays at 7:00 AM. Arrow 3 points to Run history." loading="lazy"></a>
+        <figcaption>A routine open in the bot panel. Real screenshot from the project's README (Apache-2.0).</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Instruction:</b> what the bot does each run, written like a message.</li>
+        <li><b>When to run:</b> the schedule. Times use your timezone from <b>Settings → General</b>.</li>
+        <li><b>Run history:</b> every past run and its result.</li>
+      </ol>
+      <p>Click <b>Test run</b> to run it now. Turn off <b>Active</b> to pause it without deleting it.</p>
+    </section>
+
+    <section id="more-bots">
+      <h2>Add more bots</h2>
+      <p>The docs suggest one bot per job: an inbox bot, a research bot, a bot for one client. Each keeps its own history and memory, so it gets better at that job.</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/guides-first-bot/create-bot-docs-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/guides-first-bot/create-bot-docs-annotated.webp" width="980" height="330" alt="Annotated screenshot of the official Bots and chats docs. Arrow 1 points to Create and New bot. Arrow 2 points to telling the bot its job. Arrow 3 points to the tip about one bot per job." loading="lazy"></a>
+        <figcaption>The official Bots and chats docs, 8 Dec 2026.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Create, then New bot.</b> <b>Create</b> is the <b>+</b> at the top of the sidebar. Name the bot and choose <b>Create</b>.</li>
+        <li><b>Tell it its job</b> in its chat, just like step 4.</li>
+        <li><b>One job each</b> keeps bots focused.</li>
+      </ol>
+      <p><b>Or start from a template.</b> Bot templates are ready-made bots for jobs like a morning briefing, inbox triage, pull request reviews and a weekly digest. Open <b>Templates</b> in <b>Connect apps</b> or <b>Skills</b>, look at the example of what the bot sends, then choose <b>Create bot</b>. Its routine stays paused until you turn it on, and it asks for any apps it needs.</p>
+      <p class="small">Want to know how memory, skills and the bot's computer work? Read <a href="/guides/how-rakazo-bots-work/">How Rakazo bots work</a>.</p>
+    </section>
+
+    <section id="fix">
+      <h2>Fix common problems</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Problem</th><th scope="col">What to do</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">The bot doesn't reply</th><td>Check <b>Settings → Models</b>: you need a connected provider or Rakazo credits, and a <b>Main model</b>.</td></tr>
+            <tr><th scope="row">The bot seems stuck</th><td>Scroll the chat for a question, approval or sign-in card and answer it. Or open <b>Activity</b> in the sidebar to see runs that failed or are waiting on you.</td></tr>
+            <tr><th scope="row">I can't find Chief</th><td>On mobile, tap <b>Chief</b> in the bot list. If your space has no bot, choose <b>New bot</b>. Press Cmd+K (Ctrl+K on Windows and Linux) to jump to any bot.</td></tr>
+            <tr><th scope="row">It can't use its browser well</th><td>Pick a model that can read images. Models marked <b>Can't read images</b> can't see the screen.</td></tr>
+            <tr><th scope="row">The routine ran at the wrong time</th><td>Set your timezone in <b>Settings → General</b>. Routines use it.</td></tr>
+            <tr><th scope="row">An error shows a Troubleshoot link</th><td>Follow it. On your own server, the official troubleshooting page lists each error code and fix.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <details><summary>Is Rakazo hard to use for a beginner?</summary><p>No. You talk to a bot in plain words, like a chat app. The only setup is signing in and, on your own server, connecting an AI model. Each bot asks for anything else it needs.</p></details>
+      <details><summary>Do I need to connect an AI model first?</summary><p>On rakazo.com you can choose Use Rakazo credits instead, which include monthly model credits. On your own server you connect a provider in <b>Settings → Models</b>, with a ChatGPT sign-in, an API key, or a model you run yourself.</p></details>
+      <details><summary>What should my first bot do?</summary><p>Pick one small, repeated job, such as a morning briefing, inbox triage or research on a company name. One bot per job works best, because each bot keeps its own history and memory.</p></details>
+      <details><summary>How do I create a second bot?</summary><p>Choose Create (the + at the top of the sidebar), then New bot. Give it a name, choose Create, and tell it its job in the chat. Or start from a bot template.</p></details>
+      <details><summary>Will my bot do things without asking me?</summary><p>Not if you choose Ask in <b>Settings → Approvals</b>. In Ask mode the bot asks before anything that changes something, costs money or sends something out.</p></details>
+      <details><summary>Can I use Rakazo on my phone?</summary><p>Yes. There are web, desktop and mobile apps. On mobile, tap Chief or another bot in the bot list to open its chat.</p></details>
+    </section>
+
+    <section class="next">
+      <h2>What to read next</h2>
+      <div class="grid next-grid">
+        <a class="post link-card" href="/guides/how-rakazo-bots-work/"><span class="tag">Basics</span><h3>How Rakazo bots work</h3><p>Memory, skills and the bot's computer.</p></a>
+        <a class="post link-card" href="/integrations/gmail/"><span class="tag">Apps</span><h3>Connect Gmail</h3><p>Turn your bot into an inbox helper.</p></a>
+        <a class="post link-card" href="/is-rakazo-free/"><span class="tag">Cost</span><h3>Is Rakazo free?</h3><p>What running your bots costs.</p></a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="/"><span class="logo" aria-hidden="true">R</span><span>Rakazo<span class="muted">Guide</span></span></a>
+      <p class="small">Beginner-friendly guides to Rakazo, the open-source AI bot. Screenshots are of public pages, annotated for teaching.</p>
+    </div>
+    <ul>
+      <li><a href="/what-is-rakazo/">What is Rakazo?</a></li>
+      <li><a href="/rakazo-github/">Rakazo on GitHub</a></li>
+      <li><a href="/guides/how-rakazo-bots-work/">How Rakazo bots work</a></li>
+      <li><a href="/install/docker/">Install with Docker</a></li>
+      <li><a href="/install/windows/">Install on Windows</a></li>
+      <li><a href="/install/mac/">Install on Mac</a></li>
+      <li><a href="/install/apps/">Rakazo apps</a></li>
+      <li><a href="/is-rakazo-free/">Is Rakazo free?</a></li>
+      <li><a href="/rakazo-cloud-vs-self-host/">Cloud vs self-hosting</a></li>
+      <li><a href="/compare/grok-bot/">Rakazo vs Grok Bot</a></li>
+      <li><a href="/integrations/gmail/">Connect Gmail</a></li>
+      <li><a href="/guides/first-bot/">Your first bot</a></li>
+      <li><a href="https://rakazo.com" rel="noopener" target="_blank">Official site</a></li>
+      <li><a href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub repo</a></li>
+    </ul>
+  </div>
+<div class="footer-bar"><div class="wrap"><span>© 2026 rakazo.org</span><span>Independent guide, not affiliated with Rakazo</span></div></div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.getElementById(b.dataset.copy).textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600);
+    }).catch(function () {});
+  });
+});
+</script>
+</body>
+</html>
