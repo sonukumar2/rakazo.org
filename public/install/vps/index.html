@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5QCB4236"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Host Rakazo on a VPS with HTTPS (Caddy): Step by Step</title>
+<meta name="description" content="Run Rakazo on your own VPS with a domain and automatic HTTPS. Rent a server, point your DNS, run the official setup script, create your account and close sign-ups. Plain steps with screenshots.">
+<link rel="canonical" href="https://rakazo.org/install/vps/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Self-host Rakazo on a VPS with HTTPS (Caddy)">
+<meta property="og:description" content="One official setup script, your own domain and an automatic HTTPS certificate. Real screenshots, beginner steps.">
+<meta property="og:url" content="https://rakazo.org/install/vps/">
+<meta property="og:image" content="https://rakazo.org/images/install-vps/install-vps-featured.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-09">
+<meta property="article:modified_time" content="2026-12-09">
+<meta name="theme-color" content="#f97316">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "Self-host Rakazo on a VPS with HTTPS", "step": [{"@type": "HowToStep", "name": "Rent a server", "text": "Create an Ubuntu 22.04 or newer VPS with at least 2 vCPUs and 4 GB of RAM, and allow TCP 80, TCP 443 and UDP 443."}, {"@type": "HowToStep", "name": "Point your domain", "text": "Add an A record for your subdomain with the server's IP address."}, {"@type": "HowToStep", "name": "Install Rakazo", "text": "Paste the official user-data.yaml with RAKAZO_DOMAIN set, or run sudo bash /opt/rakazo/setup-server.sh --domain followed by your domain."}, {"@type": "HowToStep", "name": "Create your account", "text": "Open https:// plus your domain, sign up and connect a model in Settings, Models."}, {"@type": "HowToStep", "name": "Close sign-ups", "text": "Run sudo bash /opt/rakazo/setup-server.sh --close-signup."}, {"@type": "HowToStep", "name": "Back up your key", "text": "Save the ENCRYPTION_KEY line from /opt/rakazo/.env in a password manager."}]}, {"@type": "Article", "headline": "Self-host Rakazo on a VPS with HTTPS (Caddy)", "image": "https://rakazo.org/images/install-vps/install-vps-featured.png", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "Rakazo Guide", "url": "https://rakazo.org/"}, "publisher": {"@type": "Organization", "name": "Rakazo Guide", "url": "https://rakazo.org/"}, "mainEntityOfPage": "https://rakazo.org/install/vps/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rakazo.org/"}, {"@type": "ListItem", "position": 2, "name": "Install", "item": "https://rakazo.org/#install"}, {"@type": "ListItem", "position": 3, "name": "VPS with HTTPS", "item": "https://rakazo.org/install/vps/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What size VPS do I need for Rakazo?", "acceptedAnswer": {"@type": "Answer", "text": "At least 2 vCPUs and 4 GB of RAM, running Ubuntu 22.04 or newer. Rakazo uses about 1 GB, and each busy bot's computer can use up to 2 GB more, so add memory for several bots."}}, {"@type": "Question", "name": "Do I need a domain name?", "acceptedAnswer": {"@type": "Answer", "text": "Not to try it. Without a domain, Rakazo only answers on the server, and you reach it through an SSH tunnel: run ssh -N -L 5173:127.0.0.1:5173 root@SERVER_IP, then open http://127.0.0.1:5173. For phones and everyday use, a domain with HTTPS is much easier."}}, {"@type": "Question", "name": "Does the HTTPS certificate renew by itself?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The setup script runs Caddy, which gets the certificate automatically and renews it on its own. You only need DNS pointing at the server and ports 80 and 443 open."}}, {"@type": "Question", "name": "Can I use a Docker panel like Hostinger's Docker Manager or Coolify instead?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The official docs give a single Compose file URL for panels, which makes its own secrets on first start. Set RAKAZO_PUBLIC_URL to your https address and let the panel's proxy handle HTTPS."}}, {"@type": "Question", "name": "Where are my settings stored?", "acceptedAnswer": {"@type": "Answer", "text": "In /opt/rakazo/.env on the server. Keep it private, and save the ENCRYPTION_KEY line somewhere safe, because encrypted data can't be read without it."}}, {"@type": "Question", "name": "How do I update Rakazo on my VPS?", "acceptedAnswer": {"@type": "Answer", "text": "The setup script is safe to run again and downloads the images again. The default image tag, latest, follows stable releases only. Back up first, and read the official upgrading docs before a big update."}}]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Rakazo Guide home">
+      <span class="logo" aria-hidden="true">R</span>
+      <span>Rakazo<span class="muted">Guide</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/what-is-rakazo/">What is it</a>
+      <a href="/install/docker/" aria-current="page">Install</a>
+      <a href="/rakazo-github/">GitHub</a>
+      <a href="/#guides">Guides</a>
+      <a href="/#compare">Compare</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="main" class="article">
+  <div class="wrap article-wrap">
+
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/#install">Install</a><span aria-hidden="true">›</span><span>VPS with HTTPS</span></nav>
+
+    <header class="article-head">
+      <p class="eyebrow">Step-by-step guide</p>
+      <h1>Self-host Rakazo on a VPS with HTTPS (Caddy)</h1>
+      <p class="lead">Want your bots to keep working when your laptop is off, and to reach them from your phone? Put Rakazo on a rented server (a VPS) with your own domain. The official setup script installs everything and starts Caddy, which gets a free HTTPS certificate for you. You don't need to edit any config files. Plan on about 20 minutes.</p>
+      <p class="byline">Updated 9 Dec 2026 · Checked against the official self-hosting docs and setup script for Rakazo v0.22 · 8 min read</p>
+    </header>
+
+    <figure class="featured">
+      <img src="/images/install-vps/install-vps-featured.webp" width="1200" height="630" alt="Rakazo on a VPS with HTTPS title card next to a real screenshot of the official Any VPS: paste user data docs">
+    </figure>
+
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#need">What you need</a></li>
+        <li><a href="#server">Rent a server</a></li>
+        <li><a href="#dns">Point your domain</a></li>
+        <li><a href="#install">Install Rakazo</a></li>
+        <li><a href="#open">Open it and sign up</a></li>
+        <li><a href="#close">Close sign-ups</a></li>
+        <li><a href="#backup">Back up your key</a></li>
+        <li><a href="#how">What the script does</a></li>
+        <li><a href="#fix">Fix common problems</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ol>
+    </nav>
+
+    <section id="need">
+      <h2>What you need</h2>
+      <ul class="check-list">
+        <li><b>A VPS running Ubuntu 22.04 or newer</b> with at least 2 vCPUs and 4 GB of RAM. Hosts like DigitalOcean, Vultr, Akamai (Linode), Hetzner and Hostinger all work.</li>
+        <li><b>A domain or subdomain</b> you control, such as <code>bots.yourname.com</code>. You'll add one DNS record for it.</li>
+        <li><b>An AI model.</b> An OpenRouter key, a Claude or ChatGPT sign-in, or another provider. You connect it in the app after sign-up.</li>
+        <li><b>A terminal with SSH</b> to log in to the server. On Windows, PowerShell has <code>ssh</code> built in.</li>
+      </ul>
+      <figure class="shot">
+        <a class="zoom" href="/images/install-vps/vps-requirements-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-vps/vps-requirements-annotated.webp" width="980" height="360" alt="Annotated screenshot of the official What you need list. Arrow 1 points to a server with 2 vCPUs and 4 GB of RAM. Arrow 2 points to the installer installing Docker when run as root. Arrow 3 points to the model options." loading="lazy"></a>
+        <figcaption>Tap any screenshot to see it full size. The official self-hosting docs, 9 Dec 2026.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>2 vCPUs and 4 GB of RAM</b> is the minimum. Rakazo uses about 1 GB, and each busy bot's computer can use up to 2 GB more.</li>
+        <li><b>Docker is installed for you</b> when the installer runs as root on Linux. You don't need to set it up first.</li>
+        <li><b>A model</b> can be connected in the app after you sign up.</li>
+      </ol>
+      <p class="small">Just trying Rakazo on your own computer? <a href="/install/docker/">Install with Docker</a> is simpler. Not sure you want a server at all? Read <a href="/rakazo-cloud-vs-self-host/">Cloud vs self-hosting</a>.</p>
+    </section>
+
+    <section id="server">
+      <h2>Step 1: Rent a server</h2>
+      <ol class="plain-steps">
+        <li>At your host, create a new server (it may be called a Droplet, instance or VPS).</li>
+        <li>Choose <b>Ubuntu 22.04</b> or newer (24.04 is fine) and a plan with at least <b>2 vCPUs and 4 GB of RAM</b>. Pick more memory if you plan to run several busy bots at once.</li>
+        <li>Add your SSH key so you can log in. Don't create the server yet if you want the no-SSH option in step 3. You'll paste something into the <b>user data</b> field first.</li>
+        <li>If your host has its own firewall, allow inbound <b>TCP 22</b> (SSH), <b>TCP 80</b>, <b>TCP 443</b> and <b>UDP 443</b>. Caddy needs 80 and 443 to get the certificate and serve the site.</li>
+      </ol>
+      <p>Write down the server's public IP address. We'll call it <code>SERVER_IP</code>.</p>
+    </section>
+
+    <section id="dns">
+      <h2>Step 2: Point your domain at the server</h2>
+      <ol class="plain-steps">
+        <li>Open the DNS settings wherever your domain is managed.</li>
+        <li>Add an <b>A</b> record. Name: the subdomain you want, such as <code>bots</code>. Value: <code>SERVER_IP</code>. If your server also has an IPv6 address, add an <b>AAAA</b> record with it too.</li>
+        <li>Wait a few minutes. Check it from your computer with <code>nslookup bots.yourname.com</code>. It should show <code>SERVER_IP</code>.</li>
+      </ol>
+      <div class="note"><b>Using Cloudflare for DNS?</b> Our tip: set the record to <b>DNS only</b> (grey cloud) to start, so Caddy talks to visitors directly. If you turn the proxy on later, the official production guide says to use <b>Full (strict)</b> SSL.</div>
+    </section>
+
+    <section id="install">
+      <h2>Step 3: Install Rakazo</h2>
+      <p>There are two ways. Both run the same official script, <code>setup-server.sh</code>. Pick one.</p>
+
+      <h3>Option A: paste user data (no SSH needed)</h3>
+      <ol class="plain-steps">
+        <li>Open the file <code>infra/cloud-init/user-data.yaml</code> in the Rakazo GitHub repo and copy all of it.</li>
+        <li>On your host's "create server" page, find the field called <b>User data</b> (sometimes under <b>Advanced options</b> or <b>Cloud-init</b>) and paste it in.</li>
+        <li>After <code>RAKAZO_DOMAIN=</code>, type your domain, for example <code>RAKAZO_DOMAIN=bots.yourname.com</code>.</li>
+        <li>Leave <code>OPENROUTER_API_KEY=</code> empty. The docs note that user data stays readable from the host's metadata service, so it's safer to connect a model in the app later.</li>
+        <li>Create the server. Rakazo installs itself into <code>/opt/rakazo</code> on first boot.</li>
+      </ol>
+      <figure class="shot">
+        <a class="zoom" href="/images/install-vps/vps-user-data-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-vps/vps-user-data-annotated.webp" width="950" height="422" alt="Annotated screenshot of the official user-data.yaml file on GitHub. Arrow 1 points to RAKAZO_DOMAIN. Arrow 2 points to OPENROUTER_API_KEY. Arrow 3 points to the line that runs setup-server.sh." loading="lazy"></a>
+        <figcaption>The official <code>user-data.yaml</code> file on GitHub, 9 Dec 2026.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>RAKAZO_DOMAIN:</b> put your domain here. Rakazo is then served there with HTTPS on first boot.</li>
+        <li><b>OPENROUTER_API_KEY:</b> optional. Leave it empty and connect a model in the app instead.</li>
+        <li><b>The setup script</b> is downloaded and run for you. That's the whole install.</li>
+      </ol>
+      <p>To watch progress, log in with <code>ssh root@SERVER_IP</code> and run <code>tail -f /var/log/cloud-init-output.log</code>. Press Ctrl+C to stop watching. When it finishes, the login message tells you the next step.</p>
+
+      <h3>Option B: run the script over SSH</h3>
+      <p>Already have a server? Log in with <code>ssh root@SERVER_IP</code> (or a user with sudo) and run these three lines. They are the same commands the user data runs, plus your domain:</p>
+      <div class="codeblock">
+        <pre id="vps-install"><code>sudo mkdir -p /opt/rakazo
+sudo curl -fsSL -o /opt/rakazo/setup-server.sh https://raw.githubusercontent.com/elie222/rakazo/main/infra/cloud-init/setup-server.sh
+sudo bash /opt/rakazo/setup-server.sh --domain bots.yourname.com</code></pre>
+        <button type="button" class="copy" data-copy="vps-install" aria-label="Copy the install commands">Copy</button>
+      </div>
+      <p>Change <code>bots.yourname.com</code> to your domain. The script installs Docker if it's missing, creates <code>/opt/rakazo/.env</code> with random secrets, downloads and starts Rakazo, then starts Caddy for HTTPS. The first run takes a few minutes while the images download.</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/install-vps/vps-domain-commands-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-vps/vps-domain-commands-annotated.webp" width="980" height="730" alt="Annotated screenshot of the official Any VPS docs. Arrow 1 points to the setup-server.sh --domain command. Arrow 2 points to RAKAZO_DOMAIN in the user data. Arrow 3 points to the setup-server.sh --close-signup command." loading="lazy"></a>
+        <figcaption>The official "Any VPS: paste user data" docs, 9 Dec 2026.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>--domain</b> sets your public address, restarts Rakazo and starts Caddy with an automatic HTTPS certificate.</li>
+        <li><b>RAKAZO_DOMAIN</b> in the user data does the same thing on first boot (option A).</li>
+        <li><b>--close-signup</b> stops new sign-ups. You'll run it in step 5.</li>
+      </ol>
+      <div class="note"><b>Installed without a domain?</b> That's fine. Rakazo then only answers on the server itself. Point your DNS at it (step 2), then run <code>sudo bash /opt/rakazo/setup-server.sh --domain bots.yourname.com</code>. The script is safe to run again and keeps your existing settings.</div>
+    </section>
+
+    <section id="open">
+      <h2>Step 4: Open Rakazo and create your account</h2>
+      <ol class="plain-steps">
+        <li>In your browser, go to <code>https://bots.yourname.com</code> (your domain). You should see a padlock and the Rakazo sign-in page.</li>
+        <li>Create your account right away. Until you close sign-ups, anyone who finds the address could create one too.</li>
+        <li>Connect a model: open <b>Settings → Models</b> and choose a provider under <b>Add provider</b>. Claude Pro or Max and eligible ChatGPT plans can connect with their own sign-in.</li>
+      </ol>
+      <p>Your first bot, Chief, is ready. <a href="/guides/first-bot/">Create your first bot</a> walks you through giving it a job.</p>
+    </section>
+
+    <section id="close">
+      <h2>Step 5: Close sign-ups</h2>
+      <p>Once your account exists, run this on the server:</p>
+      <div class="codeblock">
+        <pre id="vps-close"><code>sudo bash /opt/rakazo/setup-server.sh --close-signup</code></pre>
+        <button type="button" class="copy" data-copy="vps-close" aria-label="Copy the close sign-up command">Copy</button>
+      </div>
+      <p>It sets <code>SIGNUPS_ENABLED=false</code> in <code>.env</code> and restarts Rakazo. After that, nobody new can sign up. Want to add family or teammates later? The official accounts docs cover an allowlist with <code>SIGNUP_ALLOWLIST</code>, which also needs email sending set up.</p>
+    </section>
+
+    <section id="backup">
+      <h2>Step 6: Back up your encryption key</h2>
+      <p>Your settings live in <code>/opt/rakazo/.env</code>. The most important line is <code>ENCRYPTION_KEY</code>. Without it, saved passwords and connected accounts can't be read, even from a backup.</p>
+      <ol class="plain-steps">
+        <li>Run <code>sudo grep ENCRYPTION_KEY /opt/rakazo/.env</code>.</li>
+        <li>Save the line in your password manager. Don't paste it into a chat, email or GitHub issue.</li>
+      </ol>
+      <div class="note warn"><b>Keep <code>.env</code> private.</b> It holds your database passwords and secrets. For automatic database backups, the official backup docs have a ready-made backup timer for this kind of install.</div>
+    </section>
+
+    <section id="how">
+      <h2>What the setup script does</h2>
+      <p>You don't need to know this to use Rakazo, but it helps when something goes wrong. We read the script itself (<code>infra/cloud-init/setup-server.sh</code>) on 9 Dec 2026:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Part</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Install folder</th><td><code>/opt/rakazo</code>, with your settings in <code>.env</code></td></tr>
+            <tr><th scope="row">Rakazo itself</th><td>Runs with Docker from the official published images, listening only on <code>127.0.0.1:5173</code> inside the server</td></tr>
+            <tr><th scope="row">Caddy</th><td>A separate small container that answers on ports 80 and 443 for your domain, gets the HTTPS certificate and passes traffic to Rakazo</td></tr>
+            <tr><th scope="row">Firewall</th><td>If Ubuntu's <code>ufw</code> firewall is on, it opens 80/tcp, 443/tcp and 443/udp</td></tr>
+            <tr><th scope="row">Public address</th><td>Sets <code>BETTER_AUTH_URL</code>, <code>WEB_ORIGIN</code> and <code>API_URL</code> to <code>https://</code> your domain, and <code>RAKAZO_HOST</code> to the domain</td></tr>
+            <tr><th scope="row">Login message</th><td>Writes the next step to the server's login message, so you see it each time you log in</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The Caddy setup is tiny: your domain, compression, an HSTS header, and <code>reverse_proxy</code> to Rakazo's web port. Caddy renews the certificate on its own.</p>
+      <p class="small">Running Rakazo for a whole team or company? The official production guide covers a bigger setup with host hardening, Caddy inside the stack and zero-downtime deploys. This guide is for a personal or small server.</p>
+    </section>
+
+    <section id="fix">
+      <h2>Fix common problems</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Problem</th><th scope="col">What to do</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">The site doesn't load, or shows a certificate warning</th><td>Check that DNS shows <code>SERVER_IP</code> (<code>nslookup</code>) and that ports 80 and 443 are open in your host's firewall. Then run the <code>--domain</code> command again.</td></tr>
+            <tr><th scope="row">Nothing happens after creating the server (option A)</th><td>The install is still running. Watch <code>/var/log/cloud-init-output.log</code>. Images take a few minutes to download.</td></tr>
+            <tr><th scope="row">"Rakazo setup failed: run as root"</th><td>Put <code>sudo</code> in front of the command, or log in as root.</td></tr>
+            <tr><th scope="row">The page is refused when opened by IP address</th><td>Use your domain, not <code>SERVER_IP</code>. Rakazo only accepts the address it was set up for. Extra addresses go in <code>RAKAZO_ALLOWED_HOSTS</code> in <code>.env</code>.</td></tr>
+            <tr><th scope="row">"The sign-in address does not match" when connecting an app</th><td>Open Rakazo at exactly <code>https://</code> plus your domain. <code>http</code>, an IP or another port count as a different address.</td></tr>
+            <tr><th scope="row">The server is slow or bots crash</th><td>Each busy bot's computer can use up to 2 GB. Move to a plan with more memory, or run fewer bots at once.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <details><summary>What size VPS do I need for Rakazo?</summary><p>At least 2 vCPUs and 4 GB of RAM, running Ubuntu 22.04 or newer. Rakazo uses about 1 GB, and each busy bot's computer can use up to 2 GB more, so add memory for several bots.</p></details>
+      <details><summary>Do I need a domain name?</summary><p>Not to try it. Without a domain, Rakazo only answers on the server, and you reach it through an SSH tunnel: run ssh -N -L 5173:127.0.0.1:5173 root@SERVER_IP, then open http://127.0.0.1:5173. For phones and everyday use, a domain with HTTPS is much easier.</p></details>
+      <details><summary>Does the HTTPS certificate renew by itself?</summary><p>Yes. The setup script runs Caddy, which gets the certificate automatically and renews it on its own. You only need DNS pointing at the server and ports 80 and 443 open.</p></details>
+      <details><summary>Can I use a Docker panel like Hostinger's Docker Manager or Coolify instead?</summary><p>Yes. The official docs give a single Compose file URL for panels, which makes its own secrets on first start. Set RAKAZO_PUBLIC_URL to your https address and let the panel's proxy handle HTTPS.</p></details>
+      <details><summary>Where are my settings stored?</summary><p>In /opt/rakazo/.env on the server. Keep it private, and save the ENCRYPTION_KEY line somewhere safe, because encrypted data can't be read without it.</p></details>
+      <details><summary>How do I update Rakazo on my VPS?</summary><p>The setup script is safe to run again and downloads the images again. The default image tag, latest, follows stable releases only. Back up first, and read the official upgrading docs before a big update.</p></details>
+    </section>
+
+    <section class="next">
+      <h2>What to read next</h2>
+      <div class="grid next-grid">
+        <a class="post link-card" href="/guides/first-bot/"><span class="tag">Start</span><h3>Your first bot</h3><p>Give Chief a job and a schedule.</p></a>
+        <a class="post link-card" href="/install/apps/"><span class="tag">Apps</span><h3>Rakazo apps</h3><p>Connect your phone to your new server.</p></a>
+        <a class="post link-card" href="/is-rakazo-free/"><span class="tag">Cost</span><h3>Is Rakazo free?</h3><p>What a server and a model cost.</p></a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="/"><span class="logo" aria-hidden="true">R</span><span>Rakazo<span class="muted">Guide</span></span></a>
+      <p class="small">Beginner-friendly guides to Rakazo, the open-source AI bot. Screenshots are of public pages, annotated for teaching.</p>
+    </div>
+    <ul>
+      <li><a href="/what-is-rakazo/">What is Rakazo?</a></li>
+      <li><a href="/rakazo-github/">Rakazo on GitHub</a></li>
+      <li><a href="/guides/how-rakazo-bots-work/">How Rakazo bots work</a></li>
+      <li><a href="/install/docker/">Install with Docker</a></li>
+      <li><a href="/install/windows/">Install on Windows</a></li>
+      <li><a href="/install/mac/">Install on Mac</a></li>
+      <li><a href="/install/apps/">Rakazo apps</a></li>
+      <li><a href="/is-rakazo-free/">Is Rakazo free?</a></li>
+      <li><a href="/rakazo-cloud-vs-self-host/">Cloud vs self-hosting</a></li>
+      <li><a href="/compare/grok-bot/">Rakazo vs Grok Bot</a></li>
+      <li><a href="/integrations/gmail/">Connect Gmail</a></li>
+      <li><a href="/guides/first-bot/">Your first bot</a></li>
+      <li><a href="/install/vps/">Self-host on a VPS</a></li>
+      <li><a href="https://rakazo.com" rel="noopener" target="_blank">Official site</a></li>
+      <li><a href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub repo</a></li>
+    </ul>
+  </div>
+<div class="footer-bar"><div class="wrap"><span>© 2026 rakazo.org</span><span>Independent guide, not affiliated with Rakazo</span></div></div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.getElementById(b.dataset.copy).textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600);
+    }).catch(function () {});
+  });
+});
+</script>
+</body>
+</html>

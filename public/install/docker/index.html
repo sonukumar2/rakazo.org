@@ -263,7 +263,7 @@ bash install-images.sh</code></pre>
       <h2>Use it from other devices</h2>
       <p>For safety, Rakazo only listens on <code>127.0.0.1</code>, so at first it only works in a browser on the same computer. To use it from your phone or another computer:</p>
       <ol class="plain-steps">
-        <li><b>On a server you'll use for real:</b> point a domain at it and put HTTPS in front of port 5173, for example with Caddy. Then set the public address in <code>.env</code> as the official production guide describes. Our VPS guide is coming soon.</li>
+        <li><b>On a server you'll use for real:</b> point a domain at it and put HTTPS in front of port 5173, for example with Caddy. Then set the public address in <code>.env</code> as the official production guide describes. Our <a href="/install/vps/">VPS with HTTPS guide</a> does this with one script.</li>
         <li><b>With Tailscale:</b> the official stack has a built-in Tailscale option that gives your server a private HTTPS address. Follow "Connecting a phone over Tailscale" in <code>docs/self-host-clients.md</code> in the repo.</li>
         <li><b>On your home network:</b> in <code>.env</code>, set <code>RAKAZO_WEB_BIND=0.0.0.0</code>, and set <code>WEB_ORIGIN</code>, <code>BETTER_AUTH_URL</code> and <code>API_URL</code> to <code>http://YOUR-LAN-IP:5173</code>. Then run the "Start it again" command above, and allow port 5173 only from your own network in the firewall. This sends sign-in details over plain HTTP, so the official docs recommend Tailscale or HTTPS instead.</li>
         <li><b>Close sign-ups</b> on any server others can reach. Use <code>SIGNUP_ALLOWLIST</code> so strangers can't create accounts.</li>
@@ -331,6 +331,7 @@ bash install-images.sh</code></pre>
       <li><a href="/compare/grok-bot/">Rakazo vs Grok Bot</a></li>
       <li><a href="/integrations/gmail/">Connect Gmail</a></li>
       <li><a href="/guides/first-bot/">Your first bot</a></li>
+      <li><a href="/install/vps/">Self-host on a VPS</a></li>
       <li><a href="https://rakazo.com" rel="noopener" target="_blank">Official site</a></li>
       <li><a href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub repo</a></li>
     </ul>
