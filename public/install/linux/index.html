@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5QCB4236"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Rakazo on Linux (Ubuntu and Debian): Step by Step</title>
+<meta name="description" content="Install Rakazo on Ubuntu or Debian: the official AppImage, the FUSE 2 fix for Ubuntu 24.04, Docker for This computer, the Snap and a headless install. Plain steps with real screenshots.">
+<link rel="canonical" href="https://rakazo.org/install/linux/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Install Rakazo on Linux (Ubuntu and Debian)">
+<meta property="og:description" content="AppImage, Snap or Docker: pick the right way for your Linux computer and follow the steps. Real screenshots.">
+<meta property="og:url" content="https://rakazo.org/install/linux/">
+<meta property="og:image" content="https://rakazo.org/images/install-linux/install-linux-featured.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-10">
+<meta property="article:modified_time" content="2026-12-10">
+<meta name="theme-color" content="#f97316">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "Install Rakazo on Linux (Ubuntu and Debian)", "step": [{"@type": "HowToStep", "name": "Download the AppImage", "text": "Open rakazo.com/download and click Download next to Linux. You get a file named like Rakazo-0.23.0.AppImage."}, {"@type": "HowToStep", "name": "Install FUSE 2", "text": "Run sudo apt install libfuse2t64 on Ubuntu 24.04, or sudo apt install libfuse2 on older Ubuntu and Debian."}, {"@type": "HowToStep", "name": "Make it runnable and open it", "text": "In the Downloads folder, run chmod +x Rakazo-*.AppImage, then ./Rakazo-*.AppImage."}, {"@type": "HowToStep", "name": "Choose a server", "text": "Pick Rakazo Cloud, This computer or Existing instance."}, {"@type": "HowToStep", "name": "Get Docker ready for This computer", "text": "Install Docker Engine and add your user to the docker group, then choose Docker under Where should bots run?"}, {"@type": "HowToStep", "name": "Create your account", "text": "Create your account, then connect a model in Settings, Models."}]}, {"@type": "Article", "headline": "Install Rakazo on Linux (Ubuntu and Debian)", "image": "https://rakazo.org/images/install-linux/install-linux-featured.png", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "author": {"@type": "Organization", "name": "Rakazo Guide", "url": "https://rakazo.org/"}, "publisher": {"@type": "Organization", "name": "Rakazo Guide", "url": "https://rakazo.org/"}, "mainEntityOfPage": "https://rakazo.org/install/linux/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rakazo.org/"}, {"@type": "ListItem", "position": 2, "name": "Install", "item": "https://rakazo.org/#install"}, {"@type": "ListItem", "position": 3, "name": "Linux", "item": "https://rakazo.org/install/linux/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a Rakazo app for Linux?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The official Linux desktop app is an AppImage for x64 computers, from rakazo.com/download or the GitHub releases. It is also in the Snap Store, where it connects to Rakazo Cloud or an existing server."}}, {"@type": "Question", "name": "Does Rakazo work on Ubuntu 24.04?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Ubuntu 24.04 only ships FUSE 3, so install the FUSE 2 library first with sudo apt install libfuse2t64, or start the AppImage with --appimage-extract-and-run."}}, {"@type": "Question", "name": "Do I need Docker to run Rakazo on Linux?", "acceptedAnswer": {"@type": "Answer", "text": "Only to run Rakazo on your own computer with This computer, or with the headless installer. To use Rakazo Cloud or a server you already have, the app needs no Docker."}}, {"@type": "Question", "name": "Can I install Rakazo on a Linux server without a desktop?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the official Docker installer. Run as root, it installs Docker Engine for you, then Rakazo opens at http://127.0.0.1:5173 on that machine."}}, {"@type": "Question", "name": "Do my bots keep running after I close the app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On This computer the local server keeps running in Docker after you quit, so routines still run. Choose Quit and Stop Bots in the app menu to stop everything."}}, {"@type": "Question", "name": "How do I update Rakazo on Linux?", "acceptedAnswer": {"@type": "Answer", "text": "The app checks for updates and downloads them in the background. Click Install update at the bottom of the sidebar when it appears, or choose Check for Updates in the app menu."}}]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Rakazo Guide home">
+      <span class="logo" aria-hidden="true">R</span>
+      <span>Rakazo<span class="muted">Guide</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/what-is-rakazo/">What is it</a>
+      <a href="/install/docker/" aria-current="page">Install</a>
+      <a href="/rakazo-github/">GitHub</a>
+      <a href="/#guides">Guides</a>
+      <a href="/#compare">Compare</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="main" class="article">
+  <div class="wrap article-wrap">
+
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/#install">Install</a><span aria-hidden="true">›</span><span>Linux</span></nav>
+
+    <header class="article-head">
+      <p class="eyebrow">Step-by-step guide</p>
+      <h1>Install Rakazo on Linux (Ubuntu and Debian)</h1>
+      <p class="lead">Rakazo has an official desktop app for Linux. On Ubuntu or Debian you download one file, install a small library, and open it. This guide shows each step, the one fix almost everyone on Ubuntu 24.04 needs, and how to get Docker ready if you want to run Rakazo on your own computer. No Linux experience needed: you only copy and paste a few commands.</p>
+      <p class="byline">Updated 10 Dec 2026 · Checked against the official README, desktop app docs and the Rakazo v0.23.0 release · 8 min read</p>
+    </header>
+
+    <figure class="featured">
+      <img src="/images/install-linux/install-linux-featured.webp" width="1200" height="630" alt="Install Rakazo on Linux title card next to a real screenshot of the official Download Rakazo page">
+    </figure>
+
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#pick">Pick your way</a></li>
+        <li><a href="#need">What you need</a></li>
+        <li><a href="#download">Download the app</a></li>
+        <li><a href="#fuse">Install FUSE 2</a></li>
+        <li><a href="#open">Open the app</a></li>
+        <li><a href="#server">Choose a server</a></li>
+        <li><a href="#docker">Docker for This computer</a></li>
+        <li><a href="#account">Create your account</a></li>
+        <li><a href="#snap">The Snap version</a></li>
+        <li><a href="#headless">No desktop? Use Docker</a></li>
+        <li><a href="#fix">Fix common problems</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ol>
+    </nav>
+
+    <section id="pick">
+      <h2>Pick your way</h2>
+      <p>There are three official ways to get Rakazo on Linux. Find your row:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">You want to…</th><th scope="col">Use</th><th scope="col">Docker needed?</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Use Rakazo on your Ubuntu or Debian desktop, any server</th><td>The AppImage (this guide)</td><td>Only for <b>This computer</b></td></tr>
+            <tr><th scope="row">Connect to Rakazo Cloud or a server you already run</th><td>The AppImage or the Snap</td><td>No</td></tr>
+            <tr><th scope="row">Run Rakazo on a Linux machine with no screen</th><td>The Docker installer</td><td>Yes, it installs it for you</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">On a Mac or Windows PC instead? See <a href="/install/mac/">Install on Mac</a> or <a href="/install/windows/">Install on Windows</a>.</p>
+    </section>
+
+    <section id="need">
+      <h2>What you need</h2>
+      <ul class="check-list">
+        <li><b>A 64-bit Intel or AMD (x64) computer.</b> The README says the AppImage is for Linux x64. On an ARM board, use the <a href="#headless">Docker installer</a> instead, which supports arm64.</li>
+        <li><b>Ubuntu or Debian with a desktop.</b> Other distributions work too, but the package names below are for Ubuntu and Debian.</li>
+        <li><b>About 160 MB</b> for the app. If you run Rakazo on this computer, Docker and the Rakazo images need several GB more.</li>
+        <li><b>Enough memory for This computer.</b> The self-hosting docs say Rakazo uses about 1 GB, and each busy bot's computer can use up to 2 GB more.</li>
+        <li><b>An AI model.</b> A Claude or ChatGPT sign-in, an OpenRouter key or another provider. You connect it after sign-up.</li>
+      </ul>
+    </section>
+
+    <section id="download">
+      <h2>Step 1: Download the app</h2>
+      <ol class="plain-steps">
+        <li>Go to <code>rakazo.com/download</code>.</li>
+        <li>Click <b>Download</b> next to <b>Linux</b>. The file is saved to your <b>Downloads</b> folder.</li>
+      </ol>
+      <figure class="shot">
+        <a class="zoom" href="/images/install-linux/linux-download-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-linux/linux-download-annotated.webp" width="1000" height="650" alt="Annotated screenshot of the official Download Rakazo page. Arrow 1 points to the Download button next to Linux. Arrow 2 points to the self-hosting guide link." loading="lazy"></a>
+        <figcaption>Tap any screenshot to see it full size. The official Download Rakazo page, 10 Dec 2026.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Download next to Linux</b> gets the AppImage from the latest GitHub release. On 10 Dec 2026 that was <code>Rakazo-0.23.0.AppImage</code>.</li>
+        <li><b>Self-hosting guide:</b> for running Rakazo on a server instead. The app can connect to that server later.</li>
+      </ol>
+      <p>You can also take the same file straight from the latest release on GitHub (<code>github.com/elie222/rakazo/releases</code>):</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/install-linux/linux-release-assets-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-linux/linux-release-assets-annotated.webp" width="1200" height="720" alt="Annotated screenshot of the Assets list in the Rakazo v0.23.0 GitHub release. Arrow 1 points to Rakazo-0.23.0.AppImage. Arrow 2 points to its size, 157 MB. Arrow 3 points to the SHA256SUMS file." loading="lazy"></a>
+        <figcaption>The Assets list of the official v0.23.0 release, 10 Dec 2026.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Rakazo-0.23.0.AppImage</b> is the Linux app. Skip the <code>.sig</code>, <code>.dmg</code>, <code>.exe</code> and <code>.yml</code> files.</li>
+        <li><b>157 MB</b> is its size. A much smaller file means the download didn't finish.</li>
+        <li><b>SHA256SUMS</b> lists a fingerprint for every file, so you can check yours (optional, below).</li>
+      </ol>
+      <p><b>Optional check:</b> in a terminal, run <code>sha256sum ~/Downloads/Rakazo-*.AppImage</code>. The long code it prints should match the AppImage line in <code>SHA256SUMS</code>. If it doesn't, delete the file and download it again.</p>
+    </section>
+
+    <section id="fuse">
+      <h2>Step 2: Install FUSE 2</h2>
+      <p>AppImages need a small library called FUSE 2. Ubuntu 24.04 only ships FUSE 3, so without this step the app won't open. Open a terminal (<b>Ctrl+Alt+T</b> on Ubuntu) and run the line for your system:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Your system</th><th scope="col">Command</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Ubuntu 24.04 or newer</th><td><code>sudo apt install libfuse2t64</code></td></tr>
+            <tr><th scope="row">Older Ubuntu, or Debian</th><td><code>sudo apt install libfuse2</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Type your password when asked. Nothing shows while you type, which is normal. These package names come from the official README.</p>
+      <div class="note"><b>Can't install packages?</b> You can skip FUSE and run the AppImage with <code>--appimage-extract-and-run</code> instead (shown in step 3). The README gives this as the other option.</div>
+    </section>
+
+    <section id="open">
+      <h2>Step 3: Make it runnable and open it</h2>
+      <p>Linux doesn't let a downloaded file run until you allow it. In the terminal, run:</p>
+      <div class="codeblock">
+        <pre id="linux-run"><code>cd ~/Downloads
+chmod +x Rakazo-*.AppImage
+./Rakazo-*.AppImage</code></pre>
+        <button type="button" class="copy" data-copy="linux-run" aria-label="Copy the commands that open the app">Copy</button>
+      </div>
+      <p>The first line goes to your Downloads folder, the second allows the file to run, and the third opens Rakazo. If you skipped FUSE 2, use <code>./Rakazo-*.AppImage --appimage-extract-and-run</code> as the last line instead.</p>
+      <p class="small">Our tip: move the file somewhere permanent, such as a folder called <code>Applications</code> in your home folder, so you don't delete it when you tidy Downloads. Run it from there next time.</p>
+    </section>
+
+    <section id="server">
+      <h2>Step 4: Choose a server</h2>
+      <p>The first time it opens, the app asks which server to use. This is the official desktop app page:</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/install-linux/linux-desktop-docs-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-linux/linux-desktop-docs-annotated.webp" width="800" height="990" alt="Annotated screenshot of the official Desktop app docs. Arrow 1 points to the Snap Store and FUSE 2 note. Arrow 2 points to Docker Engine on Linux under This computer. Arrow 3 points to the note that a local server keeps running after you quit." loading="lazy"></a>
+        <figcaption>The official Desktop app docs on rakazo.com, 10 Dec 2026.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Snap Store and FUSE 2:</b> the two Linux notes in the install section, both covered in this guide.</li>
+        <li><b>Docker Engine on Linux:</b> <b>This computer</b> runs Rakazo in Docker. On Linux it points you to Docker Engine, not Docker Desktop.</li>
+        <li><b>It keeps running:</b> a local server stays on after you quit the app, so routines still run. <b>Quit and Stop Bots</b> in the app menu shuts it down.</li>
+      </ol>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Choice</th><th scope="col">What it means</th><th scope="col">Next</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Rakazo Cloud</th><td>Sign in to your rakazo.com account. Nothing runs on your PC.</td><td><a href="#account">Step 6</a></td></tr>
+            <tr><th scope="row">This computer</th><td>Run your own Rakazo on this PC in Docker. It's yours alone.</td><td><a href="#docker">Step 5</a></td></tr>
+            <tr><th scope="row">Existing instance</th><td>Type your server's <b>Server address</b> and click <b>Check connection</b>.</td><td><a href="#account">Step 6</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Picked the wrong one? Choose <b>Change Rakazo Server…</b> in the app menu, or press <b>Ctrl+Shift+K</b>.</p>
+    </section>
+
+    <section id="docker">
+      <h2>Step 5: Get Docker ready for "This computer"</h2>
+      <p>If Docker isn't installed, the app offers the Docker Engine download and carries on by itself once Docker is running. If you'd rather set it up first, these are Docker's own steps from its Ubuntu install docs:</p>
+      <div class="codeblock">
+        <pre id="linux-docker"><code>curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh</code></pre>
+        <button type="button" class="copy" data-copy="linux-docker" aria-label="Copy the Docker install commands">Copy</button>
+      </div>
+      <p>The Rakazo app runs as your normal user, not as root. Our tip, based on Docker's post-install docs: let your user run Docker without <code>sudo</code>:</p>
+      <div class="codeblock">
+        <pre id="linux-group"><code>sudo usermod -aG docker $USER</code></pre>
+        <button type="button" class="copy" data-copy="linux-group" aria-label="Copy the docker group command">Copy</button>
+      </div>
+      <p>Then log out and back in (or restart). Check it with <code>docker run hello-world</code>. If it prints "Hello from Docker!", you're ready. Open Rakazo again and choose <b>This computer</b>.</p>
+      <div class="note warn"><b>Good to know:</b> Docker's own docs warn that the <code>docker</code> group gives root-level access to the computer. That's fine on your own PC, but don't add other people's accounts to it.</div>
+      <h3>Where should bots run?</h3>
+      <p>Next the app asks <b>Where should bots run?</b></p>
+      <ul class="check-list">
+        <li><b>Docker</b> keeps each bot in its own isolated computer. Choose this one.</li>
+        <li><b>Use this computer</b> lets bots work directly on your PC. The docs warn that bots can then run commands without asking.</li>
+      </ul>
+      <p>You can change this later with <b>Computer Access…</b> in the app menu, or turn it off with <b>Revoke Local Computer Access</b>.</p>
+      <p class="small">Uses Podman? The README says the Docker path looks for the <code>docker</code> command and doesn't detect Podman. You can set <code>RAKAZO_DOCKER_BINARY</code> to another Docker-compatible command before starting the app.</p>
+    </section>
+
+    <section id="account">
+      <h2>Step 6: Create your account and connect a model</h2>
+      <ol class="plain-steps">
+        <li>Create your account. A <b>This computer</b> server accepts only one: after that, only this desktop app can create accounts on it.</li>
+        <li>Open <b>Settings → Models</b> and choose a provider under <b>Add provider</b>. Claude Pro or Max and eligible ChatGPT plans can connect with their own sign-in.</li>
+        <li>Say hello to Chief, your first bot. If it answers, everything works.</li>
+      </ol>
+      <p>Next, <a href="/guides/first-bot/">create your first bot</a> and give it a real job.</p>
+      <div class="note"><b>Want your phone too?</b> New in v0.23.0: on an always-on computer, turn on <b>Phone access</b> in <b>Settings → Computers</b> and scan the pairing QR code from the mobile app. It's off by default.</div>
+    </section>
+
+    <section id="snap">
+      <h2>Another way: the Snap Store</h2>
+      <p>If you already use Snap, Rakazo is in the Snap Store. The README says this version is for connecting to <b>Rakazo Cloud</b> or an <b>existing server</b>. To run Rakazo on your own PC, use the AppImage above.</p>
+      <div class="codeblock">
+        <pre id="linux-snap"><code>sudo snap install rakazo</code></pre>
+        <button type="button" class="copy" data-copy="linux-snap" aria-label="Copy the snap install command">Copy</button>
+      </div>
+      <figure class="shot">
+        <a class="zoom" href="/images/install-linux/linux-snap-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-linux/linux-snap-annotated.webp" width="1000" height="284" alt="Annotated screenshot of the Rakazo page in the Snap Store. Arrow 1 points to the latest/stable 0.22.0 channel. Arrow 2 points to the Install button." loading="lazy"></a>
+        <figcaption>The Rakazo page on <code>snapcraft.io/rakazo</code>, 10 Dec 2026.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>latest/stable 0.22.0:</b> on 10 Dec 2026 the Snap was one version behind the AppImage (0.23.0), so it may lag a little behind new releases.</li>
+        <li><b>Install</b> shows the same <code>sudo snap install rakazo</code> command.</li>
+      </ol>
+    </section>
+
+    <section id="headless">
+      <h2>No desktop? Use the Docker installer</h2>
+      <p>On a Linux server or a mini PC without a screen, skip the app. The official installer sets up Rakazo with Docker. Run as root (or with <code>sudo</code>), it also installs Docker Engine for you:</p>
+      <div class="codeblock">
+        <pre id="linux-headless"><code>mkdir -p rakazo && cd rakazo
+curl -fsSLO https://raw.githubusercontent.com/elie222/rakazo/main/infra/compose/install-images.sh
+sudo bash install-images.sh</code></pre>
+        <button type="button" class="copy" data-copy="linux-headless" aria-label="Copy the headless install commands">Copy</button>
+      </div>
+      <p>Then open <code>http://127.0.0.1:5173</code> on that machine. The images work on both x64 and arm64. Every step, the everyday commands and the fixes are in <a href="/install/docker/">Install Rakazo with Docker</a>. For a public server with your own domain and HTTPS, follow <a href="/install/vps/">Self-host on a VPS</a>. Your desktop app can then connect with <b>Existing instance</b>.</p>
+    </section>
+
+    <section id="fix">
+      <h2>Fix common problems</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Problem</th><th scope="col">What to do</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>dlopen(): error loading libfuse.so.2</code></th><td>FUSE 2 is missing. Run the command from <a href="#fuse">step 2</a>, or start the app with <code>--appimage-extract-and-run</code>.</td></tr>
+            <tr><th scope="row"><code>Permission denied</code> when opening the AppImage</th><td>Run <code>chmod +x Rakazo-*.AppImage</code> first, from the folder the file is in.</td></tr>
+            <tr><th scope="row">This computer can't use Docker, or <code>docker</code> says permission denied</th><td>Add your user to the <code>docker</code> group (<a href="#docker">step 5</a>), then log out and back in.</td></tr>
+            <tr><th scope="row">The app doesn't see Podman</th><td>Set <code>RAKAZO_DOCKER_BINARY</code> to your Docker-compatible command before opening the app, or install Docker Engine.</td></tr>
+            <tr><th scope="row">The file won't run on a Raspberry Pi or other ARM board</th><td>The AppImage is for x64. Use the <a href="#headless">Docker installer</a>, which has arm64 images.</td></tr>
+            <tr><th scope="row">You picked the wrong server</th><td>Choose <b>Change Rakazo Server…</b> in the app menu, or press <b>Ctrl+Shift+K</b>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Bots stop when your PC sleeps or shuts down. For bots that work around the clock, run Rakazo on a server and connect to it. See <a href="/rakazo-cloud-vs-self-host/">Cloud vs self-hosting</a>.</p>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <details><summary>Is there a Rakazo app for Linux?</summary><p>Yes. The official Linux desktop app is an AppImage for x64 computers, from rakazo.com/download or the GitHub releases. It is also in the Snap Store, where it connects to Rakazo Cloud or an existing server.</p></details>
+      <details><summary>Does Rakazo work on Ubuntu 24.04?</summary><p>Yes. Ubuntu 24.04 only ships FUSE 3, so install the FUSE 2 library first with sudo apt install libfuse2t64, or start the AppImage with --appimage-extract-and-run.</p></details>
+      <details><summary>Do I need Docker to run Rakazo on Linux?</summary><p>Only to run Rakazo on your own computer with This computer, or with the headless installer. To use Rakazo Cloud or a server you already have, the app needs no Docker.</p></details>
+      <details><summary>Can I install Rakazo on a Linux server without a desktop?</summary><p>Yes. Use the official Docker installer. Run as root, it installs Docker Engine for you, then Rakazo opens at http://127.0.0.1:5173 on that machine.</p></details>
+      <details><summary>Do my bots keep running after I close the app?</summary><p>Yes. On This computer the local server keeps running in Docker after you quit, so routines still run. Choose Quit and Stop Bots in the app menu to stop everything.</p></details>
+      <details><summary>How do I update Rakazo on Linux?</summary><p>The app checks for updates and downloads them in the background. Click Install update at the bottom of the sidebar when it appears, or choose Check for Updates in the app menu.</p></details>
+    </section>
+
+    <section class="next">
+      <h2>What to read next</h2>
+      <div class="grid next-grid">
+        <a class="post link-card" href="/guides/first-bot/"><span class="tag">Start</span><h3>Your first bot</h3><p>Give Chief a job and a schedule.</p></a>
+        <a class="post link-card" href="/install/docker/"><span class="tag">Install</span><h3>Install with Docker</h3><p>Every command for a headless install.</p></a>
+        <a class="post link-card" href="/install/vps/"><span class="tag">Server</span><h3>Self-host on a VPS</h3><p>24/7 bots with your own domain.</p></a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="/"><span class="logo" aria-hidden="true">R</span><span>Rakazo<span class="muted">Guide</span></span></a>
+      <p class="small">Beginner-friendly guides to Rakazo, the open-source AI bot. Screenshots are of public pages, annotated for teaching.</p>
+    </div>
+    <ul>
+      <li><a href="/what-is-rakazo/">What is Rakazo?</a></li>
+      <li><a href="/rakazo-github/">Rakazo on GitHub</a></li>
+      <li><a href="/guides/how-rakazo-bots-work/">How Rakazo bots work</a></li>
+      <li><a href="/install/docker/">Install with Docker</a></li>
+      <li><a href="/install/windows/">Install on Windows</a></li>
+      <li><a href="/install/mac/">Install on Mac</a></li>
+      <li><a href="/install/apps/">Rakazo apps</a></li>
+      <li><a href="/is-rakazo-free/">Is Rakazo free?</a></li>
+      <li><a href="/rakazo-cloud-vs-self-host/">Cloud vs self-hosting</a></li>
+      <li><a href="/compare/grok-bot/">Rakazo vs Grok Bot</a></li>
+      <li><a href="/integrations/gmail/">Connect Gmail</a></li>
+      <li><a href="/guides/first-bot/">Your first bot</a></li>
+      <li><a href="/install/vps/">Self-host on a VPS</a></li>
+      <li><a href="/install/linux/">Install on Linux</a></li>
+      <li><a href="https://rakazo.com" rel="noopener" target="_blank">Official site</a></li>
+      <li><a href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub repo</a></li>
+    </ul>
+  </div>
+<div class="footer-bar"><div class="wrap"><span>© 2026 rakazo.org</span><span>Independent guide, not affiliated with Rakazo</span></div></div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.getElementById(b.dataset.copy).textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600);
+    }).catch(function () {});
+  });
+});
+</script>
+</body>
+</html>
