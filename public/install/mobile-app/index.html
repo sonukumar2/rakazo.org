@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5QCB4236"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rakazo Mobile App: Connect iPhone and Android to Your Server</title>
+<meta name="description" content="Connect the Rakazo iPhone or Android app to your own server: Use a custom server, Tailscale, home Wi-Fi or desktop pairing. Exact settings and real screenshots.">
+<link rel="canonical" href="https://rakazo.org/install/mobile-app/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rakazo on iPhone and Android: connect to your server">
+<meta property="og:description" content="Four ways to connect the Rakazo mobile app to a self-hosted server, with the exact settings, fixes and real screenshots.">
+<meta property="og:url" content="https://rakazo.org/install/mobile-app/">
+<meta property="og:image" content="https://rakazo.org/images/install-mobile-app/install-mobile-app-featured.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-14">
+<meta property="article:modified_time" content="2026-12-14">
+<meta name="theme-color" content="#f97316">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "Connect the Rakazo mobile app to your own server", "step": [{"@type": "HowToStep", "name": "Get the app", "text": "Install Rakazo from the App Store on iPhone or iPad, or from Google Play on Android."}, {"@type": "HowToStep", "name": "Make the server reachable", "text": "Use a domain with HTTPS, the built-in Tailscale option, or the home network settings, so the phone can reach your Rakazo server."}, {"@type": "HowToStep", "name": "Tap Use a custom server", "text": "On the app's sign-in screen, tap Use a custom server and type the server's address, the same one set as WEB_ORIGIN."}, {"@type": "HowToStep", "name": "Sign in", "text": "Sign in with your account on that server."}, {"@type": "HowToStep", "name": "Or pair with the desktop app", "text": "For the desktop app's This computer server, turn on Phone access in Settings, Computers & phones, choose Pair phone and scan the QR code with the phone."}]}, {"@type": "Article", "headline": "Rakazo on iPhone and Android: connect the mobile app to your server", "image": "https://rakazo.org/images/install-mobile-app/install-mobile-app-featured.png", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "Rakazo Guide", "url": "https://rakazo.org/"}, "publisher": {"@type": "Organization", "name": "Rakazo Guide", "url": "https://rakazo.org/"}, "mainEntityOfPage": "https://rakazo.org/install/mobile-app/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rakazo.org/"}, {"@type": "ListItem", "position": 2, "name": "Install", "item": "https://rakazo.org/#install"}, {"@type": "ListItem", "position": 3, "name": "Mobile app", "item": "https://rakazo.org/install/mobile-app/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a Rakazo app for iPhone and Android?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The official docs list Rakazo in the App Store for iPhone, iPhone Duo and iPad, and in Google Play for Android. The same app works with Rakazo Cloud and with your own server."}}, {"@type": "Question", "name": "How do I connect the Rakazo mobile app to my own server?", "acceptedAnswer": {"@type": "Answer", "text": "On the sign-in screen, tap Use a custom server and type your server's address, the same one set as WEB_ORIGIN. Then sign in with your account on that server. The server must be reachable from the phone, through a domain with HTTPS, Tailscale or your home network."}}, {"@type": "Question", "name": "Why can't my phone reach my Docker install?", "acceptedAnswer": {"@type": "Answer", "text": "A standard Docker install of Rakazo only answers on the computer it runs on. To let a phone in, put it behind a domain with HTTPS, use the built-in Tailscale option, or change RAKAZO_WEB_BIND and the address settings for your home network."}}, {"@type": "Question", "name": "Can I connect my phone to the desktop app's This computer server?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In the desktop app, open Settings, then Computers & phones, turn on Phone access and choose Pair phone. Scan the QR code with the phone, or paste the link into Pair with computer on the sign-in screen."}}, {"@type": "Question", "name": "Is it safe to connect over my home Wi-Fi?", "acceptedAnswer": {"@type": "Answer", "text": "It works, but sign-in travels as plain HTTP, so anyone on the same network could see it. The official docs say Tailscale or an HTTPS reverse proxy is the safer option."}}, {"@type": "Question", "name": "Do Live Activities work with a self-hosted server?", "acceptedAnswer": {"@type": "Answer", "text": "Not with the App Store app. The docs say Live Activities need Apple push keys made for the store app, which self-hosters don't have. You would have to build and sign your own iOS app to get them."}}]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Rakazo Guide home">
+      <span class="logo" aria-hidden="true">R</span>
+      <span>Rakazo<span class="muted">Guide</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/what-is-rakazo/">What is it</a>
+      <a href="/install/docker/" aria-current="page">Install</a>
+      <a href="/rakazo-github/">GitHub</a>
+      <a href="/#guides">Guides</a>
+      <a href="/#compare">Compare</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="main" class="article">
+  <div class="wrap article-wrap">
+
+
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/#install">Install</a><span aria-hidden="true">›</span><span>Mobile app</span></nav>
+
+    <header class="article-head">
+      <p class="eyebrow">Step-by-step guide</p>
+      <h1>Rakazo on iPhone and Android: connect the mobile app to your server</h1>
+      <p class="lead">The Rakazo phone app signs in to Rakazo Cloud by default. If you run your own Rakazo, you have to tell the app where your server is, and your server has to let the phone in. This guide shows the four ways to do that, from the easiest to the most technical, with the exact settings from the official docs.</p>
+      <p class="byline">Updated 14 Dec 2026 · Checked against the official Mobile app and Apps and clients docs and the Rakazo v0.28.1 release · 8 min read</p>
+    </header>
+
+    <figure class="featured">
+      <img src="/images/install-mobile-app/install-mobile-app-featured.webp" width="1200" height="630" alt="Rakazo mobile app title card next to a real screenshot of the Sign in section of the official Mobile app docs">
+    </figure>
+
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#ways">Four ways to connect</a></li>
+        <li><a href="#install">Get the app</a></li>
+        <li><a href="#signin">The sign-in screen</a></li>
+        <li><a href="#domain">Server with a domain</a></li>
+        <li><a href="#tailscale">Over Tailscale</a></li>
+        <li><a href="#lan">On the same Wi-Fi</a></li>
+        <li><a href="#pair">Pair with your desktop</a></li>
+        <li><a href="#switch">Switch servers</a></li>
+        <li><a href="#notify">Notifications and calls</a></li>
+        <li><a href="#fix">Fix common problems</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ol>
+    </nav>
+
+    <section id="ways">
+      <h2>Four ways to connect</h2>
+      <p>Your bots live on a <b>server</b>. The phone app is only a window onto that server. So the real question is: how does your phone reach it? These are the options the official docs describe:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Your server</th><th scope="col">How the phone connects</th><th scope="col">Works away from home?</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Rakazo Cloud</th><td>Just sign in with your rakazo.com account</td><td>Yes</td></tr>
+            <tr><th scope="row">Self-hosted with a domain and HTTPS</th><td><b>Use a custom server</b>, then your <code>https://</code> address</td><td>Yes</td></tr>
+            <tr><th scope="row">Self-hosted, using Tailscale</th><td>Tailscale on the phone, then <b>Use a custom server</b></td><td>Yes, on your own devices only</td></tr>
+            <tr><th scope="row">Self-hosted, home network only</th><td><b>Use a custom server</b>, then <code>http://</code> and the server's local IP</td><td>No</td></tr>
+            <tr><th scope="row">Desktop app's <b>This computer</b> server</th><td><b>Phone access</b> on the desktop, then <b>Pair with computer</b> on the phone</td><td>Only with <b>Away from home</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Our own advice: if your server already has a domain with HTTPS (for example from our <a href="/install/vps/">VPS guide</a> or a <a href="/install/railway/">Railway deploy</a>), you're nearly done. Skip to <a href="#domain">Server with a domain</a>. If Rakazo runs on a computer at home, Tailscale is the safest choice.</p>
+    </section>
+
+    <section id="install">
+      <h2>Step 1: Get the app</h2>
+      <p>The docs list the app in the official stores:</p>
+      <ul class="check-list">
+        <li><b>iPhone, iPhone Duo and iPad:</b> search for "Rakazo" in the App Store.</li>
+        <li><b>Android:</b> search for "Rakazo" in Google Play. The app's ID there is <code>com.rakazo.app</code>.</li>
+        <li><b>From the computer:</b> in the Rakazo web or desktop app, open the account menu and choose <b>Get the mobile app</b>.</li>
+      </ul>
+      <p>The same app works with Rakazo Cloud and with your own server. You don't need a special version. More about each app is in <a href="/install/apps/">Rakazo apps</a>.</p>
+    </section>
+
+    <section id="signin">
+      <h2>Step 2: The sign-in screen</h2>
+      <p>Open the app. It wants a rakazo.com account by default. Two small options on the same screen are what you need for your own server:</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/install-mobile-app/mobile-sign-in-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-mobile-app/mobile-sign-in-annotated.webp" width="1075" height="380" alt="Annotated screenshot of the Sign in section of the official Rakazo Mobile app docs. Arrow 1 points to Use a custom server. Arrow 2 points to Phone access, the desktop setting used for pairing." loading="lazy"></a>
+        <figcaption>Tap any screenshot to see it full size. The Sign in section of the official Mobile app docs, 14 Dec 2026.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Use a custom server:</b> tap this on the sign-in screen to type your own server's address instead of using rakazo.com. Use it for the <a href="#domain">domain</a>, <a href="#tailscale">Tailscale</a> and <a href="#lan">Wi-Fi</a> methods.</li>
+        <li><b>Phone access:</b> a switch in the desktop app. Turn it on there, then use <b>Pair with computer</b> on the phone's sign-in screen. That's the <a href="#pair">pairing</a> method.</li>
+      </ol>
+      <p>One thing to expect: the docs say changing the server signs the phone out of the session it had before. Your account on the other server isn't touched. You just sign in again when you go back.</p>
+    </section>
+
+    <section id="domain">
+      <h2>Option A: A server with a domain</h2>
+      <p>This is for a self-hosted Rakazo you already open in a browser at an <code>https://</code> address.</p>
+      <ol class="plain-steps">
+        <li>On your computer, open your Rakazo in a browser and copy the address from the address bar, without anything after the domain. For example <code>https://rakazo.example.com</code>.</li>
+        <li>On the phone, tap <b>Use a custom server</b> on the sign-in screen.</li>
+        <li>Type that address. The docs say it must be the same address your server is set up with, its <code>WEB_ORIGIN</code> setting.</li>
+        <li>Sign in with your account on <em>that</em> server. It is not your rakazo.com account, unless you made them the same.</li>
+      </ol>
+      <p>That's all. Nothing changes on the server, because an HTTPS address can already be reached from anywhere.</p>
+      <div class="note"><b>Your server has a login page in front of it?</b> Some teams put an extra sign-in gate (an access proxy) in front of the whole domain. The app can't get past a browser sign-in page. The docs say to use the app's <b>Server → Headers</b> with a special access-proxy key. Ask whoever runs the server for it. That key doesn't replace your Rakazo sign-in.</div>
+    </section>
+
+    <section id="tailscale">
+      <h2>Option B: Over Tailscale</h2>
+      <p>Tailscale is a private network app for your own devices. Rakazo's official stack can join it and get a real HTTPS address that only your devices can reach, without opening any port on your router. This is the safe choice for a Rakazo running at home.</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/install-mobile-app/phone-tailscale-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-mobile-app/phone-tailscale-annotated.webp" width="990" height="810" alt="Annotated screenshot of the Connecting a phone over Tailscale section of the official Apps and clients docs. Arrow 1 points to the block of settings to add to the env file. Arrow 2 points to the step where you tap Use a custom server and enter WEB_ORIGIN. Arrow 3 points to the tailscale serve command for hosts that already run Tailscale." loading="lazy"></a>
+        <figcaption>The Connecting a phone over Tailscale section of the official Apps and clients docs, 14 Dec 2026.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>The settings:</b> lines you add to the server's <code>.env</code> file. They switch on the built-in Tailscale part and give Rakazo its new address.</li>
+        <li><b>On the phone:</b> turn on Tailscale, tap <b>Use a custom server</b> and type the <code>WEB_ORIGIN</code> address, with no port or path.</li>
+        <li><b>Already use Tailscale on that computer?</b> The docs give a shorter way with one <code>tailscale serve</code> command instead of the settings block.</li>
+      </ol>
+      <ol class="plain-steps">
+        <li>In the Tailscale admin console, turn on <b>MagicDNS</b> and <b>HTTPS certificates</b> for your tailnet, and create an auth key. (Your "tailnet" is your private Tailscale network. Its name looks like <code>tail1234.ts.net</code>.)</li>
+        <li>Add these lines to the <code>.env</code> file of your Rakazo install. Put in your own auth key, and replace <code>tail1234</code> with your tailnet's name:
+          <div class="codeblock">
+            <pre id="c-ts"><code>COMPOSE_PROFILES=tailscale
+TAILSCALE_AUTH_KEY=tskey-auth-...
+TAILSCALE_HOSTNAME=rakazo
+WEB_ORIGIN=https://rakazo.tail1234.ts.net
+BETTER_AUTH_URL=https://rakazo.tail1234.ts.net
+API_URL=https://rakazo.tail1234.ts.net
+RAKAZO_HOST=rakazo.tail1234.ts.net</code></pre>
+            <button type="button" class="copy" data-copy="c-ts" aria-label="Copy the Tailscale settings">Copy</button>
+          </div>
+        </li>
+        <li>Restart Rakazo with <code>docker compose up -d</code>, using the same Compose file and options you installed with. The docs say the first HTTPS visit can take a few seconds while the certificate is made.</li>
+        <li>On the phone, install Tailscale, sign in to the same tailnet and turn it on.</li>
+        <li>In Rakazo, tap <b>Use a custom server</b>, type <code>https://rakazo.tail1234.ts.net</code> (your own name) and sign in.</li>
+      </ol>
+      <p>Two details from the docs: if <code>COMPOSE_PROFILES</code> already has a value, list both, like <code>COMPOSE_PROFILES=updater,tailscale</code>. And leave <code>RAKAZO_WEB_BIND</code> at <code>127.0.0.1</code>. Tailscale doesn't need it changed.</p>
+    </section>
+
+    <section id="lan">
+      <h2>Option C: On the same Wi-Fi</h2>
+      <p>This is the quickest way to try it at home, but the least safe. It only works while the phone is on the same network as the server.</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/install-mobile-app/phone-same-network-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-mobile-app/phone-same-network-annotated.webp" width="1075" height="410" alt="Annotated screenshot of the Connecting a phone on the same network section of the official Apps and clients docs. Arrow 1 points to the settings RAKAZO_WEB_BIND, WEB_ORIGIN, BETTER_AUTH_URL and API_URL. Arrow 2 points to entering the address in Use a custom server. Arrow 3 points to the warning about plain HTTP." loading="lazy"></a>
+        <figcaption>The Connecting a phone on the same network section of the official Apps and clients docs, 14 Dec 2026.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Four settings:</b> one lets Rakazo answer on your network, and three tell it its new address.</li>
+        <li><b>On the phone:</b> type that same <code>http://</code> address in <b>Use a custom server</b>.</li>
+        <li><b>The warning:</b> sign-in travels as plain HTTP, so anyone on the same network could see it. The docs call Tailscale or HTTPS "the safer option".</li>
+      </ol>
+      <ol class="plain-steps">
+        <li>Find the local IP address of the computer running Rakazo, such as <code>192.168.1.50</code>. Your router's device list shows it.</li>
+        <li>In the <code>.env</code> file, set these lines, with your own IP:
+          <div class="codeblock">
+            <pre id="c-lan"><code>RAKAZO_WEB_BIND=0.0.0.0
+WEB_ORIGIN=http://192.168.1.50:5173
+BETTER_AUTH_URL=http://192.168.1.50:5173
+API_URL=http://192.168.1.50:5173</code></pre>
+            <button type="button" class="copy" data-copy="c-lan" aria-label="Copy the same network settings">Copy</button>
+          </div>
+        </li>
+        <li>Restart Rakazo with <code>docker compose up -d</code>, using the same Compose file and options you installed with.</li>
+        <li>In the computer's firewall, allow port 5173 only from your home network.</li>
+        <li>On the phone, tap <b>Use a custom server</b>, type <code>http://192.168.1.50:5173</code> and sign in.</li>
+      </ol>
+      <p>If you changed <code>RAKAZO_WEB_PORT</code> when you installed, use that port instead of 5173 everywhere. The docs also note the app only accepts plain <code>http://</code> for a private IP, <code>localhost</code> or a <code>.local</code> name. Any other address needs HTTPS.</p>
+    </section>
+
+    <section id="pair">
+      <h2>Option D: Pair with your desktop</h2>
+      <p>If you use the desktop app's <b>This computer</b> server, you don't edit any files. You pair the phone with a QR code. (New to the desktop app? See <a href="/install/desktop-app/">Desktop app setup</a>.)</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/install-desktop-app/desktop-phone-access-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/install-desktop-app/desktop-phone-access-annotated.webp" width="980" height="680" alt="Annotated screenshot of the Desktop This computer servers section in the official Rakazo Apps and clients docs. Arrow 1 points to the Same network option. Arrow 2 points to the Away from home option. Arrow 3 points to the Pair phone instructions." loading="lazy"></a>
+        <figcaption>The Desktop "This computer" servers section of the official Apps and clients docs.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Same network:</b> phones on the same Wi-Fi reach the computer over plain HTTP. Home or office only.</li>
+        <li><b>Away from home:</b> works anywhere, but you need an <code>https://</code> address that already leads to the computer, for example with <code>tailscale serve</code>.</li>
+        <li><b>Pair phone:</b> makes a QR code and a <code>rakazo://pair</code> link. Each can be used once and lasts 5 minutes.</li>
+      </ol>
+      <ol class="plain-steps">
+        <li>On the computer, open the desktop app and go to <b>Settings → Computers &amp; phones</b>.</li>
+        <li>Turn on <b>Phone access</b> and choose <b>Same network</b> or <b>Away from home</b>.</li>
+        <li>Choose <b>Pair phone</b>. A QR code appears.</li>
+        <li>On the phone, scan the QR code. Or tap <b>Pair with computer</b> on the sign-in screen and paste the link.</li>
+        <li>Check the server address the phone shows, then connect.</li>
+      </ol>
+      <p>Already set up another custom server on the phone? Tap its address on the sign-in screen. <b>Pair with computer</b> is on the <b>Server</b> screen that opens.</p>
+      <p>To remove a phone later, disconnect it in <b>Settings → Computers &amp; phones</b>. Switching <b>Phone access</b> back to <b>Off</b> removes every paired phone at once. The phone only works while that computer is on, so the docs suggest this for an always-on computer.</p>
+    </section>
+
+    <section id="switch">
+      <h2>Switch between servers and accounts</h2>
+      <ul class="check-list">
+        <li><b>Saved servers:</b> custom servers you've used are listed on the <b>Server</b> screen. The app keeps the five most recent, counting the one in use.</li>
+        <li><b>Remove one:</b> press and hold it in that list.</li>
+        <li><b>More than one account:</b> you can stay signed in to several accounts. Switch between accounts and saved servers from the menu on the inbox title, or from Settings.</li>
+      </ul>
+      <p>Each server keeps its own sign-in on the phone. Your bots and chats stay on the server they belong to. Switching doesn't copy or move them.</p>
+    </section>
+
+    <section id="notify">
+      <h2>Notifications and calls</h2>
+      <p>Once you're connected, the app does nearly everything the web app does: chats, approvals, routines, bot computers and calls. The docs list two things that stay on web and desktop: <b>Teach a task</b>, and letting bots use your own computer.</p>
+      <p>A few things work differently with your own server:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Feature</th><th scope="col">What the docs say</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Bot notifications</th><td>Bots notify you when they finish or need input. Turn it on or off per bot with <b>When it finishes or needs input</b> in the bot's settings.</td></tr>
+            <tr><th scope="row">Live Activities (iPhone)</th><td>Not available when the App Store app is connected to a self-hosted server. Showing them needs Apple push keys made for the store app, which self-hosters don't have.</td></tr>
+            <tr><th scope="row">Incoming calls</th><td>Ring in the app while it is open. Ringing on a locked or backgrounded iPhone needs extra Apple push (APNs VoIP) settings on the server.</td></tr>
+            <tr><th scope="row">Android notification types</th><td><b>Notifications</b> in Settings lets you choose which kinds you get, including a live status while a bot works.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The first time you send something, the app asks permission to share it with the AI services your server uses. You can review or withdraw that later under <b>AI data sharing</b> in Settings.</p>
+    </section>
+
+    <section id="fix">
+      <h2>Fix common problems</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Problem</th><th scope="col">What to do</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">The phone can't reach the server</th><td>Open the same address in the phone's browser. If that fails too, the problem is the server or network. A fresh Docker install only answers on its own computer, so use one of the options above first.</td></tr>
+            <tr><th scope="row">An <code>http://</code> address is refused</th><td>The app only allows plain HTTP for a private IP, <code>localhost</code> or a <code>.local</code> name. Use HTTPS or Tailscale for anything else.</td></tr>
+            <tr><th scope="row">Works at home, fails outside</th><td>That's expected with the Wi-Fi method and <b>Same network</b> pairing. Use a domain with HTTPS, Tailscale, or <b>Away from home</b>.</td></tr>
+            <tr><th scope="row">Tailscale address doesn't load</th><td>Check that Tailscale is on in the phone, that MagicDNS and HTTPS certificates are on for the tailnet, and type the address with no port or path. Wait a few seconds on the first visit.</td></tr>
+            <tr><th scope="row">The pairing QR code doesn't work</th><td>A code lasts 5 minutes and works once. Choose <b>Pair phone</b> again for a new one, and check <b>Phone access</b> is still on.</td></tr>
+            <tr><th scope="row">You got signed out after changing server</th><td>That's normal. Changing the server ends the old session on the phone. Sign in again when you switch back.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">More server-side fixes are in <a href="/install/docker/#other-devices">Use it from other devices</a>.</p>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <details><summary>Is there a Rakazo app for iPhone and Android?</summary><p>Yes. The official docs list Rakazo in the App Store for iPhone, iPhone Duo and iPad, and in Google Play for Android. The same app works with Rakazo Cloud and with your own server.</p></details>
+      <details><summary>How do I connect the Rakazo mobile app to my own server?</summary><p>On the sign-in screen, tap Use a custom server and type your server's address, the same one set as WEB_ORIGIN. Then sign in with your account on that server. The server must be reachable from the phone, through a domain with HTTPS, Tailscale or your home network.</p></details>
+      <details><summary>Why can't my phone reach my Docker install?</summary><p>A standard Docker install of Rakazo only answers on the computer it runs on. To let a phone in, put it behind a domain with HTTPS, use the built-in Tailscale option, or change RAKAZO_WEB_BIND and the address settings for your home network.</p></details>
+      <details><summary>Can I connect my phone to the desktop app's This computer server?</summary><p>Yes. In the desktop app, open Settings, then Computers &amp; phones, turn on Phone access and choose Pair phone. Scan the QR code with the phone, or paste the link into Pair with computer on the sign-in screen.</p></details>
+      <details><summary>Is it safe to connect over my home Wi-Fi?</summary><p>It works, but sign-in travels as plain HTTP, so anyone on the same network could see it. The official docs say Tailscale or an HTTPS reverse proxy is the safer option.</p></details>
+      <details><summary>Do Live Activities work with a self-hosted server?</summary><p>Not with the App Store app. The docs say Live Activities need Apple push keys made for the store app, which self-hosters don't have. You would have to build and sign your own iOS app to get them.</p></details>
+    </section>
+
+    <section class="next">
+      <h2>What to read next</h2>
+      <div class="grid next-grid">
+        <a class="post link-card" href="/install/apps/"><span class="tag">Apps</span><h3>Rakazo apps</h3><p>Phone, tablet and desktop apps.</p></a>
+        <a class="post link-card" href="/install/vps/"><span class="tag">Self-host</span><h3>VPS with HTTPS</h3><p>Give your server a real domain.</p></a>
+        <a class="post link-card" href="/install/desktop-app/"><span class="tag">Desktop</span><h3>Desktop app setup</h3><p>This computer vs Existing instance.</p></a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="/"><span class="logo" aria-hidden="true">R</span><span>Rakazo<span class="muted">Guide</span></span></a>
+      <p class="small">Beginner-friendly guides to Rakazo, the open-source AI bot. Screenshots are of public pages, annotated for teaching.</p>
+    </div>
+    <ul>
+      <li><a href="/what-is-rakazo/">What is Rakazo?</a></li>
+      <li><a href="/rakazo-github/">Rakazo on GitHub</a></li>
+      <li><a href="/guides/how-rakazo-bots-work/">How Rakazo bots work</a></li>
+      <li><a href="/install/docker/">Install with Docker</a></li>
+      <li><a href="/install/windows/">Install on Windows</a></li>
+      <li><a href="/install/mac/">Install on Mac</a></li>
+      <li><a href="/install/apps/">Rakazo apps</a></li>
+      <li><a href="/is-rakazo-free/">Is Rakazo free?</a></li>
+      <li><a href="/rakazo-cloud-vs-self-host/">Cloud vs self-hosting</a></li>
+      <li><a href="/compare/grok-bot/">Rakazo vs Grok Bot</a></li>
+      <li><a href="/integrations/gmail/">Connect Gmail</a></li>
+      <li><a href="/guides/first-bot/">Your first bot</a></li>
+      <li><a href="/install/vps/">Self-host on a VPS</a></li>
+      <li><a href="/install/linux/">Install on Linux</a></li>
+      <li><a href="/install/railway/">Deploy on Railway</a></li>
+      <li><a href="/install/desktop-app/">Desktop app setup</a></li>
+      <li><a href="/install/mobile-app/">Mobile app setup</a></li>
+      <li><a href="https://rakazo.com" rel="noopener" target="_blank">Official site</a></li>
+      <li><a href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub repo</a></li>
+    </ul>
+  </div>
+<div class="footer-bar"><div class="wrap"><span>© 2026 rakazo.org</span><span>Independent guide, not affiliated with Rakazo</span></div></div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.getElementById(b.dataset.copy).textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600);
+    }).catch(function () {});
+  });
+});
+</script>
+</body>
+</html>
