@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5QCB4236"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rakazo ChatGPT: Use Your ChatGPT Plus or Pro Plan</title>
+<meta name="description" content="Run your Rakazo bots on your ChatGPT Plus or Pro plan: find OpenAI Codex in Settings → Models, choose Sign in with ChatGPT, pick a model and add a fallback.">
+<link rel="canonical" href="https://rakazo.org/integrations/chatgpt/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Use ChatGPT Plus or Pro with Rakazo">
+<meta property="og:description" content="Where Sign in with ChatGPT is, which plans work, how to make an OpenAI model your bots' model, and what happens at your plan's limit.">
+<meta property="og:url" content="https://rakazo.org/integrations/chatgpt/">
+<meta property="og:image" content="https://rakazo.org/images/integrations-chatgpt/integrations-chatgpt-featured.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-18">
+<meta name="theme-color" content="#f97316">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "Use ChatGPT Plus or Pro with Rakazo", "step": [{"@type": "HowToStep", "name": "Open Settings, Models", "text": "In Rakazo, open Settings, then Models."}, {"@type": "HowToStep", "name": "Find OpenAI Codex", "text": "Under Add provider, find OpenAI Codex. ChatGPT plans connect through it."}, {"@type": "HowToStep", "name": "Choose Sign in with ChatGPT", "text": "Choose Sign in with ChatGPT and finish signing in with the ChatGPT account that has your Plus or Pro plan."}, {"@type": "HowToStep", "name": "Pick the model", "text": "Choose one of its models as the Main model, or in one bot's Model setting, and add a fallback model for when the plan hits its limit."}, {"@type": "HowToStep", "name": "Check your usage", "text": "Open Settings, Usage to see the remaining allowance and reset time for your ChatGPT subscription."}]}, {"@type": "Article", "headline": "Use ChatGPT Plus or Pro with Rakazo", "image": "https://rakazo.org/images/integrations-chatgpt/integrations-chatgpt-featured.png", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "Rakazo Guide", "url": "https://rakazo.org/"}, "publisher": {"@type": "Organization", "name": "Rakazo Guide", "url": "https://rakazo.org/"}, "mainEntityOfPage": "https://rakazo.org/integrations/chatgpt/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rakazo.org/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://rakazo.org/#guides"}, {"@type": "ListItem", "position": 3, "name": "Use ChatGPT Plus or Pro", "item": "https://rakazo.org/integrations/chatgpt/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use my ChatGPT subscription with Rakazo?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with an eligible plan that has Codex usage, such as Plus or Pro. Open Settings, then Models, find OpenAI Codex and choose Sign in with ChatGPT. Usage comes out of your plan's allowance."}}, {"@type": "Question", "name": "Do I need an OpenAI API key?", "acceptedAnswer": {"@type": "Answer", "text": "No. Sign in with ChatGPT uses your plan. An OpenAI API key is a separate option billed at OpenAI's API rates, not from your ChatGPT allowance."}}, {"@type": "Question", "name": "Does ChatGPT Free or Go work?", "acceptedAnswer": {"@type": "Answer", "text": "We wouldn't count on it. Rakazo asks for an eligible plan with available Codex usage. OpenAI's Codex pricing page lists Codex for Free and Go only in its desktop app, subject to rollout. Plus or Pro is the safe choice."}}, {"@type": "Question", "name": "Why don't I see the same models as in the ChatGPT app?", "acceptedAnswer": {"@type": "Answer", "text": "Rakazo's docs say the models available through ChatGPT sign-in can differ from those in the ChatGPT app. Pick from the list Rakazo shows under OpenAI Codex."}}, {"@type": "Question", "name": "What happens when I reach my ChatGPT plan's limit?", "acceptedAnswer": {"@type": "Answer", "text": "Your plan's limits apply. If you added a fallback model in Settings, Models, bots move to it when the main model hits a limit. Settings, Usage in Rakazo shows the remaining allowance and reset time."}}, {"@type": "Question", "name": "Does it work on a self-hosted Rakazo?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Rakazo's self-hosting docs say eligible ChatGPT plans connect with their own sign-in in Settings, Models, the same as on rakazo.com."}}]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Rakazo Guide home">
+      <span class="logo" aria-hidden="true">R</span>
+      <span>Rakazo<span class="muted">Guide</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/what-is-rakazo/">What is it</a>
+      <a href="/install/docker/">Install</a>
+      <a href="/rakazo-github/">GitHub</a>
+      <a href="/#guides" aria-current="page">Guides</a>
+      <a href="/#compare">Compare</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub ↗</a>
+  </div>
+</header>
+
+
+<main id="main" class="article">
+  <div class="wrap article-wrap">
+
+
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/#guides">Guides</a><span aria-hidden="true">›</span><span>Use ChatGPT Plus or Pro</span></nav>
+
+    <header class="article-head">
+      <p class="eyebrow">Integration guide</p>
+      <h1>Use ChatGPT Plus or Pro with Rakazo</h1>
+      <p class="lead">Already paying for ChatGPT Plus or Pro? Rakazo can run your bots on that plan, so you don't need a separate OpenAI API key. This guide shows where the <b>Sign in with ChatGPT</b> button is (it's under a provider called <b>OpenAI Codex</b>), which plans work, how to make it your bots' model, and what happens when you hit your plan's limit.</p>
+      <p class="byline">Updated 18 Dec 2026 · Checked against the official Model subscriptions and Models docs, OpenAI's Codex pricing and authentication docs and the Rakazo v0.35.0 release · 6 min read</p>
+    </header>
+
+    <figure class="featured">
+      <img src="/images/integrations-chatgpt/integrations-chatgpt-featured.webp" width="1200" height="630" alt="Use ChatGPT Plus or Pro in Rakazo title card next to a real screenshot of the ChatGPT section of the official Model subscriptions docs">
+    </figure>
+
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#ways">Two ways to use OpenAI</a></li>
+        <li><a href="#plans">Which plans work</a></li>
+        <li><a href="#connect">Sign in with ChatGPT</a></li>
+        <li><a href="#model">Make it the model</a></li>
+        <li><a href="#usage">Check your usage</a></li>
+        <li><a href="#limits">Plan limits</a></li>
+        <li><a href="#fix">Fix common problems</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ol>
+    </nav>
+
+    <section id="ways">
+      <h2>Two ways to use OpenAI models in Rakazo</h2>
+      <p>Every Rakazo bot needs an AI model to think with. OpenAI's models are one choice, and the official docs describe two ways to connect them. They are billed differently:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Way</th><th scope="col">Who pays</th><th scope="col">Good for</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><b>Sign in with ChatGPT</b></th><td>Your ChatGPT plan's Codex allowance</td><td>Most people who already have Plus or Pro</td></tr>
+            <tr><th scope="row"><b>OpenAI API key</b></th><td>Separate API billing from OpenAI, not your subscription</td><td>Steady or heavy use, teams, a fallback</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>This guide is about the first row. It works on Rakazo Cloud and on your own server: the self-hosting docs say eligible ChatGPT plans "connect with their own sign-in" in <b>Settings → Models</b>. New to bots? Read <a href="/guides/first-bot/">Your first bot</a> first, then come back. Pay for Claude instead? See <a href="/integrations/claude/">Use Claude Pro or Max</a>.</p>
+    </section>
+
+    <section id="plans">
+      <h2>Which ChatGPT plans work</h2>
+      <p>Rakazo's docs say you need "an eligible plan with available Codex usage". Codex is OpenAI's coding agent, and ChatGPT plans include an allowance for it. Rakazo uses that allowance. Here is what OpenAI's own Codex pricing page said when we checked it on 18 Dec 2026:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">ChatGPT plan</th><th scope="col">Price (OpenAI)</th><th scope="col">Codex on that plan</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Free and Go</th><td>$0 and $8 a month</td><td>Only GPT-6 Luna in OpenAI's desktop app, "subject to rollout"</td></tr>
+            <tr><th scope="row"><b>Plus</b></th><td>$20 a month</td><td>Included, with a usage allowance</td></tr>
+            <tr><th scope="row"><b>Pro</b></th><td>From $100 a month ($100, $200 or $500)</td><td>Everything in Plus, plus more options</td></tr>
+            <tr><th scope="row">Business, Enterprise, Edu</th><td>Per user</td><td>Included. Your workspace admin controls access</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Our reading: Plus or Pro is the safe choice. We haven't confirmed that Free or Go can connect to Rakazo. On a work plan, your admin may need to allow it.</p>
+      <p>You also need:</p>
+      <ul class="check-list">
+        <li><b>A Rakazo account</b> on rakazo.com or on your own server (see <a href="/rakazo-cloud-vs-self-host/">Cloud vs self-hosting</a>).</li>
+        <li><b>Permission to add your own model.</b> On a shared Rakazo server, an admin can limit which providers are offered. If <b>OpenAI Codex</b> is missing, ask them.</li>
+      </ul>
+    </section>
+
+    <section id="connect">
+      <h2>Step 1: Sign in with ChatGPT</h2>
+      <p>The whole connection happens in one settings page. Here is the ChatGPT part of the official docs, with the three things to look for:</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/integrations-chatgpt/chatgpt-sign-in-docs-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/integrations-chatgpt/chatgpt-sign-in-docs-annotated.webp" width="720" height="227" alt="Annotated screenshot of the ChatGPT section of the official Rakazo Model subscriptions docs. Arrow 1 points to Settings → Models. Arrow 2 points to OpenAI Codex. Arrow 3 points to Sign in with ChatGPT." loading="lazy"></a>
+        <figcaption>Tap any screenshot to see it full size. The ChatGPT section of the official Model subscriptions docs, 18 Dec 2026.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Settings → Models:</b> the page where every model connection lives.</li>
+        <li><b>OpenAI Codex:</b> the provider to find there. It is not called "ChatGPT", which is why people miss it.</li>
+        <li><b>Sign in with ChatGPT:</b> the button that uses your plan. Don't confuse it with an <b>OpenAI API key</b>, which is billed separately.</li>
+      </ol>
+      <ol class="plain-steps">
+        <li>In Rakazo, open <b>Settings</b>, then <b>Models</b>.</li>
+        <li>Under <b>Add provider</b>, find <b>OpenAI Codex</b>.</li>
+        <li>Choose <b>Sign in with ChatGPT</b>.</li>
+        <li>Finish signing in with the ChatGPT account that has your Plus or Pro plan.</li>
+        <li>Back in Rakazo, the new connection shows under <b>Providers</b>. Its models can be picked for your bots.</li>
+      </ol>
+      <p>Connections belong to you, so the docs say a connected provider is available in every space you use. The docs also warn that the models you get here "can differ from those in the ChatGPT app", so pick from the list Rakazo shows.</p>
+    </section>
+
+    <section id="model">
+      <h2>Step 2: Make it the model your bots use</h2>
+      <p>Connecting doesn't switch your bots over by itself. You choose the model on the same <b>Settings → Models</b> page:</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/integrations-claude/claude-fallback-docs-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/integrations-claude/claude-fallback-docs-annotated.webp" width="760" height="230" alt="Annotated screenshot of the Main model and fallbacks section of the official Rakazo Models docs. Arrow 1 points to Main model. Arrow 2 points to Add fallback. Arrow 3 points to the Thinking level." loading="lazy"></a>
+        <figcaption>The Main model and fallbacks section of the official Models docs.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Main model:</b> what every bot uses unless you choose otherwise. Pick one of the <b>OpenAI Codex</b> models here.</li>
+        <li><b>Add fallback:</b> a backup model. If the main model fails or hits a limit, the bot moves to the next one. <b>Move up</b> and <b>Move down</b> set the order.</li>
+        <li><b>Thinking:</b> from <b>Minimal</b> to <b>Max</b>. Higher is slower and costs more, but helps on hard, multi-step work.</li>
+      </ol>
+      <ul class="check-list">
+        <li><b>Just one bot on ChatGPT?</b> Open that bot's settings, expand <b>Settings</b> (<b>Advanced</b> on mobile), and choose its <b>Model</b> and <b>Thinking</b>.</li>
+        <li><b>A routine?</b> A <a href="/guides/how-rakazo-bots-work/">routine</a> can have its own model too, for example a cheaper one for a simple daily check.</li>
+        <li><b>Bots that use a screen</b> need a model that can read images. Models that can't are marked <b>Can't read images</b> in the picker.</li>
+      </ul>
+      <p>Our own tip: your plan's allowance is shared with your own Codex use, so keep <b>Thinking</b> low for everyday chats and raise it only on bots that do hard work.</p>
+    </section>
+
+    <section id="usage">
+      <h2>Step 3: Check how much of your plan is left</h2>
+      <p>Rakazo reads your ChatGPT plan's allowance and shows it next to your usage:</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/integrations-claude/claude-usage-docs-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/integrations-claude/claude-usage-docs-annotated.webp" width="755" height="220" alt="Annotated screenshot of the Usage section of the official Rakazo Models docs. Arrow 1 points to Settings → Usage. Arrow 2 points to connected ChatGPT and Claude subscriptions." loading="lazy"></a>
+        <figcaption>The Usage section of the official Models docs.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Settings → Usage:</b> on web and desktop, runs, tokens and cost for each model.</li>
+        <li><b>Connected ChatGPT and Claude subscriptions:</b> the same page shows what's left of your plan and when it resets. Each connection has its own refresh button.</li>
+      </ol>
+      <p>On a phone, open <b>Settings</b>: there's a <b>Usage</b> summary, and your subscription allowance is under <b>Account</b>. Inside any bot chat you can also type <code>/</code> at the start of a message and choose <b>Settings: Usage</b>. OpenAI also shows your remaining allowance and reset times under <b>Settings</b> &gt; <b>Usage</b> in ChatGPT.</p>
+    </section>
+
+    <section id="limits">
+      <h2>Plan limits, and your plan vs an API key</h2>
+      <p>OpenAI's pricing page says Plus has a usage limit for each five-hour period, that Pro "currently" has no five-hour limit, and that weekly limits may also apply. The exact amount depends on the model and the task, so there's no fixed number of bot replies. When a limit is reached, it resets later; the usage pages above show when.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col"></th><th scope="col">Sign in with ChatGPT</th><th scope="col">OpenAI API key</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Billed to</th><td>Your ChatGPT plan's allowance</td><td>OpenAI's standard API rates</td></tr>
+            <tr><th scope="row">When the limit is reached</th><td>Your plan's limits apply. A fallback model takes over if you added one</td><td>Your API account's own limits and charges apply</td></tr>
+            <tr><th scope="row">Rakazo credits</th><td>Not used, not added</td><td>Not used, not added</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A good setup from the docs: keep your ChatGPT plan as the <b>Main model</b>, and add a separately billed connection as a <b>fallback</b>. When the plan runs out, bots keep working on the fallback instead of stopping. Connecting your own plan doesn't change your Rakazo hosting plan either. For what Rakazo itself costs, see <a href="/is-rakazo-free/">Is Rakazo free?</a></p>
+      <div class="note warn"><b>Credits on Plus and Pro:</b> OpenAI says that on Plus and Pro, Codex use past the included limit can automatically use ChatGPT credits you already have. We couldn't confirm whether that applies to requests from Rakazo. If you hold credits, watch your balance after your first limit, and read <code>learn.chatgpt.com/docs/pricing</code> yourself.</div>
+    </section>
+
+    <section id="fix">
+      <h2>Fix common problems</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Problem</th><th scope="col">What to do</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">I can't find a "ChatGPT" provider</th><td>Look for <b>OpenAI Codex</b> under <b>Add provider</b> in <b>Settings → Models</b>. <b>Sign in with ChatGPT</b> is inside it.</td></tr>
+            <tr><th scope="row">OpenAI Codex isn't offered at all</th><td>On a shared server, an admin may have limited the providers or turned off personal model connections. Ask them.</td></tr>
+            <tr><th scope="row">Sign-in fails or says the plan isn't eligible</th><td>Check that the account you signed in with has Plus or Pro, not Free or Go. On a work plan, ask your ChatGPT workspace admin.</td></tr>
+            <tr><th scope="row">Sign-in works but bots still use another model</th><td>Connecting doesn't switch models. Choose an OpenAI Codex model as the <b>Main model</b>, or in the bot's own <b>Model</b> setting.</td></tr>
+            <tr><th scope="row">A model I use in ChatGPT is missing</th><td>The docs say the models can differ from the ChatGPT app. Pick another one from Rakazo's list.</td></tr>
+            <tr><th scope="row">Bots stop working partway through the day</th><td>Your plan's limit is probably used up. Check <b>Settings → Usage</b> for the reset time, and add a <b>fallback</b> model.</td></tr>
+            <tr><th scope="row">I got charged for API use</th><td>You probably connected an <b>OpenAI API key</b>, which is billed separately. Use <b>Sign in with ChatGPT</b> to use your plan.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <details><summary>Can I use my ChatGPT subscription with Rakazo?</summary><p>Yes, with an eligible plan that has Codex usage, such as Plus or Pro. Open Settings, then Models, find OpenAI Codex and choose Sign in with ChatGPT. Usage comes out of your plan's allowance.</p></details>
+      <details><summary>Do I need an OpenAI API key?</summary><p>No. Sign in with ChatGPT uses your plan. An OpenAI API key is a separate option billed at OpenAI's API rates, not from your ChatGPT allowance.</p></details>
+      <details><summary>Does ChatGPT Free or Go work?</summary><p>We wouldn't count on it. Rakazo asks for an eligible plan with available Codex usage. OpenAI's Codex pricing page lists Codex for Free and Go only in its desktop app, subject to rollout. Plus or Pro is the safe choice.</p></details>
+      <details><summary>Why don't I see the same models as in the ChatGPT app?</summary><p>Rakazo's docs say the models available through ChatGPT sign-in can differ from those in the ChatGPT app. Pick from the list Rakazo shows under OpenAI Codex.</p></details>
+      <details><summary>What happens when I reach my ChatGPT plan's limit?</summary><p>Your plan's limits apply. If you added a fallback model in Settings, Models, bots move to it when the main model hits a limit. Settings, Usage in Rakazo shows the remaining allowance and reset time.</p></details>
+      <details><summary>Does it work on a self-hosted Rakazo?</summary><p>Yes. Rakazo's self-hosting docs say eligible ChatGPT plans connect with their own sign-in in Settings, Models, the same as on rakazo.com.</p></details>
+    </section>
+
+    <section class="next">
+      <h2>What to read next</h2>
+      <div class="grid next-grid">
+        <a class="post link-card" href="/integrations/claude/"><span class="tag">Integration</span><h3>Use Claude Pro or Max</h3><p>Run bots on your Claude plan.</p></a>
+        <a class="post link-card" href="/guides/first-bot/"><span class="tag">Start</span><h3>Your first bot</h3><p>Create a bot and give it a job.</p></a>
+        <a class="post link-card" href="/is-rakazo-free/"><span class="tag">Pricing</span><h3>Is Rakazo free?</h3><p>What you pay, and when.</p></a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="/"><span class="logo" aria-hidden="true">R</span><span>Rakazo<span class="muted">Guide</span></span></a>
+      <p class="small">Beginner-friendly guides to Rakazo, the open-source AI bot. Screenshots are of public pages, annotated for teaching.</p>
+    </div>
+    <ul>
+      <li><a href="/what-is-rakazo/">What is Rakazo?</a></li>
+      <li><a href="/rakazo-github/">Rakazo on GitHub</a></li>
+      <li><a href="/guides/how-rakazo-bots-work/">How Rakazo bots work</a></li>
+      <li><a href="/install/docker/">Install with Docker</a></li>
+      <li><a href="/install/windows/">Install on Windows</a></li>
+      <li><a href="/install/mac/">Install on Mac</a></li>
+      <li><a href="/install/apps/">Rakazo apps</a></li>
+      <li><a href="/is-rakazo-free/">Is Rakazo free?</a></li>
+      <li><a href="/rakazo-cloud-vs-self-host/">Cloud vs self-hosting</a></li>
+      <li><a href="/compare/grok-bot/">Rakazo vs Grok Bot</a></li>
+      <li><a href="/integrations/gmail/">Connect Gmail</a></li>
+      <li><a href="/guides/first-bot/">Your first bot</a></li>
+      <li><a href="/install/vps/">Self-host on a VPS</a></li>
+      <li><a href="/install/linux/">Install on Linux</a></li>
+      <li><a href="/install/railway/">Deploy on Railway</a></li>
+      <li><a href="/install/desktop-app/">Desktop app setup</a></li>
+      <li><a href="/install/mobile-app/">Mobile app setup</a></li>
+      <li><a href="/integrations/claude/">Use Claude Pro or Max</a></li>
+      <li><a href="/integrations/chatgpt/">Use ChatGPT Plus or Pro</a></li>
+      <li><a href="https://rakazo.com" rel="noopener" target="_blank">Official site</a></li>
+      <li><a href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub repo</a></li>
+    </ul>
+  </div>
+<div class="footer-bar"><div class="wrap"><span>© 2026 rakazo.org</span><span>Independent guide, not affiliated with Rakazo</span></div></div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.getElementById(b.dataset.copy).textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600);
+    }).catch(function () {});
+  });
+});
+</script>
+</body>
+</html>
