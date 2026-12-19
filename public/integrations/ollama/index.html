@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5QCB4236"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rakazo Ollama Setup: Run Bots on a Local AI Model</title>
+<meta name="description" content="Connect Ollama to self-hosted Rakazo: pick a local model with tools, raise the context to 64k, allow private servers, paste the URL and keep chats at home.">
+<link rel="canonical" href="https://rakazo.org/integrations/ollama/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Run Rakazo fully private with Ollama">
+<meta property="og:description" content="Which local model to pick, the setting that blocks most people, the exact server URL, and what can still leave your computer.">
+<meta property="og:url" content="https://rakazo.org/integrations/ollama/">
+<meta property="og:image" content="https://rakazo.org/images/integrations-ollama/integrations-ollama-featured.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:modified_time" content="2026-12-19">
+<meta name="theme-color" content="#f97316">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "Run Rakazo fully private with Ollama", "step": [{"@type": "HowToStep", "name": "Install Ollama and download a model", "text": "Install Ollama, then run ollama pull qwen3-vl:8b, or another model tagged tools."}, {"@type": "HowToStep", "name": "Give the model enough context", "text": "In the Ollama app's settings, move the Context length slider to 64k, or set OLLAMA_CONTEXT_LENGTH=64000."}, {"@type": "HowToStep", "name": "Allow private model servers", "text": "On a Docker install, set MCP_ALLOW_PRIVATE_ENDPOINT=true in .env and run docker compose up -d again. The desktop app already allows it."}, {"@type": "HowToStep", "name": "Connect Ollama in Rakazo", "text": "Open Settings, then Models, choose Add provider, pick OpenAI-compatible, enter http://127.0.0.1:11434/v1 as the Server URL, choose a model and connect."}, {"@type": "HowToStep", "name": "Set the main and approval models", "text": "Choose the Ollama model as the Main model and the Approval model, and remove hosted fallbacks."}]}, {"@type": "Article", "headline": "Run Rakazo fully private with Ollama", "image": "https://rakazo.org/images/integrations-ollama/integrations-ollama-featured.png", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "Rakazo Guide", "url": "https://rakazo.org/"}, "publisher": {"@type": "Organization", "name": "Rakazo Guide", "url": "https://rakazo.org/"}, "mainEntityOfPage": "https://rakazo.org/integrations/ollama/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rakazo.org/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://rakazo.org/#guides"}, {"@type": "ListItem", "position": 3, "name": "Rakazo with Ollama", "item": "https://rakazo.org/integrations/ollama/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Rakazo with Ollama free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, apart from your computer and electricity. Self-hosted Rakazo is free and Ollama has no charge for models you run locally. Ollama's cloud models are a separate service with their own pricing."}}, {"@type": "Question", "name": "Does Ollama work with Rakazo Cloud on rakazo.com?", "acceptedAnswer": {"@type": "Answer", "text": "Not with Ollama on your own computer, as far as we can tell: a hosted server can't reach an address like 127.0.0.1 on your machine. Run Rakazo yourself with the desktop app or Docker. Ollama Cloud, the hosted service, is a separate choice that needs an API key."}}, {"@type": "Question", "name": "Do I need an API key for local Ollama?", "acceptedAnswer": {"@type": "Answer", "text": "No. Leave API key empty in Rakazo. Ollama's docs say the local server ignores the key."}}, {"@type": "Question", "name": "What is the Ollama server URL for Rakazo?", "acceptedAnswer": {"@type": "Answer", "text": "Use http://127.0.0.1:11434/v1 when Ollama runs on the same computer. The Docker install and the desktop app send that address to the computer running Docker. If Ollama runs on another machine, use that machine's LAN address instead."}}, {"@type": "Question", "name": "Which Ollama model should I start with?", "acceptedAnswer": {"@type": "Answer", "text": "Pick one tagged tools in Ollama's library with a context window of at least 64K. qwen3-vl:8b is a reasonable first try because it also reads images. Test it on one small job before you rely on it."}}, {"@type": "Question", "name": "Can I use Ollama for one bot and Claude or ChatGPT for another?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each bot and each routine can have its own model, so you can keep private work on Ollama and send harder jobs to a hosted model."}}]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Rakazo Guide home">
+      <span class="logo" aria-hidden="true">R</span>
+      <span>Rakazo<span class="muted">Guide</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/what-is-rakazo/">What is it</a>
+      <a href="/install/docker/">Install</a>
+      <a href="/rakazo-github/">GitHub</a>
+      <a href="/#guides" aria-current="page">Guides</a>
+      <a href="/#compare">Compare</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub ↗</a>
+  </div>
+</header>
+
+
+<main id="main" class="article">
+  <div class="wrap article-wrap">
+
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/#guides">Guides</a><span aria-hidden="true">›</span><span>Rakazo with Ollama</span></nav>
+
+    <header class="article-head">
+      <p class="eyebrow">Integration guide</p>
+      <h1>Run Rakazo fully private with Ollama</h1>
+      <p class="lead">Ollama runs AI models on your own computer. Connect it to a Rakazo you host yourself and your bots can think without sending your chats to an AI company. This guide covers picking a model, the one setting that blocks most people, the exact address to paste, and what can still leave your machine.</p>
+      <p class="byline">Updated 19 Dec 2026 · Checked against the official Models and self-hosting docs, Ollama's docs and model library, and the Rakazo v0.35.0 release · 8 min read</p>
+    </header>
+
+    <figure class="featured">
+      <img src="/images/integrations-ollama/integrations-ollama-featured.webp" width="1200" height="630" alt="Rakazo with Ollama title card next to a real screenshot of the Ollama app's settings">
+    </figure>
+
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#need">What you need</a></li>
+        <li><a href="#pick">Pick a model</a></li>
+        <li><a href="#context">Raise the context</a></li>
+        <li><a href="#allow">Allow local servers</a></li>
+        <li><a href="#connect">Connect Ollama</a></li>
+        <li><a href="#model">Make it the model</a></li>
+        <li><a href="#private">What still leaves</a></li>
+        <li><a href="#everyone">Set it for everyone</a></li>
+        <li><a href="#fix">Fix common problems</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ol>
+    </nav>
+
+    <section id="need">
+      <h2>What you need</h2>
+      <ul class="check-list">
+        <li><b>Rakazo running on your own machine.</b> Use the <a href="/install/desktop-app/">desktop app</a> with <b>This computer</b>, or the <a href="/install/docker/">Docker install</a>. A hosted Rakazo can't reach a model on your laptop.</li>
+        <li><b>Ollama</b>, for macOS, Windows or Linux. Get it from <code>ollama.com/download</code>.</li>
+        <li><b>A computer with memory to spare.</b> The whole model has to fit in memory, next to Rakazo and your bots' computers. A graphics card (GPU) or an Apple silicon Mac makes replies much faster.</li>
+      </ul>
+      <p>Be realistic about quality. Small local models are slower and make more mistakes than the best hosted ones, above all on long jobs with many steps. They suit private notes, summaries, sorting and simple routines. That is our own view, so test yours on a small job first.</p>
+    </section>
+
+    <section id="pick">
+      <h2>Step 1: Pick a model and download it</h2>
+      <p>Bots do things by calling tools, so a model that can only chat isn't enough. Ollama's library shows what each model can do:</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/integrations-ollama/ollama-library-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/integrations-ollama/ollama-library-annotated.webp" width="880" height="1045" alt="Annotated screenshot of the qwen3-vl page in the Ollama library. Arrow 1 points to the vision and tools tags. Arrow 2 points to the ollama run command. Arrow 3 points to the download sizes." loading="lazy"></a>
+        <figcaption>Tap any screenshot to see it full size. The qwen3-vl page in the Ollama library, 19 Dec 2026.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Tags:</b> look for <b>tools</b>, which bots need. <b>vision</b> means the model can read images, which bots need to use a computer's screen.</li>
+        <li><b>The command:</b> downloads the model if needed and starts a chat with it.</li>
+        <li><b>Size:</b> how big the download is. It needs at least that much free memory, plus more for context.</li>
+      </ol>
+      <p>Four to consider, with the numbers from Ollama's library:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Model</th><th scope="col">Download</th><th scope="col">Context</th><th scope="col">Reads images</th><th scope="col">Good for</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>qwen3-vl:4b</code></th><td>3.3 GB</td><td>256K</td><td>Yes</td><td>Smaller computers</td></tr>
+            <tr><th scope="row"><code>qwen3-vl:8b</code></th><td>6.2 GB</td><td>256K</td><td>Yes</td><td>A first try</td></tr>
+            <tr><th scope="row"><code>gemma4:e4b</code></th><td>6.6 to 9.5 GB</td><td>128K</td><td>Yes</td><td>An alternative to compare</td></tr>
+            <tr><th scope="row"><code>gpt-oss:20b</code></th><td>14 GB</td><td>128K</td><td>No</td><td>Text work on a stronger machine</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>All four are tagged <b>tools</b>. The "good for" column is our suggestion, not a test result. Download one:</p>
+      <div class="codeblock">
+        <pre id="pull-cmd"><code>ollama pull qwen3-vl:8b</code></pre>
+        <button type="button" class="copy" data-copy="pull-cmd" aria-label="Copy download command">Copy</button>
+      </div>
+      <p>Then check that it's there:</p>
+      <div class="codeblock">
+        <pre id="list-cmd"><code>ollama list</code></pre>
+        <button type="button" class="copy" data-copy="list-cmd" aria-label="Copy list command">Copy</button>
+      </div>
+      <div class="note warn"><b>Skip names ending in <code>-cloud</code>.</b> Those models, such as <code>gpt-oss:20b-cloud</code>, run on Ollama's servers, not on your computer.</div>
+    </section>
+
+    <section id="context">
+      <h2>Step 2: Give the model enough context</h2>
+      <p>Context is how much text the model can hold at once: the bot's instructions, its tools and your chat. Ollama picks a default from your graphics memory, and with less than 24 GB it is only 4K. Its docs say agents should have <b>at least 64,000 tokens</b>. Skip this step and bots forget things or fail partway.</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/integrations-ollama/ollama-app-settings-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/integrations-ollama/ollama-app-settings-annotated.webp" width="1020" height="590" alt="Annotated screenshot of the Ollama app settings. Arrow 1 points to the Context length slider at 64k. Arrow 2 points to Airplane mode. Arrow 3 points to Expose Ollama to the network." loading="lazy"></a>
+        <figcaption>The Ollama app's settings, shown in Ollama's official Context length docs.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Context length:</b> move the slider to <b>64k</b>.</li>
+        <li><b>Airplane mode:</b> turn it on to switch off Ollama's cloud models and web search.</li>
+        <li><b>Expose Ollama to the network:</b> leave it off if Rakazo is on the same Mac or Windows PC. You need it when Rakazo is on another machine.</li>
+      </ol>
+      <p>Using Ollama without the app? Start it with the setting instead:</p>
+      <div class="codeblock">
+        <pre id="ctx-cmd"><code>OLLAMA_CONTEXT_LENGTH=64000 ollama serve</code></pre>
+        <button type="button" class="copy" data-copy="ctx-cmd" aria-label="Copy context command">Copy</button>
+      </div>
+      <p>More context uses more memory. While the model is loaded, run <code>ollama ps</code>: <b>CONTEXT</b> shows the size in use, and <b>PROCESSOR</b> should ideally say <code>100% GPU</code>. If part of it says CPU, replies will be slower, so try a smaller model.</p>
+    </section>
+
+    <section id="allow">
+      <h2>Step 3: Let Rakazo reach a local server</h2>
+      <p>This is the step people miss. For safety, Rakazo refuses model servers on private addresses until whoever runs the server allows them.</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/integrations-ollama/ollama-private-endpoint-docs-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/integrations-ollama/ollama-private-endpoint-docs-annotated.webp" width="830" height="314" alt="Annotated screenshot of the OpenAI-compatible connections section of the official self-hosting docs. Arrow 1 points to MCP_ALLOW_PRIVATE_ENDPOINT=true. Arrow 2 points to the Docker images install and the desktop app. Arrow 3 points to the Linux note." loading="lazy"></a>
+        <figcaption>The OpenAI-compatible connections section of the official self-hosting Models docs.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>The setting:</b> <code>MCP_ALLOW_PRIVATE_ENDPOINT=true</code> allows private addresses, for every user on that server.</li>
+        <li><b>Docker and desktop app:</b> here <code>127.0.0.1</code> is sent to the computer running Docker, so you can paste it as it is.</li>
+        <li><b>Linux:</b> Ollama must also listen on an address Docker can reach.</li>
+      </ol>
+      <h3>Desktop app</h3>
+      <p>Nothing to do. In the v0.35.0 source code, the app turns this setting on for <b>This computer</b>.</p>
+      <h3>Docker install</h3>
+      <ol class="plain-steps">
+        <li>Open the <code>.env</code> file in your <code>rakazo</code> folder.</li>
+        <li>Find <code># MCP_ALLOW_PRIVATE_ENDPOINT=true</code> and remove the <code>#</code> and the space. If the line isn't there, add it without the <code>#</code>.</li>
+        <li>Save the file, then run this in the same folder to apply it:</li>
+      </ol>
+      <div class="codeblock">
+        <pre id="up-cmd"><code>docker compose --env-file .env -f docker-compose.images.yml up -d</code></pre>
+        <button type="button" class="copy" data-copy="up-cmd" aria-label="Copy apply command">Copy</button>
+      </div>
+      <div class="note warn"><b>Only on a server you trust everyone on.</b> The settings file itself says to leave this unset on public installs, because every user could then connect to addresses inside your network.</div>
+      <h3>Extra step on Linux</h3>
+      <p>Ollama listens only on <code>127.0.0.1</code> by default, which containers on Linux can't reach. If Ollama runs as a system service, run <code>sudo systemctl edit ollama.service</code> and add:</p>
+      <div class="codeblock">
+        <pre id="linux-env"><code>[Service]
+Environment="OLLAMA_HOST=0.0.0.0:11434"
+Environment="OLLAMA_CONTEXT_LENGTH=64000"</code></pre>
+        <button type="button" class="copy" data-copy="linux-env" aria-label="Copy Linux service settings">Copy</button>
+      </div>
+      <p>Save, then restart it:</p>
+      <div class="codeblock">
+        <pre id="linux-restart"><code>sudo systemctl daemon-reload
+sudo systemctl restart ollama</code></pre>
+        <button type="button" class="copy" data-copy="linux-restart" aria-label="Copy restart commands">Copy</button>
+      </div>
+      <p><code>0.0.0.0</code> means every network the machine is on, and local Ollama doesn't ask for a password. Block port <code>11434</code> from the internet in your firewall, above all on a <a href="/install/vps/">VPS</a>.</p>
+    </section>
+
+    <section id="connect">
+      <h2>Step 4: Connect Ollama in Rakazo</h2>
+      <p>Local Ollama has no button of its own. It connects as an <b>OpenAI-compatible</b> server, which means it speaks the same language as OpenAI's API. Nothing is sent to OpenAI.</p>
+      <figure class="shot">
+        <a class="zoom" href="/images/integrations-ollama/ollama-connect-docs-annotated.webp" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="/images/integrations-ollama/ollama-connect-docs-annotated.webp" width="774" height="382" alt="Annotated screenshot of the Connect a provider section of the official Rakazo Models docs. Arrow 1 points to Add provider. Arrow 2 points to OpenAI-compatible server URL. Arrow 3 points to Context limit and Supports images." loading="lazy"></a>
+        <figcaption>The Connect a provider section of the official Models docs.</figcaption>
+      </figure>
+      <ol class="callouts">
+        <li><b>Add provider:</b> in <b>Settings → Models</b>.</li>
+        <li><b>OpenAI-compatible server URL:</b> the choice for Ollama.</li>
+        <li><b>Context limit and Supports images:</b> set these on the model after you connect.</li>
+      </ol>
+      <ol class="plain-steps">
+        <li>In Rakazo, open <b>Settings</b>, then <b>Models</b>.</li>
+        <li>Choose <b>Add provider</b>, then <b>OpenAI-compatible</b>. Don't pick <b>Ollama Cloud</b>: that's Ollama's hosted service.</li>
+        <li>In <b>Server URL</b>, enter the address below.</li>
+        <li>Leave <b>API key</b> empty.</li>
+        <li>Under <b>Model</b>, choose the one you downloaded. Rakazo finds the list by itself. If it's empty, choose <b>Try again</b>.</li>
+        <li>Connect it. Then open the model under the provider, set <b>Context limit</b> to the size you gave Ollama (64000), and turn on <b>Supports images</b> if the model has the <b>vision</b> tag.</li>
+      </ol>
+      <div class="codeblock">
+        <pre id="url"><code>http://127.0.0.1:11434/v1</code></pre>
+        <button type="button" class="copy" data-copy="url" aria-label="Copy server URL">Copy</button>
+      </div>
+      <p>Is Ollama on a different computer? Use that computer's LAN address, such as <code>http://192.168.1.20:11434/v1</code>, and turn on <b>Expose Ollama to the network</b> there.</p>
+    </section>
+
+    <section id="model">
+      <h2>Step 5: Make it the model your bots use</h2>
+      <p>On the same <b>Settings → Models</b> page:</p>
+      <ol class="plain-steps">
+        <li>Set <b>Main model</b> to your Ollama model. Every bot uses it unless you choose otherwise.</li>
+        <li>Set <b>Approval model</b> to a local model too. It checks bot actions when approvals are on <b>Auto</b>, so it sees what your bots are doing.</li>
+        <li>Remove any hosted <b>fallback</b>. If the local model fails, Rakazo moves to the next one on the list, and a hosted fallback would receive your chat.</li>
+        <li>Open a bot's chat and say hello. The first reply can be slow while Ollama loads the model.</li>
+      </ol>
+      <p>Want to keep only one bot private? Open that bot's settings, expand <b>Settings</b> (<b>Advanced</b> on mobile) and choose its <b>Model</b>. A routine can have its own model too. New to bots? Start with <a href="/guides/first-bot/">Your first bot</a>.</p>
+    </section>
+
+    <section id="private">
+      <h2>What still leaves your computer</h2>
+      <p>A local model keeps the thinking at home. It doesn't cut your bots off from the internet. Check each of these:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Part</th><th scope="col">Does data leave?</th><th scope="col">To keep it private</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Main model on local Ollama</th><td>No</td><td>Avoid <code>-cloud</code> models, and turn on <b>Airplane mode</b></td></tr>
+            <tr><th scope="row">Approval model and fallbacks</th><td>Yes, if they are hosted</td><td>Choose local ones</td></tr>
+            <tr><th scope="row">Web search and browsing</th><td>Yes. Searches and page visits go to those sites</td><td>Tell the bot not to use the web, or block those tools</td></tr>
+            <tr><th scope="row">Connected apps, such as Gmail</th><td>Yes, to that app</td><td>Connect only what the bot needs</td></tr>
+            <tr><th scope="row">Bots' computers</th><td>No with Docker, the default. Yes with a hosted provider</td><td>Keep <code>SANDBOX_PROVIDER</code> on <code>docker</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>For a wider comparison of where data lives, see <a href="/rakazo-cloud-vs-self-host/">Cloud vs self-hosting</a>.</p>
+      <div class="note"><b>Bots may be able to reach Ollama too.</b> Rakazo's docs warn that on Docker Desktop a bot's computer can often reach services on your own machine. Don't run other sensitive services without a password while bots are working.</div>
+    </section>
+
+    <section id="everyone">
+      <h2>Optional: set one Ollama model for everyone</h2>
+      <p>The steps above connect Ollama for your account. If you run Rakazo for family or a team, you can make it the server's default in <code>.env</code> instead. This example is for Docker Desktop on Mac or Windows:</p>
+      <div class="codeblock">
+        <pre id="env-all"><code>RAKAZO_LOCAL_MODELS=qwen3-vl:8b
+RAKAZO_LOCAL_MODELS_URL=http://host.docker.internal:11434/v1
+RAKAZO_LOCAL_CONTEXT_WINDOW=64000
+RAKAZO_LOCAL_VISION_MODELS=qwen3-vl:8b
+PI_DEFAULT_PROVIDER=local
+PI_DEFAULT_MODEL=qwen3-vl:8b
+PI_DEFAULT_CREDENTIALS=host</code></pre>
+        <button type="button" class="copy" data-copy="env-all" aria-label="Copy server settings">Copy</button>
+      </div>
+      <p>On Linux, the docs prefer a fixed LAN address over <code>host.docker.internal</code>. Apply the change with the same <code>docker compose … up -d</code> command as in Step 3. Anyone who connects a model of their own still uses theirs.</p>
+    </section>
+
+    <section id="fix">
+      <h2>Fix common problems</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Problem</th><th scope="col">What to do</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">"Private model endpoints need MCP_ALLOW_PRIVATE_ENDPOINT=true"</th><td>Do Step 3, then run the <code>up -d</code> command so the change is applied.</td></tr>
+            <tr><th scope="row">No models are found</th><td>Check that Ollama is running and <code>ollama list</code> shows a model. Check the port is <code>11434</code>, then choose <b>Try again</b>.</td></tr>
+            <tr><th scope="row">It works on Mac but not on Linux</th><td>Ollama is probably only listening on <code>127.0.0.1</code>. Set <code>OLLAMA_HOST</code> as in Step 3 and check your firewall.</td></tr>
+            <tr><th scope="row">The bot forgets things or stops partway</th><td>Raise the context to 64k in Ollama, and set the same <b>Context limit</b> in Rakazo.</td></tr>
+            <tr><th scope="row">Replies are very slow</th><td>Run <code>ollama ps</code>. If the model is partly on the CPU, use a smaller one or close other apps.</td></tr>
+            <tr><th scope="row">The bot talks but never does anything</th><td>Use a model tagged <b>tools</b>, and try a larger one. Small models can be poor at choosing tools.</td></tr>
+            <tr><th scope="row">The bot can't see the screen or pictures</th><td>Use a model with the <b>vision</b> tag and turn on <b>Supports images</b> for it.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <details><summary>Is Rakazo with Ollama free?</summary><p>Yes, apart from your computer and electricity. Self-hosted Rakazo is free and Ollama has no charge for models you run locally. Ollama's cloud models are a separate service with their own pricing.</p></details>
+      <details><summary>Does Ollama work with Rakazo Cloud on rakazo.com?</summary><p>Not with Ollama on your own computer, as far as we can tell: a hosted server can't reach an address like 127.0.0.1 on your machine. Run Rakazo yourself with the desktop app or Docker. Ollama Cloud, the hosted service, is a separate choice that needs an API key.</p></details>
+      <details><summary>Do I need an API key for local Ollama?</summary><p>No. Leave API key empty in Rakazo. Ollama's docs say the local server ignores the key.</p></details>
+      <details><summary>What is the Ollama server URL for Rakazo?</summary><p>Use http://127.0.0.1:11434/v1 when Ollama runs on the same computer. The Docker install and the desktop app send that address to the computer running Docker. If Ollama runs on another machine, use that machine's LAN address instead.</p></details>
+      <details><summary>Which Ollama model should I start with?</summary><p>Pick one tagged tools in Ollama's library with a context window of at least 64K. qwen3-vl:8b is a reasonable first try because it also reads images. Test it on one small job before you rely on it.</p></details>
+      <details><summary>Can I use Ollama for one bot and Claude or ChatGPT for another?</summary><p>Yes. Each bot and each routine can have its own model, so you can keep private work on Ollama and send harder jobs to a hosted model.</p></details>
+    </section>
+
+    <section class="next">
+      <h2>What to read next</h2>
+      <div class="grid next-grid">
+        <a class="post link-card" href="/install/docker/"><span class="tag">Install</span><h3>Install with Docker</h3><p>Host Rakazo on your own machine.</p></a>
+        <a class="post link-card" href="/guides/first-bot/"><span class="tag">Start</span><h3>Your first bot</h3><p>Create a bot and give it a job.</p></a>
+        <a class="post link-card" href="/is-rakazo-free/"><span class="tag">Pricing</span><h3>Is Rakazo free?</h3><p>What you pay, and when.</p></a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="/"><span class="logo" aria-hidden="true">R</span><span>Rakazo<span class="muted">Guide</span></span></a>
+      <p class="small">Beginner-friendly guides to Rakazo, the open-source AI bot. Screenshots are of public pages, annotated for teaching.</p>
+    </div>
+    <ul>
+      <li><a href="/what-is-rakazo/">What is Rakazo?</a></li>
+      <li><a href="/rakazo-github/">Rakazo on GitHub</a></li>
+      <li><a href="/guides/how-rakazo-bots-work/">How Rakazo bots work</a></li>
+      <li><a href="/install/docker/">Install with Docker</a></li>
+      <li><a href="/install/windows/">Install on Windows</a></li>
+      <li><a href="/install/mac/">Install on Mac</a></li>
+      <li><a href="/install/apps/">Rakazo apps</a></li>
+      <li><a href="/is-rakazo-free/">Is Rakazo free?</a></li>
+      <li><a href="/rakazo-cloud-vs-self-host/">Cloud vs self-hosting</a></li>
+      <li><a href="/compare/grok-bot/">Rakazo vs Grok Bot</a></li>
+      <li><a href="/integrations/gmail/">Connect Gmail</a></li>
+      <li><a href="/guides/first-bot/">Your first bot</a></li>
+      <li><a href="/install/vps/">Self-host on a VPS</a></li>
+      <li><a href="/install/linux/">Install on Linux</a></li>
+      <li><a href="/install/railway/">Deploy on Railway</a></li>
+      <li><a href="/install/desktop-app/">Desktop app setup</a></li>
+      <li><a href="/install/mobile-app/">Mobile app setup</a></li>
+      <li><a href="/integrations/claude/">Use Claude Pro or Max</a></li>
+      <li><a href="/integrations/chatgpt/">Use ChatGPT Plus or Pro</a></li>
+      <li><a href="/integrations/ollama/">Rakazo with Ollama</a></li>
+      <li><a href="https://rakazo.com" rel="noopener" target="_blank">Official site</a></li>
+      <li><a href="https://github.com/elie222/rakazo" rel="noopener" target="_blank">GitHub repo</a></li>
+    </ul>
+  </div>
+<div class="footer-bar"><div class="wrap"><span>© 2026 rakazo.org</span><span>Independent guide, not affiliated with Rakazo</span></div></div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.getElementById(b.dataset.copy).textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600);
+    }).catch(function () {});
+  });
+});
+</script>
+</body>
+</html>
